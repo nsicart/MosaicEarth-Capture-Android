@@ -61,6 +61,8 @@ import app.mosaicearth.capture.cloud_processing.CloudProject
 import app.mosaicearth.capture.cloud_processing.CloudWorker
 import app.mosaicearth.capture.cloud_processing.SelectMenu
 import app.mosaicearth.capture.local_training.LocalTrainingPanel
+import app.mosaicearth.capture.localization.AppLanguage
+import app.mosaicearth.capture.localization.LanguageMenu
 import app.mosaicearth.capture.localization.tr
 import app.mosaicearth.capture.projects.*
 import app.mosaicearth.capture.quality.ReviewCaptures
@@ -80,6 +82,10 @@ import java.util.Locale
 import java.util.UUID
 
 class MainActivity : ComponentActivity() {
+    override fun attachBaseContext(newBase: Context) {
+        super.attachBaseContext(AppLanguage.wrap(newBase))
+    }
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
@@ -255,6 +261,12 @@ private fun CaptureRoot(app: CaptureApp, state: CaptureState) {
                     contentPadding = PaddingValues(vertical = 14.dp),
                     modifier = Modifier.fillMaxSize(),
                 ) {
+                    item {
+                        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.End) {
+                            LanguageMenu()
+                        }
+                    }
+
                     item {
                         MosaicHeroBanner(
                             title = stringResource(R.string.home_hero_title),

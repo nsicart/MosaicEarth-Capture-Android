@@ -4,6 +4,7 @@ import android.app.Application
 import androidx.room.Room
 import app.mosaicearth.capture.authentication.Sessions
 import app.mosaicearth.capture.cloud_processing.CloudApi
+import app.mosaicearth.capture.localization.AppLanguage
 import app.mosaicearth.capture.localization.Strings
 import app.mosaicearth.capture.projects.CaptureDatabase
 import app.mosaicearth.capture.projects.CaptureStorage
@@ -28,6 +29,7 @@ class CaptureApp : Application() {
 
     override fun onCreate() {
         super.onCreate()
-        Strings.init(this)
+        AppLanguage.migrate(this)
+        Strings.init(AppLanguage.wrap(this))
     }
 }

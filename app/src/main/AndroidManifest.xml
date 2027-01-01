@@ -17,7 +17,7 @@
     <application android:name=".CaptureApp" android:label="MosaicEarth Capture"
         android:allowBackup="false" android:fullBackupContent="false" android:dataExtractionRules="@xml/extraction_rules"
         android:usesCleartextTraffic="false" android:theme="@style/AppTheme" android:icon="@drawable/ic_capture"
-        android:largeHeap="true">
+        android:largeHeap="true" android:localeConfig="@xml/locales_config" tools:targetApi="33">
         <activity android:name=".MainActivity" android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN"/>

@@ -10,6 +10,10 @@ Contributions to capture ergonomics, on-device photogrammetry, local Gaussian sp
 - Pin externally fetched native binaries by SHA-256 checksum and record all third-party attributions in [THIRD_PARTY_LICENSES.md](THIRD_PARTY_LICENSES.md).
 - Run `./gradlew testDebugUnitTest lintDebug` before opening a pull request. If you modify `viewer-web/`, rebuild `app/src/main/assets/viewer/bundle.js` with `npm --prefix viewer-web ci && npm --prefix viewer-web run build`.
 
+## Translations
+
+The app is available in Catalan (default, `res/values/`), English (`res/values-en/`) and Polish (`res/values-pl/`); the offline viewer keeps its text in `viewer-web/strings.js`. To add a language, translate both, then add it to `AppLanguage`, `res/xml/locales_config.xml`, `resourceConfigurations` in `app/build.gradle.kts` and `LocalizationTest`. Use `message()` instead of `tr()` for statuses that are stored, so they follow later language changes.
+
 ## Repository map
 
 | Location | What it contains |

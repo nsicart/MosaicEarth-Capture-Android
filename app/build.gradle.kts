@@ -56,6 +56,8 @@ android {
         minSdk = if (brushAar == null) 27 else 31
         ndk { abiFilters += "arm64-v8a" }
         targetSdk = 35
+        // Drop library translations into languages the app itself does not support.
+        resourceConfigurations += listOf("ca", "en", "pl")
         versionCode = 6
         versionName = "0.4.2"
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
@@ -115,6 +117,9 @@ android {
     if (brushAar != null) {
         sourceSets.getByName("main").assets.srcDir("../third_party/brush/assets")
     }
+
+    // The language can be changed in the app, so every install needs all of them.
+    bundle { language { enableSplit = false } }
 
     buildFeatures {
         compose = true

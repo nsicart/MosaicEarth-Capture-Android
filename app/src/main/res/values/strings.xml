@@ -629,6 +629,8 @@
 
     <!-- localization -->
     <string name="language_tag">ca</string>
+    <string name="language_choose">Tria l’idioma</string>
+    <string name="language_system">Idioma del sistema</string>
 
     <!-- photogrammetry/NativeMessages.kt -->
     <string name="native_stage_features">Detectant punts clau (RootSIFT)</string>
