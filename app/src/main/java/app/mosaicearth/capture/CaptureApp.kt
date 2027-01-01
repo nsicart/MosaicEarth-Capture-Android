@@ -4,6 +4,7 @@ import android.app.Application
 import androidx.room.Room
 import app.mosaicearth.capture.authentication.Sessions
 import app.mosaicearth.capture.cloud_processing.CloudApi
+import app.mosaicearth.capture.localization.Strings
 import app.mosaicearth.capture.projects.CaptureDatabase
 import app.mosaicearth.capture.projects.CaptureStorage
 import app.mosaicearth.capture.rtk.RtkManager
@@ -24,4 +25,9 @@ class CaptureApp : Application() {
     val cloud by lazy { BuildConfig.CAPTURE_ORIGIN.takeIf(String::isNotBlank)?.let { CloudApi(it) } }
     val rtk by lazy { RtkManager(this) }
     val ioScope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
+
+    override fun onCreate() {
+        super.onCreate()
+        Strings.init(this)
+    }
 }

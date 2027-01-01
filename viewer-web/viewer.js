@@ -20,6 +20,9 @@ import { OrbitControls } from "three/examples/jsm/controls/OrbitControls.js";
 import { GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader.js";
 import { PLYLoader } from "three/examples/jsm/loaders/PLYLoader.js";
 import { Viewer, SceneFormat, SceneRevealMode, RenderMode } from "@mkkellogg/gaussian-splats-3d";
+import { localizePage, t } from "./strings.js";
+
+localizePage();
 
 // In-memory Blob URL short-circuit so GLTFLoader / ImageBitmapLoader never relies on Android WebView network interception for blob: URLs
 const blobRegistry = new Map();
@@ -126,7 +129,7 @@ function formatCount(n) {
 }
 
 function fail(msg) {
-    status.textContent = msg || "L’actiu no es pot renderitzar al visor mòbil. Pots exportar-lo o pujar-lo a MosaicEarth.";
+    status.textContent = msg || t("error_render");
     status.hidden = false;
     reset.disabled = true;
     document.body.dataset.viewer = "error";
@@ -203,7 +206,7 @@ async function setupThreeOrbitScene() {
     renderer.setSize(width, height);
     renderer.domElement.addEventListener("webglcontextlost", (e) => {
         e.preventDefault();
-        fail("Context WebGL perdut per límit de memòria gràfica.");
+        fail(t("error_webgl_lost"));
     });
     root.innerHTML = "";
     root.appendChild(renderer.domElement);
@@ -258,7 +261,7 @@ async function setupThreeOrbitScene() {
 
         if (!gridBtnCreated) {
             gridBtnCreated = true;
-            const gridBtn = addButton("Graella", (btn) => {
+            const gridBtn = addButton(t("grid"), (btn) => {
                 if (gridHelper) {
                     gridHelper.visible = !gridHelper.visible;
                     btn.classList.toggle("active", gridHelper.visible);
@@ -296,15 +299,15 @@ async function setupThreeOrbitScene() {
 }
 
 async function loadMeshGlb() {
-    status.textContent = "Carregant malla 3D texturitzada (.glb)…";
+    status.textContent = t("loading_mesh");
     const ctx = await setupThreeOrbitScene();
     const res = await fetch("/model/scene." + format);
-    if (!res.ok) throw new Error("No s'ha pogut llegir el fitxer GLB (" + res.status + ")");
+    if (!res.ok) throw new Error(t("error_read_glb", res.status));
     const arrayBuffer = await res.arrayBuffer();
 
     const loader = new GLTFLoader();
     const gltf = await loader.parseAsync(arrayBuffer, "");
-    if (!gltf || !gltf.scene) throw new Error("Fitxer GLB buit");
+    if (!gltf || !gltf.scene) throw new Error(t("error_empty_glb"));
 
     let triangles = 0;
     let vertices = 0;
@@ -326,25 +329,25 @@ async function loadMeshGlb() {
     ctx.frameObject(gltf.scene);
 
     let wireframe = false;
-    addButton("Filferro", (btn) => {
+    addButton(t("wireframe"), (btn) => {
         wireframe = !wireframe;
         for (const m of materials) m.wireframe = wireframe;
         btn.classList.toggle("active", wireframe);
     });
-    showStats("MALLA 3D", `${formatCount(triangles)} tris · ${formatCount(vertices)} vèrtexs`);
+    showStats(t("tag_mesh"), t("mesh_stats", formatCount(triangles), formatCount(vertices)));
 }
 
 async function loadPointCloudPly() {
-    status.textContent = "Carregant núvol de punts 3D (.ply)…";
+    status.textContent = t("loading_points");
     const ctx = await setupThreeOrbitScene();
     const res = await fetch("/model/scene." + format);
-    if (!res.ok) throw new Error("No s'ha pogut llegir el núvol PLY (" + res.status + ")");
+    if (!res.ok) throw new Error(t("error_read_ply", res.status));
     const arrayBuffer = await res.arrayBuffer();
 
     const loader = new PLYLoader();
     const geometry = loader.parse(arrayBuffer);
     const posAttr = geometry.getAttribute("position");
-    if (!posAttr || posAttr.count <= 0) throw new Error("Núvol PLY buit");
+    if (!posAttr || posAttr.count <= 0) throw new Error(t("error_empty_ply"));
     geometry.computeBoundingBox();
     const box = geometry.boundingBox;
     const size = box ? box.getSize(new Vector3()) : new Vector3(1, 1, 1);
@@ -365,15 +368,15 @@ async function loadPointCloudPly() {
     ptSize = Math.max(extent * 0.0075, 0.004);
     mat.size = ptSize;
 
-    addButton("Punts −", () => {
+    addButton(t("points_smaller"), () => {
         ptSize = Math.max(extent * 0.001, ptSize * 0.75);
         mat.size = ptSize;
     });
-    addButton("Punts +", () => {
+    addButton(t("points_larger"), () => {
         ptSize = Math.min(extent * 0.08, ptSize * 1.33);
         mat.size = ptSize;
     });
-    showStats("NÚVOL PLY", `${formatCount(posAttr.count)} punts`);
+    showStats(t("tag_points"), t("point_stats", formatCount(posAttr.count)));
 }
 
 function decodeSimpleTiffToImageData(buffer) {
@@ -447,7 +450,7 @@ function decodeSimpleTiffToImageData(buffer) {
 
 async function loadRasterPreview() {
     await waitForViewportSize();
-    status.textContent = "Carregant capa ràster GeoTIFF…";
+    status.textContent = t("loading_raster");
     let bitmapSource = null;
     try {
         const res = await fetch("/model/preview.png");
@@ -574,14 +577,14 @@ async function loadRasterPreview() {
     fit();
     status.hidden = true;
     document.body.dataset.viewer = "ready";
-    const tag = role === "dsm" ? "MDS GEOTIFF" : "ORTOFOTO GEOTIFF";
+    const tag = role === "dsm" ? t("tag_dsm") : t("tag_orthophoto");
     showStats(tag, `${bitmapSource.width} × ${bitmapSource.height} px`);
 }
 
 // Pure-WebGL Gaussian sprite fallback if WASM / Blob Worker is ever restricted on a custom WebView ROM
 async function loadGaussianShaderFallback() {
     const res = await fetch("/model/scene." + format);
-    if (!res.ok) throw new Error("No s'ha pogut llegir el fitxer Gaussian");
+    if (!res.ok) throw new Error(t("error_read_gaussian"));
     const buf = await res.arrayBuffer();
     const bytes = new Uint8Array(buf);
     const dv = new DataView(buf);
@@ -724,7 +727,7 @@ async function loadGaussianShaderFallback() {
 async function loadGaussianSplat() {
     if (!Object.prototype.hasOwnProperty.call(gaussianFormats, format)) throw new Error("Format");
     const dims = await waitForViewportSize();
-    status.textContent = "Carregant el model 3D Gaussian Splat…";
+    status.textContent = t("loading_gaussian");
     root.innerHTML = "";
 
     let viewer = null;
@@ -766,7 +769,7 @@ async function loadGaussianSplat() {
 
         viewer.renderer.domElement.addEventListener("webglcontextlost", (e) => {
             e.preventDefault();
-            fail("Context WebGL perdut per límit de memòria gràfica.");
+            fail(t("error_webgl_lost"));
         });
 
         await viewer.addSplatScene("/model/scene." + format, {
@@ -828,7 +831,7 @@ async function loadGaussianSplat() {
             [0, 0, 1],
         ];
         let upIdx = 0;
-        addButton("Gira eix", async () => {
+        addButton(t("rotate_axis"), async () => {
             upIdx = (upIdx + 1) % upAxes.length;
             viewer.camera.up.set(...upAxes[upIdx]);
             viewer.controls.update();
@@ -876,5 +879,5 @@ async function main() {
 main().catch((error) => {
     console.error(error);
     const detail = error && error.message ? ` (${error.message})` : "";
-    fail(`L’actiu no s’ha pogut mostrar al visor mòbil${detail}.`);
+    fail(t("error_show", detail));
 });

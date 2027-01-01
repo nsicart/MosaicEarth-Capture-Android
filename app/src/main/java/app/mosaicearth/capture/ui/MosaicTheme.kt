@@ -18,6 +18,7 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.buildAnnotatedString
@@ -27,6 +28,7 @@ import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import app.mosaicearth.capture.R
 
 /**
  * Official MosaicEarth Platform Design Tokens (aligned with MosaicEarth Web & Desktop).
@@ -188,7 +190,7 @@ fun MosaicTopBar(
                     ) {
                         Icon(
                             imageVector = Icons.AutoMirrored.Filled.ArrowBack,
-                            contentDescription = "Enrere",
+                            contentDescription = stringResource(R.string.action_back),
                             tint = MosaicColors.TextPrimary,
                             modifier = Modifier.size(18.dp),
                         )

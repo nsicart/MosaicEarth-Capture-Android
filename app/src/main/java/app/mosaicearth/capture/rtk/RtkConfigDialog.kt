@@ -32,12 +32,16 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import app.mosaicearth.capture.R
+import app.mosaicearth.capture.localization.localized
+import app.mosaicearth.capture.localization.tr
 import app.mosaicearth.capture.ui.MosaicBadge
 import app.mosaicearth.capture.ui.MosaicCard
 import app.mosaicearth.capture.ui.MosaicColors
@@ -72,14 +76,14 @@ fun RtkStatusCard(
         }
     } else {
         val target = when (state.settings.transportMode) {
-            RtkTransportMode.OFF -> "Configura un receptor GNSS RTK"
-            RtkTransportMode.BLUETOOTH_SPP -> state.settings.bluetoothName.ifBlank { "Bluetooth SPP" }
-            RtkTransportMode.BLUETOOTH_BLE -> state.settings.bleName.ifBlank { state.settings.bleAddress }.ifBlank { "Bluetooth BLE" }
+            RtkTransportMode.OFF -> stringResource(R.string.rtk_configure_hint)
+            RtkTransportMode.BLUETOOTH_SPP -> state.settings.bluetoothName.ifBlank { stringResource(R.string.transport_bt) }
+            RtkTransportMode.BLUETOOTH_BLE -> state.settings.bleName.ifBlank { state.settings.bleAddress }.ifBlank { stringResource(R.string.transport_ble) }
             RtkTransportMode.USB_SERIAL -> "USB-C OTG @ ${state.settings.usbBaudRate}"
-            RtkTransportMode.TCP_LAN -> state.settings.tcpHost.ifBlank { "Wi-Fi / TCP" }
-            RtkTransportMode.MOCK_LOCATION -> "Mock Location"
+            RtkTransportMode.TCP_LAN -> state.settings.tcpHost.ifBlank { stringResource(R.string.transport_tcp) }
+            RtkTransportMode.MOCK_LOCATION -> stringResource(R.string.transport_mock)
         }
-        "$target · ${state.statusMessage}"
+        "$target · ${state.statusMessage.localized()}"
     }
 
     MosaicCard(highlighted = fix?.fixQuality == RtkFixQuality.RTK_FIX, padding = 14.dp) {
@@ -114,7 +118,7 @@ fun RtkStatusCard(
                         horizontalArrangement = Arrangement.spacedBy(6.dp),
                     ) {
                         Text(
-                            text = "Receptor GNSS RTK",
+                            text = stringResource(R.string.rtk_title),
                             style = MaterialTheme.typography.titleSmall,
                             color = MosaicColors.TextPrimary,
                         )
@@ -141,7 +145,7 @@ fun RtkStatusCard(
                 modifier = Modifier.height(34.dp),
                 shape = RoundedCornerShape(8.dp),
             ) {
-                Text("Configura", style = MaterialTheme.typography.labelMedium)
+                Text(stringResource(R.string.rtk_configure), style = MaterialTheme.typography.labelMedium)
             }
         }
     }
@@ -276,7 +280,7 @@ fun RtkConfigDialog(
             ) {
                 Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                     Icon(Icons.Default.SatelliteAlt, contentDescription = null, tint = MosaicColors.Lime, modifier = Modifier.size(20.dp))
-                    Text("Receptor GNSS RTK extern", fontSize = 17.sp)
+                    Text(stringResource(R.string.rtk_dialog_title), fontSize = 17.sp)
                 }
                 IconButton(
                     onClick = {
@@ -286,7 +290,7 @@ fun RtkConfigDialog(
                     },
                     modifier = Modifier.size(28.dp),
                 ) {
-                    Icon(Icons.Default.Close, contentDescription = "Tanca", tint = MosaicColors.TextSecondary)
+                    Icon(Icons.Default.Close, contentDescription = stringResource(R.string.action_close), tint = MosaicColors.TextSecondary)
                 }
             }
         },
@@ -299,13 +303,13 @@ fun RtkConfigDialog(
             ) {
                 Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                     MosaicMetricPill(
-                        label = "Estat Fix",
+                        label = stringResource(R.string.rtk_fix_status),
                         value = fix?.fixQuality?.shortLabel ?: state.connectionState.label,
                         accent = fixColor,
                         modifier = Modifier.weight(1f),
                     )
                     MosaicMetricPill(
-                        label = "Precisió H / V",
+                        label = stringResource(R.string.rtk_accuracy),
                         value = if (fix != null) {
                             String.format(Locale.US, "%.1f / %.1f cm", fix.horizontalAccuracyM * 100.0, fix.verticalAccuracyM * 100.0)
                         } else "—",
@@ -315,7 +319,7 @@ fun RtkConfigDialog(
                 }
 
                 Text(
-                    text = state.statusMessage + if (fix != null) {
+                    text = state.statusMessage.localized() + if (fix != null) {
                         " · ${fix.satellites} sat · ${String.format(Locale.US, "%.1f Hz", state.updateRateHz)}"
                     } else "",
                     style = MaterialTheme.typography.bodySmall,
@@ -324,7 +328,7 @@ fun RtkConfigDialog(
 
                 MosaicSegmentedBar(
                     options = listOf(
-                        "Connexió" to Icons.Default.SettingsInputAntenna,
+                        stringResource(R.string.rtk_tab_connection) to Icons.Default.SettingsInputAntenna,
                         "NTRIP" to Icons.Default.Wifi,
                         "Lever Arm" to Icons.Default.Tune,
                     ),
@@ -334,7 +338,7 @@ fun RtkConfigDialog(
 
                 when (activeTab) {
                     0 -> {
-                        MosaicSectionTitle("Tipus de connexió")
+                        MosaicSectionTitle(stringResource(R.string.rtk_connection_type))
                         FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
                             for (mode in listOf(
                                 RtkTransportMode.BLUETOOTH_SPP,
@@ -374,7 +378,7 @@ fun RtkConfigDialog(
                                     ) {
                                         Icon(Icons.Default.Bluetooth, contentDescription = null, modifier = Modifier.size(16.dp))
                                         Spacer(Modifier.width(6.dp))
-                                        Text("Autoritza permís Bluetooth")
+                                        Text(stringResource(R.string.rtk_bt_grant))
                                     }
                                 } else {
                                     Row(
@@ -382,19 +386,19 @@ fun RtkConfigDialog(
                                         horizontalArrangement = Arrangement.SpaceBetween,
                                         verticalAlignment = Alignment.CenterVertically,
                                     ) {
-                                        Text("Dispositius Bluetooth aparellats", style = MaterialTheme.typography.labelMedium, color = MosaicColors.TextSecondary)
+                                        Text(stringResource(R.string.rtk_bt_paired), style = MaterialTheme.typography.labelMedium, color = MosaicColors.TextSecondary)
                                         TextButton(
                                             onClick = { pairedDevices = rtk.pairedDevices() },
                                             contentPadding = PaddingValues(horizontal = 8.dp, vertical = 2.dp),
                                         ) {
                                             Icon(Icons.Default.Refresh, contentDescription = null, modifier = Modifier.size(15.dp))
                                             Spacer(Modifier.width(4.dp))
-                                            Text("Actualitza", fontSize = 12.sp)
+                                            Text(stringResource(R.string.action_refresh), fontSize = 12.sp)
                                         }
                                     }
                                     if (pairedDevices.isEmpty()) {
                                         Text(
-                                            text = "No hi ha dispositius Bluetooth aparellats. Aparella el receptor GNSS als ajustos Bluetooth d’Android.",
+                                            text = stringResource(R.string.rtk_bt_none),
                                             style = MaterialTheme.typography.bodySmall,
                                             color = MosaicColors.Amber,
                                         )
@@ -430,7 +434,7 @@ fun RtkConfigDialog(
                                     ) {
                                         Icon(Icons.Default.Bluetooth, contentDescription = null, modifier = Modifier.size(16.dp))
                                         Spacer(Modifier.width(6.dp))
-                                        Text("Autoritza escaneig Bluetooth LE")
+                                        Text(stringResource(R.string.rtk_ble_grant))
                                     }
                                 } else {
                                     OutlinedButton(
@@ -439,14 +443,14 @@ fun RtkConfigDialog(
                                     ) {
                                         Icon(Icons.Default.Search, contentDescription = null, modifier = Modifier.size(16.dp))
                                         Spacer(Modifier.width(6.dp))
-                                        Text(if (state.bleScanning) "Escanejant BLE… (toca per aturar)" else "Escaneja receptors BLE propers")
+                                        Text(if (state.bleScanning) stringResource(R.string.rtk_ble_scanning) else stringResource(R.string.rtk_ble_scan))
                                     }
                                     if (state.bleDevices.isEmpty()) {
                                         Text(
                                             text = if (settings.bleAddress.isNotBlank()) {
-                                                "Seleccionat: ${settings.bleName.ifBlank { settings.bleAddress }} (${settings.bleAddress})"
+                                                stringResource(R.string.rtk_ble_selected, settings.bleName.ifBlank { settings.bleAddress }, settings.bleAddress)
                                             } else {
-                                                "Compatible amb Nordic UART, u-blox SPS, Reach RX i ponts BLE sèrie."
+                                                stringResource(R.string.rtk_ble_compat)
                                             },
                                             style = MaterialTheme.typography.bodySmall,
                                             color = MosaicColors.TextSecondary,
@@ -474,19 +478,19 @@ fun RtkConfigDialog(
                                     horizontalArrangement = Arrangement.SpaceBetween,
                                     verticalAlignment = Alignment.CenterVertically,
                                 ) {
-                                    Text("Receptors USB-C OTG", style = MaterialTheme.typography.labelMedium, color = MosaicColors.TextSecondary)
+                                    Text(stringResource(R.string.rtk_usb_receivers), style = MaterialTheme.typography.labelMedium, color = MosaicColors.TextSecondary)
                                     TextButton(
                                         onClick = { rtk.refreshUsbDevices() },
                                         contentPadding = PaddingValues(horizontal = 8.dp, vertical = 2.dp),
                                     ) {
                                         Icon(Icons.Default.Refresh, contentDescription = null, modifier = Modifier.size(15.dp))
                                         Spacer(Modifier.width(4.dp))
-                                        Text("Detecta USB-C", fontSize = 12.sp)
+                                        Text(stringResource(R.string.rtk_usb_detect), fontSize = 12.sp)
                                     }
                                 }
                                 if (state.usbDevices.isEmpty()) {
                                     Text(
-                                        text = "Connecta un receptor GNSS per cable USB-C OTG (CDC-ACM, u-blox ZED-F9P, CP210x, FTDI o CH340).",
+                                        text = stringResource(R.string.rtk_usb_none),
                                         style = MaterialTheme.typography.bodySmall,
                                         color = MosaicColors.Amber,
                                     )
@@ -506,13 +510,13 @@ fun RtkConfigDialog(
                                                     onClick = { rtk.requestUsbPermission(usb.deviceName) {} },
                                                     modifier = Modifier.fillMaxWidth(),
                                                 ) {
-                                                    Text("Autoritza accés USB a ${usb.displayName}")
+                                                    Text(stringResource(R.string.rtk_usb_grant, usb.displayName))
                                                 }
                                             }
                                         }
                                     }
                                 }
-                                Text("Velocitat sèrie (Baud rate)", style = MaterialTheme.typography.labelSmall, color = MosaicColors.TextSecondary)
+                                Text(stringResource(R.string.rtk_usb_baud), style = MaterialTheme.typography.labelSmall, color = MosaicColors.TextSecondary)
                                 FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
                                     for (baud in UsbSerialProtocol.SUPPORTED_BAUD_RATES) {
                                         FilterChip(
@@ -529,7 +533,7 @@ fun RtkConfigDialog(
                                     OutlinedTextField(
                                         value = tcpHost,
                                         onValueChange = { tcpHost = it },
-                                        label = { Text("IP o Host (NMEA / LLH)") },
+                                        label = { Text(stringResource(R.string.rtk_tcp_host)) },
                                         placeholder = { Text("192.168.4.1") },
                                         singleLine = true,
                                         modifier = Modifier.weight(1.7f),
@@ -552,11 +556,11 @@ fun RtkConfigDialog(
                                     ) {
                                         Icon(Icons.Default.MyLocation, contentDescription = null, modifier = Modifier.size(16.dp))
                                         Spacer(Modifier.width(6.dp))
-                                        Text("Autoritza ubicació precisa")
+                                        Text(stringResource(R.string.rtk_mock_grant))
                                     }
                                 }
                                 Text(
-                                    text = "Rep la posició RTK i frases NMEA d’apps externes via Mock Location d’Android (Trimble Mobile Manager, Leica Zeno Connect, Emlid Flow, SW Maps…).",
+                                    text = stringResource(R.string.rtk_mock_body),
                                     style = MaterialTheme.typography.bodySmall,
                                     color = MosaicColors.TextSecondary,
                                 )
@@ -579,7 +583,7 @@ fun RtkConfigDialog(
                             ),
                         ) {
                             Text(
-                                text = if (active) "Desconnecta receptor" else "Connecta receptor ara",
+                                text = if (active) stringResource(R.string.rtk_disconnect) else stringResource(R.string.rtk_connect_now),
                                 fontWeight = FontWeight.Bold,
                             )
                         }
@@ -587,7 +591,7 @@ fun RtkConfigDialog(
 
                     1 -> {
                         Text(
-                            text = "Correccions diferencials RTCM3 directament al receptor (ideal per plaques u-blox ZED-F9P, LC29H o receptors per USB-C / Bluetooth sense client NTRIP intern).",
+                            text = stringResource(R.string.ntrip_body),
                             style = MaterialTheme.typography.bodySmall,
                             color = MosaicColors.TextSecondary,
                         )
@@ -597,9 +601,9 @@ fun RtkConfigDialog(
                             verticalAlignment = Alignment.CenterVertically,
                         ) {
                             Column(Modifier.weight(1f)) {
-                                Text("Client NTRIP integrat", style = MaterialTheme.typography.titleSmall)
+                                Text(stringResource(R.string.ntrip_client), style = MaterialTheme.typography.titleSmall)
                                 Text(
-                                    text = state.ntripStatus,
+                                    text = state.ntripStatus.localized(),
                                     style = MaterialTheme.typography.bodySmall,
                                     color = when (state.ntripState) {
                                         NtripConnectionState.CONNECTED -> MosaicColors.Emerald
@@ -622,7 +626,7 @@ fun RtkConfigDialog(
                             OutlinedTextField(
                                 value = ntripHost,
                                 onValueChange = { ntripHost = it },
-                                label = { Text("Servidor / Caster") },
+                                label = { Text(stringResource(R.string.ntrip_host)) },
                                 placeholder = { Text("ntrip.icgc.cat") },
                                 singleLine = true,
                                 modifier = Modifier.weight(1.8f),
@@ -651,9 +655,9 @@ fun RtkConfigDialog(
                                     scope.launch {
                                         try {
                                             mountpoints = rtk.fetchNtripMountpoints(ntripHost, port, ntripUseTls)
-                                            if (mountpoints.isEmpty()) mountpointsError = "Cap mountpoint trobat al Sourcetable."
+                                            if (mountpoints.isEmpty()) mountpointsError = tr(R.string.ntrip_no_mountpoints)
                                         } catch (e: Exception) {
-                                            mountpointsError = e.message ?: "No s'ha pogut carregar el Sourcetable."
+                                            mountpointsError = e.message ?: tr(R.string.ntrip_sourcetable_failed)
                                         } finally {
                                             loadingMountpoints = false
                                         }
@@ -662,7 +666,7 @@ fun RtkConfigDialog(
                             ) {
                                 Icon(Icons.Default.Search, contentDescription = null, modifier = Modifier.size(16.dp))
                                 Spacer(Modifier.width(6.dp))
-                                Text(if (loadingMountpoints) "Carregant…" else "Cerca mountpoints")
+                                Text(if (loadingMountpoints) stringResource(R.string.status_loading) else stringResource(R.string.ntrip_search))
                             }
                             Row(verticalAlignment = Alignment.CenterVertically) {
                                 Text("TLS", style = MaterialTheme.typography.bodySmall)
@@ -713,14 +717,14 @@ fun RtkConfigDialog(
                             OutlinedTextField(
                                 value = ntripUser,
                                 onValueChange = { ntripUser = it },
-                                label = { Text("Usuari") },
+                                label = { Text(stringResource(R.string.ntrip_user)) },
                                 singleLine = true,
                                 modifier = Modifier.weight(1f),
                             )
                             OutlinedTextField(
                                 value = ntripPass,
                                 onValueChange = { ntripPass = it },
-                                label = { Text("Contrasenya") },
+                                label = { Text(stringResource(R.string.field_password)) },
                                 singleLine = true,
                                 visualTransformation = PasswordVisualTransformation(),
                                 modifier = Modifier.weight(1f),
@@ -731,13 +735,13 @@ fun RtkConfigDialog(
                             horizontalArrangement = Arrangement.SpaceBetween,
                             verticalAlignment = Alignment.CenterVertically,
                         ) {
-                            Text("Envia NMEA GGA periòdic (VRS)", style = MaterialTheme.typography.bodySmall)
+                            Text(stringResource(R.string.ntrip_send_gga), style = MaterialTheme.typography.bodySmall)
                             Switch(checked = ntripSendGga, onCheckedChange = { ntripSendGga = it })
                         }
                     }
 
                     2 -> {
-                        MosaicSectionTitle("Perfil de Lever Arm (antena ↔ lent càmera)")
+                        MosaicSectionTitle(stringResource(R.string.lever_title))
                         FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
                             for (preset in LeverArmProfile.PRESETS) {
                                 FilterChip(
@@ -749,7 +753,7 @@ fun RtkConfigDialog(
                                         latencyMsText = preset.latencyCompensationMs.toString()
                                         applyEdits(preset.id, preset.name)
                                     },
-                                    label = { Text(preset.name, fontSize = 11.5.sp) },
+                                    label = { Text(preset.displayName, fontSize = 11.5.sp) },
                                 )
                             }
                             for (custom in settings.savedProfiles) {
@@ -766,7 +770,7 @@ fun RtkConfigDialog(
                                     trailingIcon = {
                                         Icon(
                                             imageVector = Icons.Default.Delete,
-                                            contentDescription = "Elimina perfil",
+                                            contentDescription = stringResource(R.string.lever_delete),
                                             modifier = Modifier
                                                 .size(15.dp)
                                                 .clickable { rtk.deleteCustomProfile(custom.id) },
@@ -780,21 +784,21 @@ fun RtkConfigDialog(
                             OutlinedTextField(
                                 value = upMmText,
                                 onValueChange = { upMmText = it },
-                                label = { Text("Alçada mm") },
+                                label = { Text(stringResource(R.string.lever_height)) },
                                 singleLine = true,
                                 modifier = Modifier.weight(1f),
                             )
                             OutlinedTextField(
                                 value = rightMmText,
                                 onValueChange = { rightMmText = it },
-                                label = { Text("Lat. mm") },
+                                label = { Text(stringResource(R.string.lever_lateral)) },
                                 singleLine = true,
                                 modifier = Modifier.weight(1f),
                             )
                             OutlinedTextField(
                                 value = fwdMmText,
                                 onValueChange = { fwdMmText = it },
-                                label = { Text("Prof. mm") },
+                                label = { Text(stringResource(R.string.lever_depth)) },
                                 singleLine = true,
                                 modifier = Modifier.weight(1f),
                             )
@@ -804,15 +808,15 @@ fun RtkConfigDialog(
                             OutlinedTextField(
                                 value = latencyMsText,
                                 onValueChange = { latencyMsText = it.filter(Char::isDigit).take(4) },
-                                label = { Text("Latència (ms)") },
+                                label = { Text(stringResource(R.string.lever_latency)) },
                                 singleLine = true,
                                 modifier = Modifier.weight(1f),
                             )
                             OutlinedTextField(
                                 value = customProfileName,
                                 onValueChange = { customProfileName = it.take(40) },
-                                label = { Text("Nom nou perfil") },
-                                placeholder = { Text("El meu mòbil") },
+                                label = { Text(stringResource(R.string.lever_name)) },
+                                placeholder = { Text(stringResource(R.string.lever_name_hint)) },
                                 singleLine = true,
                                 modifier = Modifier.weight(1.6f),
                             )
@@ -822,7 +826,7 @@ fun RtkConfigDialog(
                                     val right = rightMmText.replace(',', '.').toDoubleOrNull()?.coerceIn(-500.0, 500.0) ?: 0.0
                                     val fwd = fwdMmText.replace(',', '.').toDoubleOrNull()?.coerceIn(-500.0, 500.0) ?: 0.0
                                     val lat = latencyMsText.toLongOrNull()?.coerceIn(0L, 1000L) ?: 80L
-                                    val label = customProfileName.trim().ifBlank { "Perfil ${up.toInt()}/${fwd.toInt()} mm" }
+                                    val label = customProfileName.trim().ifBlank { tr(R.string.lever_default_name, up.toInt(), fwd.toInt()) }
                                     rtk.saveCustomProfile(
                                         LeverArmProfile(
                                             id = "custom_${System.currentTimeMillis()}",
@@ -836,11 +840,11 @@ fun RtkConfigDialog(
                                     customProfileName = ""
                                 },
                             ) {
-                                Icon(Icons.Default.Save, contentDescription = "Desa perfil", tint = MosaicColors.Lime)
+                                Icon(Icons.Default.Save, contentDescription = stringResource(R.string.lever_save), tint = MosaicColors.Lime)
                             }
                         }
 
-                        MosaicSectionTitle("Cota vertical i disparador RTK")
+                        MosaicSectionTitle(stringResource(R.string.rtk_vertical_title))
                         FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
                             for (mode in RtkAltitudeMode.entries) {
                                 FilterChip(
@@ -857,7 +861,7 @@ fun RtkConfigDialog(
                             OutlinedTextField(
                                 value = distStepText,
                                 onValueChange = { distStepText = it },
-                                label = { Text("Pas auto (m)") },
+                                label = { Text(stringResource(R.string.rtk_auto_step)) },
                                 singleLine = true,
                                 modifier = Modifier.weight(1f),
                             )
@@ -866,7 +870,7 @@ fun RtkConfigDialog(
                                 verticalAlignment = Alignment.CenterVertically,
                                 horizontalArrangement = Arrangement.SpaceBetween,
                             ) {
-                                Text("Només amb FIX", style = MaterialTheme.typography.bodySmall)
+                                Text(stringResource(R.string.rtk_only_fix), style = MaterialTheme.typography.bodySmall)
                                 Switch(
                                     checked = settings.requireFixForAuto,
                                     onCheckedChange = { v -> rtk.updateSettings { it.copy(requireFixForAuto = v) } },
@@ -888,7 +892,7 @@ fun RtkConfigDialog(
                     containerColor = MosaicColors.Lime,
                     contentColor = MosaicColors.OnLime,
                 ),
-            ) { Text("Desa i tanca", fontWeight = FontWeight.Bold) }
+            ) { Text(stringResource(R.string.rtk_save_close), fontWeight = FontWeight.Bold) }
         },
     )
 }

@@ -10,6 +10,8 @@ import android.provider.OpenableColumns
 import androidx.documentfile.provider.DocumentFile
 import androidx.exifinterface.media.ExifInterface
 import app.mosaicearth.capture.CaptureApp
+import app.mosaicearth.capture.R
+import app.mosaicearth.capture.localization.tr
 import app.mosaicearth.capture.quality.Quality
 import app.mosaicearth.capture.rtk.LeverArmProfile
 import app.mosaicearth.capture.rtk.RtkAltitudeMode
@@ -104,9 +106,9 @@ class CaptureStorage(private val appContext: Context, private val dao: ProjectsD
                 rtkFixQuality = rtkPose.fixQuality.nmeaCode,
             )
         }
-        require(media.bytes > 0) { "El fitxer de captura és buit." }
+        require(media.bytes > 0) { tr(R.string.error_capture_empty) }
         val dest = file(media)
-        check(source.renameTo(dest)) { "No s’ha pogut desar el fitxer." }
+        check(source.renameTo(dest)) { tr(R.string.error_save_file) }
         if (kind == MediaKind.PHOTO && rtkPose != null) {
             runCatching { rtkSidecarFile(media).writeText(rtkPose.toJson().toString(), Charsets.UTF_8) }
         } else if (kind == MediaKind.VIDEO && pendingTrackFile != null) {
@@ -139,7 +141,7 @@ class CaptureStorage(private val appContext: Context, private val dao: ProjectsD
         val maxBytes = if (isVideo) 1024L * 1024L * 1024L else 120L * 1024L * 1024L
         val temp = pending(kind)
         try {
-            checkNotNull(resolver.openInputStream(uri)) { "No s’ha pogut llegir el fitxer seleccionat." }
+            checkNotNull(resolver.openInputStream(uri)) { tr(R.string.error_read_selected_file) }
                 .use { it.copyBoundedTo(temp, maxBytes) }
             if (kind == MediaKind.PHOTO && !isJpegMagic(temp)) {
                 convertImageToJpegInPlace(temp)
@@ -159,7 +161,7 @@ class CaptureStorage(private val appContext: Context, private val dao: ProjectsD
         onProgress: (suspend (Int, Int) -> Unit)? = null
     ): FolderImportSummary {
         val root = DocumentFile.fromTreeUri(appContext, treeUri)
-            ?: error("No s’ha pogut accedir a la carpeta o targeta SD.")
+            ?: error(tr(R.string.error_open_folder))
         val candidates = mutableListOf<DocumentFile>()
         fun collect(dir: DocumentFile, depth: Int) {
             if (depth > 5 || candidates.size >= 400) return
@@ -177,7 +179,7 @@ class CaptureStorage(private val appContext: Context, private val dao: ProjectsD
         collect(root, 0)
         candidates.sortBy { it.name.orEmpty() }
         require(candidates.isNotEmpty()) {
-            "No s’han trobat fotografies (JPG/PNG/WEBP/HEIC) ni vídeos (MP4/MOV) a la carpeta seleccionada."
+            tr(R.string.error_folder_no_media)
         }
         var photos = 0
         var videos = 0
@@ -190,7 +192,7 @@ class CaptureStorage(private val appContext: Context, private val dao: ProjectsD
                 if (media.kind == MediaKind.PHOTO) photos++ else videos++
             }
         }
-        require(imported.isNotEmpty()) { "No s’ha pogut importar cap fitxer vàlid de la carpeta." }
+        require(imported.isNotEmpty()) { tr(R.string.error_folder_import_none) }
         maybePopulateProjectGpsFromMedia(projectId, imported)
         val gpsCount = imported.count { it.gpsLatitude != null && it.gpsLongitude != null }
         return FolderImportSummary(photos, videos, gpsCount)
@@ -243,7 +245,7 @@ class CaptureStorage(private val appContext: Context, private val dao: ProjectsD
     private fun convertImageToJpegInPlace(file: File) {
         val preservedExif = runCatching { ExifInterface(file) }.getOrNull()
         val rawBmp = BitmapFactory.decodeFile(file.path)
-            ?: throw IllegalArgumentException("Format d’imatge no compatible. Usa JPG, PNG, WEBP o HEIC.")
+            ?: throw IllegalArgumentException(tr(R.string.error_image_format))
         val orientation = preservedExif?.getAttributeInt(ExifInterface.TAG_ORIENTATION, 1) ?: 1
         val bmp = applyExifMatrix(rawBmp, orientation)
         val temp = File.createTempFile("conv-", ".jpg", originals)
@@ -288,14 +290,14 @@ class CaptureStorage(private val appContext: Context, private val dao: ProjectsD
         try {
             retriever.setDataSource(file(video).path)
             val duration = retriever.extractMetadata(MediaMetadataRetriever.METADATA_KEY_DURATION)?.toLongOrNull()
-                ?: error("No s’ha pogut llegir la durada.")
+                ?: error(tr(R.string.error_video_duration))
             val rawWidth = retriever.extractMetadata(MediaMetadataRetriever.METADATA_KEY_VIDEO_WIDTH)?.toIntOrNull()
-                ?: error("Vídeo sense amplada.")
+                ?: error(tr(R.string.error_video_width))
             val rawHeight = retriever.extractMetadata(MediaMetadataRetriever.METADATA_KEY_VIDEO_HEIGHT)?.toIntOrNull()
-                ?: error("Vídeo sense alçada.")
+                ?: error(tr(R.string.error_video_height))
             val rotation = retriever.extractMetadata(MediaMetadataRetriever.METADATA_KEY_VIDEO_ROTATION)?.toIntOrNull() ?: 0
             require(rawWidth > 0 && rawHeight > 0 && duration > 0)
-            require(duration / intervalMs + 1 <= 600) { "Tria un interval més llarg per extreure fins a 600 fotogrames." }
+            require(duration / intervalMs + 1 <= 600) { tr(R.string.error_video_interval) }
             val (dispW, dispH) = if (rotation == 90 || rotation == 270) rawHeight to rawWidth else rawWidth to rawHeight
             val ratio = (resolution.toDouble() / maxOf(dispW, dispH)).coerceAtMost(1.0)
             val dstW = (dispW * ratio).toInt().coerceAtLeast(1)
@@ -399,7 +401,7 @@ class CaptureStorage(private val appContext: Context, private val dao: ProjectsD
                 retriever.release()
             }
         }
-        require(isJpegMagic(source)) { "Cal una fotografia JPEG." }
+        require(isJpegMagic(source)) { tr(R.string.error_jpeg_required) }
         val bounds = BitmapFactory.Options().apply { inJustDecodeBounds = true }
         BitmapFactory.decodeFile(source.path, bounds)
         val exif = ExifInterface(source)

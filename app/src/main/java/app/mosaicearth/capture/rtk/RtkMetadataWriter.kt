@@ -1,6 +1,8 @@
 package app.mosaicearth.capture.rtk
 
 import androidx.exifinterface.media.ExifInterface
+import app.mosaicearth.capture.R
+import app.mosaicearth.capture.localization.tr
 import java.io.ByteArrayOutputStream
 import java.io.File
 import java.text.SimpleDateFormat
@@ -49,7 +51,7 @@ object RtkMetadataWriter {
             check(tmp.renameTo(jpegFile) || run {
                 tmp.copyTo(jpegFile, overwrite = true)
                 true
-            }) { "No s'ha pogut actualitzar el paquet XMP de la fotografia." }
+            }) { tr(R.string.error_xmp_update) }
         } finally {
             tmp.delete()
         }

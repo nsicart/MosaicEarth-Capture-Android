@@ -29,10 +29,13 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import app.mosaicearth.capture.CaptureApp
 import app.mosaicearth.capture.CaptureState
+import app.mosaicearth.capture.R
+import app.mosaicearth.capture.localization.tr
 import app.mosaicearth.capture.projects.CaptureMedia
 import app.mosaicearth.capture.projects.CaptureStorage
 import app.mosaicearth.capture.projects.MediaKind
@@ -79,11 +82,11 @@ fun ReviewCaptures(
         if (uri != null) {
             val exportList = selected.toList()
             state.run(app) {
-                state.transferBanner.value = "Exportant dataset ODM (fotos + geo.txt + CSV)…"
+                state.transferBanner.value = tr(R.string.odm_export_progress)
                 val count = checkNotNull(app.contentResolver.openOutputStream(uri)).use { out ->
                     OdmDatasetExporter.exportProjectOdmZip(app, project, exportList, out)
                 }
-                state.message.value = "Dataset ODM exportat ($count fotos + geo.txt + session_raw.csv)."
+                state.message.value = tr(R.string.odm_export_done, count)
             }
         }
     }
@@ -99,19 +102,19 @@ fun ReviewCaptures(
                     horizontalArrangement = Arrangement.spacedBy(8.dp)
                 ) {
                     MosaicMetricPill(
-                        label = "Seleccionades",
+                        label = stringResource(R.string.review_selected),
                         value = "${selected.size}/${photos.size}",
                         accent = if (selected.size >= 3) MosaicColors.Lime else MosaicColors.Amber,
                         modifier = Modifier.weight(1f)
                     )
                     MosaicMetricPill(
-                        label = if (rtkFixCount > 0) "RTK FIX / GPS" else "Amb GPS EXIF",
+                        label = if (rtkFixCount > 0) "RTK FIX / GPS" else stringResource(R.string.review_with_gps),
                         value = if (rtkFixCount > 0) "$rtkFixCount / $gpsCount" else "$gpsCount",
                         accent = if (rtkFixCount > 0 || gpsCount > 0) MosaicColors.Emerald else MosaicColors.TextSecondary,
                         modifier = Modifier.weight(1f)
                     )
                     MosaicMetricPill(
-                        label = "Borroses / Dup.",
+                        label = stringResource(R.string.review_blurry_dup),
                         value = "$lowSharpCount / $dupSelectedCount",
                         accent = if (lowSharpCount + dupSelectedCount == 0) MosaicColors.Lime else MosaicColors.Amber,
                         modifier = Modifier.weight(1f)
@@ -136,7 +139,7 @@ fun ReviewCaptures(
                         ) {
                             Icon(Icons.Default.CheckCircle, contentDescription = null, modifier = Modifier.size(15.dp))
                             Spacer(Modifier.width(5.dp))
-                            Text("Selecciona totes")
+                            Text(stringResource(R.string.review_select_all))
                         }
                         OutlinedButton(
                             enabled = !busy,
@@ -150,14 +153,14 @@ fun ReviewCaptures(
                                             removed++
                                         }
                                     }
-                                    state.message.value = if (removed > 0) "$removed fotos borroses excloses." else "Cap foto borrosa seleccionada."
+                                    state.message.value = if (removed > 0) tr(R.string.review_blurry_removed, removed) else tr(R.string.review_blurry_none)
                                 }
                             },
                             contentPadding = PaddingValues(horizontal = 11.dp, vertical = 6.dp)
                         ) {
                             Icon(Icons.Default.FilterCenterFocus, contentDescription = null, modifier = Modifier.size(15.dp))
                             Spacer(Modifier.width(5.dp))
-                            Text("Exclou borroses")
+                            Text(stringResource(R.string.review_exclude_blurry))
                         }
                         OutlinedButton(
                             enabled = !busy,
@@ -171,14 +174,14 @@ fun ReviewCaptures(
                                             removed++
                                         }
                                     }
-                                    state.message.value = if (removed > 0) "$removed preses duplicades excloses." else "Cap presa duplicada activa."
+                                    state.message.value = if (removed > 0) tr(R.string.review_dup_removed, removed) else tr(R.string.review_dup_none)
                                 }
                             },
                             contentPadding = PaddingValues(horizontal = 11.dp, vertical = 6.dp)
                         ) {
                             Icon(Icons.Default.ContentCopy, contentDescription = null, modifier = Modifier.size(15.dp))
                             Spacer(Modifier.width(5.dp))
-                            Text("Exclou duplicades")
+                            Text(stringResource(R.string.review_exclude_dup))
                         }
                         if (hasAnyRtk) {
                             OutlinedButton(
@@ -194,14 +197,14 @@ fun ReviewCaptures(
                                                 removed++
                                             }
                                         }
-                                        state.message.value = if (removed > 0) "$removed captures sense RTK FIX excloses." else "Totes les actives tenen RTK FIX."
+                                        state.message.value = if (removed > 0) tr(R.string.review_rtk_removed, removed) else tr(R.string.review_rtk_all)
                                     }
                                 },
                                 contentPadding = PaddingValues(horizontal = 11.dp, vertical = 6.dp)
                             ) {
                                 Icon(Icons.Default.SettingsInputAntenna, contentDescription = null, modifier = Modifier.size(15.dp))
                                 Spacer(Modifier.width(5.dp))
-                                Text("Només RTK FIX")
+                                Text(stringResource(R.string.review_only_rtk))
                             }
                         }
                         if (selected.isNotEmpty()) {
@@ -215,7 +218,7 @@ fun ReviewCaptures(
                             ) {
                                 Icon(Icons.Default.FolderZip, contentDescription = null, modifier = Modifier.size(15.dp))
                                 Spacer(Modifier.width(5.dp))
-                                Text("Exporta ODM (geo.txt)")
+                                Text(stringResource(R.string.odm_export_action))
                             }
                         }
                     }
@@ -224,14 +227,14 @@ fun ReviewCaptures(
                 if (captures.isEmpty()) {
                     Spacer(Modifier.height(8.dp))
                     Text(
-                        "Encara no hi ha cap captura en aquest projecte. Fes fotos/vídeo a «Captura» o importa una carpeta SD de dron.",
+                        stringResource(R.string.review_empty),
                         style = MaterialTheme.typography.bodySmall,
                         color = MosaicColors.TextSecondary
                     )
                 } else if (selected.size < 3) {
                     Spacer(Modifier.height(8.dp))
                     Text(
-                        "Selecciona com a mínim 3 fotografies solapades (o extreu fotogrames d’un vídeo) per reconstruir en 3D.",
+                        stringResource(R.string.review_min_photos),
                         style = MaterialTheme.typography.bodySmall,
                         color = MosaicColors.Amber
                     )
@@ -264,7 +267,7 @@ fun ReviewCaptures(
                                 verticalAlignment = Alignment.CenterVertically
                             ) {
                                 Text(
-                                    text = if (capture.sourceVideoId == null) "Fotografia" else "Fotograma vídeo",
+                                    text = if (capture.sourceVideoId == null) stringResource(R.string.media_photo) else stringResource(R.string.media_video_frame),
                                     style = MaterialTheme.typography.titleSmall,
                                     color = MosaicColors.TextPrimary
                                 )
@@ -312,21 +315,21 @@ fun ReviewCaptures(
                                 val sharp = capture.sharpness ?: 0.0
                                 if (sharp < Quality.LOW_SHARPNESS) {
                                     MosaicBadge(
-                                        text = "Borrosa",
+                                        text = stringResource(R.string.review_blurry),
                                         color = MosaicColors.Amber,
                                         containerColor = MosaicColors.AmberContainer,
                                         icon = Icons.Default.WarningAmber
                                     )
                                 } else {
                                     MosaicBadge(
-                                        text = "Nítida (${sharp.toInt()})",
+                                        text = stringResource(R.string.review_sharp, sharp.toInt()),
                                         color = MosaicColors.Lime,
                                         containerColor = MosaicColors.LimeContainer
                                     )
                                 }
                                 if (capture.id in duplicates) {
                                     MosaicBadge(
-                                        text = "Similar",
+                                        text = stringResource(R.string.review_similar),
                                         color = MosaicColors.Amber,
                                         containerColor = MosaicColors.AmberContainer
                                     )
@@ -352,7 +355,7 @@ fun ReviewCaptures(
                             ) {
                                 Icon(
                                     Icons.Default.DeleteOutline,
-                                    contentDescription = "Elimina captura",
+                                    contentDescription = stringResource(R.string.capture_delete),
                                     tint = MosaicColors.TextMuted,
                                     modifier = Modifier.size(18.dp)
                                 )
@@ -375,7 +378,7 @@ fun ReviewCaptures(
                             Icon(Icons.Default.Videocam, contentDescription = null, tint = MosaicColors.Sky)
                         }
                         Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(3.dp)) {
-                            Text("Vídeo capturat / importat", style = MaterialTheme.typography.titleSmall)
+                            Text(stringResource(R.string.media_video), style = MaterialTheme.typography.titleSmall)
                             val secs = (capture.durationMs ?: 0L) / 1000L
                             val mib = String.format(Locale.US, "%.1f MB", capture.bytes / (1024.0 * 1024.0))
                             Text(
@@ -392,7 +395,7 @@ fun ReviewCaptures(
                         ) {
                             Icon(Icons.Default.MovieFilter, contentDescription = null, modifier = Modifier.size(16.dp))
                             Spacer(Modifier.width(5.dp))
-                            Text("Extreu", fontWeight = FontWeight.Bold)
+                            Text(stringResource(R.string.video_extract), fontWeight = FontWeight.Bold)
                         }
                         IconButton(
                             enabled = !busy,
@@ -405,7 +408,7 @@ fun ReviewCaptures(
                         ) {
                             Icon(
                                 Icons.Default.DeleteOutline,
-                                contentDescription = "Elimina vídeo",
+                                contentDescription = stringResource(R.string.video_delete),
                                 tint = MosaicColors.TextMuted,
                                 modifier = Modifier.size(18.dp)
                             )
@@ -420,9 +423,9 @@ fun ReviewCaptures(
         ExtractionDialog(dismiss = { selectedVideo = null }) { intervalMs, resolution ->
             selectedVideo = null
             state.run(app) {
-                state.transferBanner.value = "Extraient fotogrames nítids del vídeo…"
+                state.transferBanner.value = tr(R.string.video_extract_progress)
                 val count = app.storage.extract(video, intervalMs, resolution)
-                state.message.value = "$count fotogrames extrets i seleccionats per al processament."
+                state.message.value = tr(R.string.video_extract_done, count)
             }
         }
     }
@@ -439,7 +442,7 @@ internal fun Thumbnail(file: File, modifier: Modifier) {
     if (image != null) {
         Image(
             bitmap = checkNotNull(image),
-            contentDescription = "Previsualització de la captura",
+            contentDescription = stringResource(R.string.capture_preview),
             modifier = modifier,
             contentScale = ContentScale.Crop
         )
@@ -463,11 +466,11 @@ private fun ExtractionDialog(dismiss: () -> Unit, extract: (Long, Int) -> Unit) 
     )
     AlertDialog(
         onDismissRequest = dismiss,
-        title = { Text("Extreu fotogrames per a 3D / 3DGS") },
+        title = { Text(stringResource(R.string.video_extract_title)) },
         text = {
             Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
                 Text(
-                    "Tria cada quant de temps extreure fotogrames (0.5 s–1.0 s recomanat per a òrbites ràpides o dron):",
+                    stringResource(R.string.video_extract_interval),
                     style = MaterialTheme.typography.bodySmall,
                     color = MosaicColors.TextSecondary
                 )
@@ -480,7 +483,7 @@ private fun ExtractionDialog(dismiss: () -> Unit, extract: (Long, Int) -> Unit) 
                         )
                     }
                 }
-                Text("Resolució màxima del fotograma:", style = MaterialTheme.typography.labelLarge)
+                Text(stringResource(R.string.video_extract_resolution), style = MaterialTheme.typography.labelLarge)
                 FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                     listOf(960, 1280, 1600, 1920).forEach { px ->
                         FilterChip(
@@ -494,9 +497,9 @@ private fun ExtractionDialog(dismiss: () -> Unit, extract: (Long, Int) -> Unit) 
         },
         confirmButton = {
             Button(onClick = { extract(intervalMs, resolution) }) {
-                Text("Extreu fotogrames", fontWeight = FontWeight.Bold)
+                Text(stringResource(R.string.video_extract_action), fontWeight = FontWeight.Bold)
             }
         },
-        dismissButton = { TextButton(onClick = dismiss) { Text("Cancel·la") } }
+        dismissButton = { TextButton(onClick = dismiss) { Text(stringResource(R.string.action_cancel)) } }
     )
 }
