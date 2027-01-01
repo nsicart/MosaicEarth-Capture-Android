@@ -1,5 +1,9 @@
 # User Guide
 
+## Language
+
+The app follows the system language when it is Catalan, English or Polish. To use a different one, tap the globe menu at the top of the home screen. On Android 13 and newer the same setting is available in the system settings under **App languages**.
+
 ## 1. Create a project and capture or import imagery
 
 1. Tap **New Capture**, enter a project name and choose the scene preset (*Object / Sculpture*, *Facade / Room*, or *Terrain / Aerial*).

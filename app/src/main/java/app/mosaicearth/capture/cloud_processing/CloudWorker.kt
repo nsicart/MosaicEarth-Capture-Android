@@ -8,7 +8,10 @@ import android.os.Build
 import androidx.core.app.NotificationCompat
 import androidx.work.*
 import app.mosaicearth.capture.CaptureApp
+import app.mosaicearth.capture.R
 import app.mosaicearth.capture.authentication.Session
+import app.mosaicearth.capture.localization.message
+import app.mosaicearth.capture.localization.tr
 import app.mosaicearth.capture.projects.CaptureMedia
 import app.mosaicearth.capture.projects.Model
 import app.mosaicearth.capture.viewer.ModelFiles
@@ -78,7 +81,7 @@ class CloudWorker(context: Context, params: WorkerParameters) : CoroutineWorker(
         } catch (error: ApiFailure) {
             when {
                 error.code == 401 || error.code == 403 -> {
-                    jobs.progress(id, "Sessió caducada o accés denegat. Torna a iniciar sessió.", job.percent, null)
+                    jobs.progress(id, message(R.string.cloud_status_session_expired), job.percent, null)
                     Result.success()
                 }
                 error.retryable || error.code == 409 -> retry(job)
@@ -87,11 +90,11 @@ class CloudWorker(context: Context, params: WorkerParameters) : CoroutineWorker(
         } catch (_: IOException) {
             retry(job)
         } catch (e: IllegalStateException) {
-            finishWithError(job, e.message ?: "Resposta cloud o dades locals invàlides.")
+            finishWithError(job, e.message ?: message(R.string.cloud_status_invalid))
         } catch (e: IllegalArgumentException) {
-            finishWithError(job, e.message ?: "Resposta cloud o dades locals invàlides.")
+            finishWithError(job, e.message ?: message(R.string.cloud_status_invalid))
         } catch (_: org.json.JSONException) {
-            finishWithError(job, "El servidor no compleix el contracte Capture v1.")
+            finishWithError(job, message(R.string.cloud_status_contract))
         }
     }
 
@@ -173,7 +176,7 @@ class CloudWorker(context: Context, params: WorkerParameters) : CoroutineWorker(
                 val model = Model(
                     id = job.id,
                     projectId = job.projectId,
-                    name = "$title · Resultat Cloud",
+                    name = tr(R.string.cloud_result_name, title),
                     extension = format,
                     owner = job.owner,
                     bytes = temp.length(),
@@ -192,7 +195,7 @@ class CloudWorker(context: Context, params: WorkerParameters) : CoroutineWorker(
 
     private suspend fun updateStatus(job: CloudJob, response: JSONObject) {
         val state = response.getString("state")
-        val status = statuses[state] ?: error("Estat desconegut: $state")
+        val status = statuses[state] ?: error(tr(R.string.cloud_status_unknown, state))
         val checkoutUrl = response.optString("checkoutUrl", "").takeIf { it.startsWith("https://") }
         jobs.progress(
             job.id,
@@ -211,7 +214,7 @@ class CloudWorker(context: Context, params: WorkerParameters) : CoroutineWorker(
     private suspend fun retry(job: CloudJob): Result {
         jobs.progress(
             job.id,
-            "Connexió o processament en curs. Actualitzant automàticament…",
+            message(R.string.cloud_status_running),
             jobs.get(job.id)?.percent ?: 0,
             null,
             job.checkoutUrl
@@ -228,12 +231,12 @@ class CloudWorker(context: Context, params: WorkerParameters) : CoroutineWorker(
     private fun foreground(job: CloudJob): ForegroundInfo {
         val manager = app.getSystemService(NotificationManager::class.java)
         manager.createNotificationChannel(
-            NotificationChannel("cloud-transfer", "Transferència MosaicEarth", NotificationManager.IMPORTANCE_LOW)
+            NotificationChannel("cloud-transfer", tr(R.string.cloud_channel), NotificationManager.IMPORTANCE_LOW)
         )
         val notification = NotificationCompat.Builder(app, "cloud-transfer")
             .setSmallIcon(android.R.drawable.stat_sys_upload)
             .setContentTitle("MosaicEarth Cloud")
-            .setContentText("Sincronitzant captures amb MosaicEarth Cloud…")
+            .setContentText(tr(R.string.cloud_notification))
             .setOngoing(true)
             .build()
         val id = job.id.hashCode() and Int.MAX_VALUE
@@ -249,15 +252,15 @@ class CloudWorker(context: Context, params: WorkerParameters) : CoroutineWorker(
     companion object {
         private val terminal = setOf("READY", "FAILED", "CANCELLED", "REJECTED")
         private val statuses = mapOf(
-            "UPLOADING" to "Pujant captures a MosaicEarth",
-            "AWAITING_PAYMENT" to "Pendent de pagament Stripe",
-            "QUEUED" to "En cua al servidor GPU",
-            "PROCESSING" to "Processant al núvol MosaicEarth",
-            "QUALITY_GATE" to "Verificant qualitat",
-            "READY" to "Resultat aprovat i descarregat",
-            "FAILED" to "El processament ha fallat",
-            "CANCELLED" to "Cancel·lat",
-            "REJECTED" to "Quality Gate rebutjat"
+            "UPLOADING" to message(R.string.cloud_status_uploading),
+            "AWAITING_PAYMENT" to message(R.string.cloud_status_payment),
+            "QUEUED" to message(R.string.cloud_status_queued),
+            "PROCESSING" to message(R.string.cloud_status_processing),
+            "QUALITY_GATE" to message(R.string.cloud_status_quality),
+            "READY" to message(R.string.cloud_status_ready),
+            "FAILED" to message(R.string.cloud_status_failed),
+            "CANCELLED" to message(R.string.status_cancelled),
+            "REJECTED" to message(R.string.cloud_status_rejected)
         )
 
         fun schedule(context: Context, id: String, policy: ExistingWorkPolicy = ExistingWorkPolicy.KEEP) {

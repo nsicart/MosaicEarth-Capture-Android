@@ -1,17 +1,27 @@
 package app.mosaicearth.capture.rtk
 
+import androidx.annotation.StringRes
+import app.mosaicearth.capture.R
+import app.mosaicearth.capture.localization.message
+import app.mosaicearth.capture.localization.tr
 import org.json.JSONObject
 import java.util.Locale
 
-enum class RtkFixQuality(val nmeaCode: Int, val label: String, val shortLabel: String) {
-    NO_FIX(0, "Sense fix GNSS", "NO FIX"),
-    SINGLE(1, "Autònom (SINGLE)", "SINGLE"),
-    DGPS(2, "Diferencial (DGPS)", "DGPS"),
-    PPS(3, "PPS", "PPS"),
-    RTK_FIX(4, "RTK FIX (centimètric)", "RTK FIX"),
-    RTK_FLOAT(5, "RTK FLOAT", "FLOAT"),
-    ESTIMATED(6, "Estimat (DR)", "ESTIMAT");
+enum class RtkFixQuality(
+    val nmeaCode: Int,
+    @StringRes private val labelRes: Int,
+    @StringRes private val shortLabelRes: Int,
+) {
+    NO_FIX(0, R.string.fix_none, R.string.fix_none_short),
+    SINGLE(1, R.string.fix_single, R.string.fix_single_short),
+    DGPS(2, R.string.fix_dgps, R.string.fix_dgps_short),
+    PPS(3, R.string.fix_pps, R.string.fix_pps),
+    RTK_FIX(4, R.string.fix_rtk, R.string.fix_rtk_short),
+    RTK_FLOAT(5, R.string.fix_float, R.string.fix_float_short),
+    ESTIMATED(6, R.string.fix_estimated, R.string.fix_estimated_short);
 
+    val label: String get() = tr(labelRes)
+    val shortLabel: String get() = tr(shortLabelRes)
     val isRtkFixed: Boolean get() = this == RTK_FIX
     val isRtkFloatOrFixed: Boolean get() = this == RTK_FIX || this == RTK_FLOAT
 
@@ -30,32 +40,41 @@ enum class RtkFixQuality(val nmeaCode: Int, val label: String, val shortLabel: S
     }
 }
 
-enum class RtkAltitudeMode(val label: String, val crsTag: String) {
-    ELLIPSOIDAL("El·lipsoidal (WGS84/ETRS89)", "EPSG:4979"),
-    ORTHOMETRIC("Ortomètrica (Geoide MSL)", "UNKNOWN_MSL"),
+enum class RtkAltitudeMode(@StringRes private val labelRes: Int, val crsTag: String) {
+    ELLIPSOIDAL(R.string.altitude_ellipsoidal, "EPSG:4979"),
+    ORTHOMETRIC(R.string.altitude_orthometric, "UNKNOWN_MSL");
+
+    val label: String get() = tr(labelRes)
 }
 
-enum class RtkTransportMode(val label: String, val shortLabel: String) {
-    OFF("Desactivat", "Off"),
-    BLUETOOTH_SPP("Bluetooth SPP", "BT SPP"),
-    BLUETOOTH_BLE("Bluetooth BLE", "BT BLE"),
-    USB_SERIAL("USB-C Serial", "USB-C"),
-    TCP_LAN("Wi-Fi / TCP", "TCP"),
-    MOCK_LOCATION("Mock Location", "Mock Loc"),
+enum class RtkTransportMode(@StringRes private val labelRes: Int, @StringRes private val shortLabelRes: Int) {
+    OFF(R.string.state_disabled, R.string.transport_off_short),
+    BLUETOOTH_SPP(R.string.transport_bt, R.string.transport_bt_short),
+    BLUETOOTH_BLE(R.string.transport_ble, R.string.transport_ble_short),
+    USB_SERIAL(R.string.transport_usb, R.string.transport_usb_short),
+    TCP_LAN(R.string.transport_tcp, R.string.transport_tcp_short),
+    MOCK_LOCATION(R.string.transport_mock, R.string.transport_mock_short);
+
+    val label: String get() = tr(labelRes)
+    val shortLabel: String get() = tr(shortLabelRes)
 }
 
-enum class RtkConnectionState(val label: String) {
-    DISCONNECTED("Desconnectat"),
-    CONNECTING("Connectant…"),
-    CONNECTED("Connectat"),
-    ERROR("Error de connexió"),
+enum class RtkConnectionState(@StringRes private val labelRes: Int) {
+    DISCONNECTED(R.string.state_disconnected),
+    CONNECTING(R.string.state_connecting),
+    CONNECTED(R.string.state_connected),
+    ERROR(R.string.state_connection_error);
+
+    val label: String get() = tr(labelRes)
 }
 
-enum class NtripConnectionState(val label: String) {
-    OFF("Desactivat"),
-    CONNECTING("Connectant…"),
-    CONNECTED("Actiu"),
-    ERROR("Error"),
+enum class NtripConnectionState(@StringRes private val labelRes: Int) {
+    OFF(R.string.state_disabled),
+    CONNECTING(R.string.state_connecting),
+    CONNECTED(R.string.state_active),
+    ERROR(R.string.state_error);
+
+    val label: String get() = tr(labelRes)
 }
 
 data class NtripSettings(
@@ -115,6 +134,9 @@ data class LeverArmProfile(
     val bodyOffsetYMetres: Double get() = -antennaAboveLensMm / 1000.0
     val bodyOffsetZMetres: Double get() = -lensForwardOfAntennaMm / 1000.0
 
+    /** [name] is stored in settings and photo metadata, so preset names are translated only for display. */
+    val displayName: String get() = PRESET_NAMES[id]?.let { tr(it) } ?: name
+
     val isZeroOffset: Boolean
         get() = antennaAboveLensMm == 0.0 && lensRightOfAntennaMm == 0.0 && lensForwardOfAntennaMm == 0.0
 
@@ -127,6 +149,13 @@ data class LeverArmProfile(
         .put("latencyCompensationMs", latencyCompensationMs)
 
     companion object {
+        private val PRESET_NAMES = mapOf(
+            "compact_top_mount" to R.string.lever_preset_top,
+            "survey_pole" to R.string.lever_preset_pole,
+            "antenna_only" to R.string.lever_preset_zero,
+            "hax1_z60u_18mm" to R.string.lever_preset_hax,
+        )
+
         val PRESETS = listOf(
             LeverArmProfile(
                 id = "compact_top_mount",
@@ -326,13 +355,13 @@ data class RtkSettings(
 data class RtkUiState(
     val settings: RtkSettings = RtkSettings(),
     val connectionState: RtkConnectionState = RtkConnectionState.DISCONNECTED,
-    val statusMessage: String = "Desconnectat",
+    val statusMessage: String = message(R.string.state_disconnected),
     val latestFix: RtkFix? = null,
     val updateRateHz: Double = 0.0,
     val packetsReceived: Long = 0L,
     val hasRecentGst: Boolean = false,
     val ntripState: NtripConnectionState = NtripConnectionState.OFF,
-    val ntripStatus: String = "Desactivat",
+    val ntripStatus: String = message(R.string.state_disabled),
     val ntripBytesReceived: Long = 0L,
     val bleScanning: Boolean = false,
     val bleDevices: List<BleDiscoveredDevice> = emptyList(),

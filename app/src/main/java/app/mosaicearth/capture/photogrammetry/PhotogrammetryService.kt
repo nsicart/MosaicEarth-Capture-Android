@@ -12,8 +12,12 @@ import android.os.IBinder
 import androidx.core.content.ContextCompat
 import app.mosaicearth.capture.BuildConfig
 import app.mosaicearth.capture.CaptureApp
+import app.mosaicearth.capture.R
 import app.mosaicearth.capture.local_training.LocalRuns
 import app.mosaicearth.capture.local_training.canStartBrushVulkan
+import app.mosaicearth.capture.localization.localized
+import app.mosaicearth.capture.localization.message
+import app.mosaicearth.capture.localization.tr
 import app.mosaicearth.capture.projects.CaptureMedia
 import app.mosaicearth.capture.projects.Model
 import app.mosaicearth.capture.projects.Project
@@ -58,7 +62,7 @@ class PhotogrammetryService : Service() {
         }
         if (activeRun != null) {
             if (runId != activeRun) {
-                runs.update(projectId, runId, mode, "Ja hi ha una reconstrucció local en curs.", 0, false)
+                runs.update(projectId, runId, mode, message(R.string.error_reconstruction_running), 0, false)
             }
             return START_NOT_STICKY
         }
@@ -66,7 +70,7 @@ class PhotogrammetryService : Service() {
         activeRun = runId
         activeMode = mode
         cancelled.set(false)
-        startForeground(612, buildNotification(projectId, runId, "Preparant imatges…", 1))
+        startForeground(612, buildNotification(projectId, runId, message(R.string.photogrammetry_preparing), 1))
         scope.launch {
             executeRun(projectId, runId, mode)
         }
@@ -78,12 +82,12 @@ class PhotogrammetryService : Service() {
         val workDir = runs.workDir(projectId, runId)
         try {
             check(NativePhotogrammetry.isAvailable()) {
-                "El motor natiu C++ OpenCV de fotogrametria no s’ha pogut carregar en aquest dispositiu."
+                tr(R.string.error_native_engine)
             }
             val dao = app.database.projects()
-            val project = checkNotNull(dao.projectById(projectId)) { "Projecte no trobat." }
+            val project = checkNotNull(dao.projectById(projectId)) { tr(R.string.error_project_not_found) }
             val selected = dao.selectedPhotos(projectId).filter { app.storage.file(it).isFile }
-            require(selected.size >= 3) { "Selecciona com a mínim 3 fotografies per iniciar la reconstrucció." }
+            require(selected.size >= 3) { tr(R.string.error_min_photos_reconstruction) }
 
             if (mode == "gaussian") {
                 runGaussianFromCaptures(app, project, selected, runId, workDir)
@@ -92,11 +96,11 @@ class PhotogrammetryService : Service() {
                 runPhotogrammetryPipeline(app, project, selected, runId, workDir, options)
             }
         } catch (error: CancellationException) {
-            runs.update(projectId, runId, mode, "Reconstrucció cancel·lada.", 0, false)
+            runs.update(projectId, runId, mode, message(R.string.photogrammetry_cancelled), 0, false)
             throw error
         } catch (error: Exception) {
-            val msg = if (cancelled.get()) "Reconstrucció cancel·lada."
-            else (error.message?.take(180) ?: "Error durant la reconstrucció local.")
+            val msg = if (cancelled.get()) message(R.string.photogrammetry_cancelled)
+            else (error.message?.take(180) ?: message(R.string.error_reconstruction))
             runs.update(projectId, runId, mode, msg, 0, false)
         } finally {
             runCatching { workDir.deleteRecursively() }
@@ -154,16 +158,17 @@ class PhotogrammetryService : Service() {
             progressListener = object : NativePhotogrammetry.ProgressListener {
                 override fun onProgress(stage: String, fraction: Float): Boolean {
                     if (cancelled.get()) return false
+                    val status = nativeStage(stage)
                     val pct = (fraction * 95f).toInt().coerceIn(1, 95)
-                    runs.update(project.id, runId, "photogrammetry", stage, pct, true)
-                    notifyProgress(project.id, runId, stage, pct)
+                    runs.update(project.id, runId, "photogrammetry", status, pct, true)
+                    notifyProgress(project.id, runId, status, pct)
                     return true
                 }
             }
         )
-        check(!cancelled.get()) { "Reconstrucció cancel·lada." }
+        check(!cancelled.get()) { tr(R.string.photogrammetry_cancelled) }
         val res = NativePhotogrammetry.parseResult(rawJson)
-        check(res.ok) { res.message.ifBlank { "No s’han pogut orientar les imatges." } }
+        check(res.ok) { nativeError(res.message).ifBlank { tr(R.string.error_orient_images) } }
 
         val refLat = res.refLat.takeIf { res.georeferenced } ?: project.latitude
         val refLon = res.refLon.takeIf { res.georeferenced } ?: project.longitude
@@ -192,7 +197,7 @@ class PhotogrammetryService : Service() {
                     projectId = project.id,
                     source = ply,
                     preview = null,
-                    name = "${project.title} · Núvol de punts (${res.densePoints} pts)",
+                    name = tr(R.string.model_name_cloud, project.title, res.densePoints),
                     extension = "ply",
                     role = "pointcloud",
                     lat = refLat,
@@ -200,7 +205,7 @@ class PhotogrammetryService : Service() {
                     alt = refAlt,
                     createdAt = now
                 )
-                savedLabels += "Núvol PLY"
+                savedLabels += message(R.string.product_cloud)
             }
         }
 
@@ -212,7 +217,7 @@ class PhotogrammetryService : Service() {
                     projectId = project.id,
                     source = glb,
                     preview = null,
-                    name = "${project.title} · Malla 3D (${res.meshTriangles} tris)",
+                    name = tr(R.string.model_name_mesh, project.title, res.meshTriangles),
                     extension = "glb",
                     role = "mesh",
                     lat = refLat,
@@ -220,7 +225,7 @@ class PhotogrammetryService : Service() {
                     alt = refAlt,
                     createdAt = now + 1
                 )
-                savedLabels += "Malla 3D GLB"
+                savedLabels += message(R.string.product_label_mesh)
             }
         }
 
@@ -234,7 +239,7 @@ class PhotogrammetryService : Service() {
                     projectId = project.id,
                     source = tif,
                     preview = preview,
-                    name = "${project.title} · Ortofoto ($gsdCmStr)",
+                    name = tr(R.string.model_name_ortho, project.title, gsdCmStr),
                     extension = "tif",
                     role = "orthophoto",
                     lat = refLat,
@@ -242,7 +247,7 @@ class PhotogrammetryService : Service() {
                     alt = refAlt,
                     createdAt = now + 2
                 )
-                savedLabels += "Ortofoto GeoTIFF"
+                savedLabels += message(R.string.product_label_ortho)
             }
         }
 
@@ -255,7 +260,7 @@ class PhotogrammetryService : Service() {
                     projectId = project.id,
                     source = tif,
                     preview = preview,
-                    name = "${project.title} · Model d’Elevació MDS",
+                    name = tr(R.string.model_name_dsm, project.title),
                     extension = "tif",
                     role = "dsm",
                     lat = refLat,
@@ -263,16 +268,16 @@ class PhotogrammetryService : Service() {
                     alt = refAlt,
                     createdAt = now + 3
                 )
-                savedLabels += "MDS GeoTIFF"
+                savedLabels += message(R.string.product_label_dsm)
             }
         }
 
-        check(savedLabels.isNotEmpty()) { "La reconstrucció ha finalitzat però no s’ha generat cap producte." }
+        check(savedLabels.isNotEmpty()) { tr(R.string.error_no_products) }
         runs.update(
             project.id,
             runId,
             "photogrammetry",
-            "Completat (${res.imagesRegistered}/${res.imagesTotal} càmeres): ${savedLabels.joinToString(", ")}",
+            message(R.string.photogrammetry_done, res.imagesRegistered, res.imagesTotal, savedLabels),
             100,
             false
         )
@@ -323,16 +328,17 @@ class PhotogrammetryService : Service() {
             progressListener = object : NativePhotogrammetry.ProgressListener {
                 override fun onProgress(stage: String, fraction: Float): Boolean {
                     if (cancelled.get()) return false
+                    val status = nativeStage(stage)
                     val pct = (fraction * 90f).toInt().coerceIn(1, 90)
-                    runs.update(project.id, runId, "gaussian", stage, pct, true)
-                    notifyProgress(project.id, runId, stage, pct)
+                    runs.update(project.id, runId, "gaussian", status, pct, true)
+                    notifyProgress(project.id, runId, status, pct)
                     return true
                 }
             }
         )
-        check(!cancelled.get()) { "Reconstrucció cancel·lada." }
+        check(!cancelled.get()) { tr(R.string.photogrammetry_cancelled) }
         val res = NativePhotogrammetry.parseResult(rawJson)
-        check(res.ok) { res.message.ifBlank { "No s’han pogut calibrar les càmeres per a Gaussian Splatting." } }
+        check(res.ok) { nativeError(res.message).ifBlank { tr(R.string.error_calibrate_gs) } }
 
         val refLat = res.refLat.takeIf { res.georeferenced } ?: project.latitude
         val refLon = res.refLon.takeIf { res.georeferenced } ?: project.longitude
@@ -360,7 +366,7 @@ class PhotogrammetryService : Service() {
                 project.id,
                 runId,
                 "gaussian",
-                "Poses calibrades (${res.imagesRegistered}/${res.imagesTotal}). Entrenant 3DGS amb GPU Vulkan…",
+                message(R.string.photogrammetry_training_gpu, res.imagesRegistered, res.imagesTotal),
                 100,
                 false
             )
@@ -368,7 +374,7 @@ class PhotogrammetryService : Service() {
         }
 
         val splatPly = File(workDir, "gaussian_splat.ply")
-        check(res.hasGaussianSplat && splatPly.isFile) { "No s’ha pogut generar el model Gaussian Splat PLY." }
+        check(res.hasGaussianSplat && splatPly.isFile) { tr(R.string.error_generate_gs) }
         val splatCount = ModelFiles.verify(splatPly, "ply")
         saveGeneratedModel(
             app = app,
@@ -387,7 +393,7 @@ class PhotogrammetryService : Service() {
             project.id,
             runId,
             "gaussian",
-            "Gaussian Splat generat localment ($splatCount splats).",
+            message(R.string.photogrammetry_gs_done, splatCount),
             100,
             false
         )
@@ -510,7 +516,7 @@ class PhotogrammetryService : Service() {
         nm.createNotificationChannel(
             NotificationChannel(
                 "photogrammetry",
-                "Reconstrucció 3D local",
+                tr(R.string.photogrammetry_channel),
                 NotificationManager.IMPORTANCE_LOW
             )
         )
@@ -523,14 +529,14 @@ class PhotogrammetryService : Service() {
                 .putExtra("run", runId),
             PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT
         )
-        val title = if (activeMode == "gaussian") "Gaussian Splatting local" else "Fotogrametria local"
+        val title = if (activeMode == "gaussian") tr(R.string.photogrammetry_notification_gs) else tr(R.string.photogrammetry_notification)
         return Notification.Builder(this, "photogrammetry")
             .setSmallIcon(android.R.drawable.stat_notify_sync)
             .setContentTitle(title)
-            .setContentText("$stage ($percent%)")
+            .setContentText("${stage.localized()} ($percent%)")
             .setProgress(100, percent, percent <= 1)
             .setOngoing(true)
-            .addAction(Notification.Action.Builder(null, "Cancel·la", cancelIntent).build())
+            .addAction(Notification.Action.Builder(null, tr(R.string.action_cancel), cancelIntent).build())
             .build()
     }
 

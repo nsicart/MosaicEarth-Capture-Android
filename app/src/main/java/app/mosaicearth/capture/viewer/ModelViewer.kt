@@ -27,11 +27,13 @@ import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.viewinterop.AndroidView
 import androidx.webkit.WebViewAssetLoader
+import app.mosaicearth.capture.R
 import app.mosaicearth.capture.projects.Model
 import app.mosaicearth.capture.ui.MosaicBadge
 import app.mosaicearth.capture.ui.MosaicCard
@@ -82,13 +84,13 @@ fun ModelViewer(
                         ) {
                             Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = null, modifier = Modifier.size(15.dp))
                             Spacer(Modifier.width(4.dp))
-                            Text("Models", style = MaterialTheme.typography.labelMedium)
+                            Text(stringResource(R.string.viewer_back), style = MaterialTheme.typography.labelMedium)
                         }
                         MosaicBadge(text = model.roleBadge)
                     }
                     if (model.cloudAssetId != null) {
                         MosaicBadge(
-                            text = "A MYEARTH",
+                            text = stringResource(R.string.badge_on_myearth),
                             color = MosaicColors.Emerald,
                             containerColor = MosaicColors.EmeraldContainer,
                             icon = Icons.Default.CloudDone,
@@ -117,7 +119,7 @@ fun ModelViewer(
         if (!file.isFile || file.length() <= 0L) {
             MosaicCard(modifier = Modifier.fillMaxWidth().weight(1f)) {
                 Text(
-                    text = "No s’ha trobat el fitxer local de l’actiu a l’emmagatzematge del dispositiu.",
+                    text = stringResource(R.string.viewer_missing),
                     color = MosaicColors.Amber,
                     style = MaterialTheme.typography.bodyMedium,
                 )
@@ -125,7 +127,7 @@ fun ModelViewer(
         } else if (error) {
             MosaicCard(modifier = Modifier.fillMaxWidth().weight(1f)) {
                 Text(
-                    text = "El procés gràfic del visor s’ha aturat per límit de memòria. Pots exportar el fitxer o pujar-lo gratuïtament a MosaicEarth MyEarth.",
+                    text = stringResource(R.string.viewer_crashed),
                     color = MosaicColors.Amber,
                     style = MaterialTheme.typography.bodyMedium,
                 )
@@ -186,7 +188,8 @@ fun ModelViewer(
 
                             val targetUrl =
                                 "https://$HOST/assets/viewer/index.html" +
-                                    "?format=${Uri.encode(ext)}&role=${Uri.encode(roleNorm)}"
+                                    "?format=${Uri.encode(ext)}&role=${Uri.encode(roleNorm)}" +
+                                    "&lang=${Uri.encode(context.getString(R.string.language_tag))}"
 
                             WebView(context).apply {
                                 layoutParams = ViewGroup.LayoutParams(
@@ -286,7 +289,7 @@ fun ModelViewer(
                     Icon(Icons.Default.CloudUpload, contentDescription = null, modifier = Modifier.size(18.dp))
                     Spacer(Modifier.width(6.dp))
                     Text(
-                        text = if (model.cloudAssetId != null) "Actualitza MyEarth" else "Puja a MyEarth (0 €)",
+                        text = if (model.cloudAssetId != null) stringResource(R.string.viewer_update) else stringResource(R.string.upload_free),
                         fontWeight = FontWeight.Bold,
                         maxLines = 1,
                     )
@@ -299,7 +302,7 @@ fun ModelViewer(
             ) {
                 Icon(Icons.Default.Download, contentDescription = null, modifier = Modifier.size(17.dp))
                 Spacer(Modifier.width(5.dp))
-                Text("Exporta", maxLines = 1)
+                Text(stringResource(R.string.action_export), maxLines = 1)
             }
             OutlinedButton(
                 onClick = share,
@@ -307,7 +310,7 @@ fun ModelViewer(
                 shape = RoundedCornerShape(10.dp),
                 contentPadding = PaddingValues(horizontal = 12.dp),
             ) {
-                Icon(Icons.Default.Share, contentDescription = "Comparteix", modifier = Modifier.size(18.dp))
+                Icon(Icons.Default.Share, contentDescription = stringResource(R.string.action_share), modifier = Modifier.size(18.dp))
             }
         }
     }

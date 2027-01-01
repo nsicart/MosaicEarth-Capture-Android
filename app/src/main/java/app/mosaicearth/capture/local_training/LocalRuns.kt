@@ -7,6 +7,10 @@ import android.os.Build
 import android.util.AtomicFile
 import androidx.core.content.ContextCompat
 import app.mosaicearth.capture.BuildConfig
+import app.mosaicearth.capture.R
+import app.mosaicearth.capture.localization.isMessage
+import app.mosaicearth.capture.localization.message
+import app.mosaicearth.capture.localization.tr
 import app.mosaicearth.capture.viewer.copyBoundedTo
 import org.json.JSONObject
 import java.io.File
@@ -17,6 +21,7 @@ private const val MIB = 1024L * 1024L
 private const val ARCHIVE_LIMIT = 256 * MIB
 private const val UNPACKED_LIMIT = 768 * MIB
 
+// Runs saved before messages became language-neutral contain the Catalan text.
 data class LocalRun(
     val id: String,
     val stage: String,
@@ -24,7 +29,14 @@ data class LocalRun(
     val totalIterations: Int = BRUSH_ITERATIONS,
     val updated: Long
 ) {
-    val active: Boolean get() = stage in listOf("Preparat", "Carregant el conjunt", "Entrenant")
+    val active: Boolean
+        get() = stage.isMessage(R.string.training_prepared) ||
+            stage.isMessage(R.string.training_loading) ||
+            stage.isMessage(R.string.training_running) ||
+            stage in listOf("Preparat", "Carregant el conjunt", "Entrenant")
+
+    val saved: Boolean
+        get() = stage.isMessage(R.string.training_done) || stage.contains("desat", ignoreCase = true)
 }
 
 class LocalRuns(private val context: Context) {
@@ -72,7 +84,7 @@ class LocalRuns(private val context: Context) {
                     .put("maxSplats", maxSplats)
                     .put("maxResolution", maxResolution)
             )
-            update(project, id, "Preparat", 0)
+            update(project, id, message(R.string.training_prepared), 0)
             write(File(root(project), "latest.json"), JSONObject().put("id", id))
             return id
         } catch (error: Exception) {
@@ -107,7 +119,7 @@ class LocalRuns(private val context: Context) {
                 if (altitude != null) cfg.put("altitude", altitude)
             }
             write(File(folder, "config.json"), cfg)
-            update(project, id, "Preparat", 0)
+            update(project, id, message(R.string.training_prepared), 0)
             write(File(root(project), "latest.json"), JSONObject().put("id", id))
             return id
         } catch (error: Exception) {
@@ -168,16 +180,16 @@ internal fun canStartBrushVulkan(context: Context): Boolean {
 internal fun verifyBudget(context: Context, initial: Boolean) {
     val device = inspectDevice(context)
     check(BuildConfig.BRUSH_ENABLED && Build.VERSION.SDK_INT >= 31 && device.abi == "arm64-v8a" && device.vulkanReported) {
-        "Cal un dispositiu Android 12+ ARM64 amb Vulkan per al motor GPU Brush."
+        tr(R.string.readiness_gpu)
     }
-    check(device.availableMemory >= (if (initial) 1536 else 256) * MIB) { "Memòria RAM disponible insuficient." }
-    check(device.availableStorage >= (if (initial) 512 else 128) * MIB) { "Espai d’emmagatzematge lliure insuficient." }
-    check((device.battery ?: 100) >= if (initial) 15 else 10) { "Bateria massa baixa per entrenar." }
-    check((device.thermal ?: 0) < 3) { "Dispositiu massa calent per entrenar." }
+    check(device.availableMemory >= (if (initial) 1536 else 256) * MIB) { tr(R.string.readiness_ram) }
+    check(device.availableStorage >= (if (initial) 512 else 128) * MIB) { tr(R.string.readiness_storage) }
+    check((device.battery ?: 100) >= if (initial) 15 else 10) { tr(R.string.readiness_battery) }
+    check((device.thermal ?: 0) < 3) { tr(R.string.readiness_thermal) }
 }
 
 internal fun validateArchive(file: File) {
-    require(file.length() in 1..ARCHIVE_LIMIT) { "ZIP fora del pressupost de 256 MiB." }
+    require(file.length() in 1..ARCHIVE_LIMIT) { tr(R.string.error_zip_budget) }
     ZipFile(file).use { zip ->
         var total = 0L
         var images = 0
@@ -186,16 +198,16 @@ internal fun validateArchive(file: File) {
             if (entry.isDirectory) continue
             val name = entry.name.trimEnd('/')
             require(name.isNotBlank() && name.split('/').none { it in listOf("", ".", "..") } && '\\' !in name) {
-                "Ruta ZIP invàlida."
+                tr(R.string.error_zip_path)
             }
-            require(names.add(name) && names.size <= 1024 && entry.size in 0..UNPACKED_LIMIT) { "Índex ZIP invàlid." }
+            require(names.add(name) && names.size <= 1024 && entry.size in 0..UNPACKED_LIMIT) { tr(R.string.error_zip_index) }
             total += entry.size
-            require(total <= UNPACKED_LIMIT) { "ZIP descomprimit massa gran." }
+            require(total <= UNPACKED_LIMIT) { tr(R.string.error_zip_size) }
             if (name.endsWith(".jpg", true) || name.endsWith(".jpeg", true) || name.endsWith(".png", true)) images++
         }
         val basenames = names.map { it.substringAfterLast('/') }.toSet()
         val posed = "transforms.json" in basenames || "transforms_train.json" in basenames ||
             listOf("bin", "txt").any { "cameras.$it" in basenames && "images.$it" in basenames }
-        require(posed && images in 2..250) { "Cal un ZIP COLMAP o Nerfstudio amb entre 2 i 250 imatges calibrades." }
+        require(posed && images in 2..250) { tr(R.string.error_zip_dataset) }
     }
 }

@@ -1,6 +1,9 @@
 package app.mosaicearth.capture.cloud_processing
 
 import androidx.room.*
+import app.mosaicearth.capture.R
+import app.mosaicearth.capture.localization.isMessage
+import app.mosaicearth.capture.localization.message
 import app.mosaicearth.capture.projects.Project
 import kotlinx.coroutines.flow.Flow
 
@@ -25,13 +28,17 @@ data class CloudJob(
     val totalBytes: Long,
     val createdAt: Long,
     val control: JobControl = JobControl.RUN,
-    val status: String = "Confirmat",
+    val status: String = message(R.string.cloud_status_confirmed),
     val remoteId: String? = null,
     val uploaded: Long = 0,
     val percent: Int = 0,
     val finalCredits: Int? = null,
     val checkoutUrl: String? = null,
-)
+) {
+    // Jobs finished by v0.4.2 or earlier have the Catalan text in the database.
+    val resultReady: Boolean
+        get() = status.isMessage(R.string.cloud_status_ready) || status.startsWith("Resultat aprovat")
+}
 
 @Dao
 interface CloudJobsDao {

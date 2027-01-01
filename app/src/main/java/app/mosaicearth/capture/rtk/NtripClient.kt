@@ -1,5 +1,8 @@
 package app.mosaicearth.capture.rtk
 
+import app.mosaicearth.capture.R
+import app.mosaicearth.capture.localization.message
+import app.mosaicearth.capture.localization.tr
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.delay
@@ -203,7 +206,7 @@ class NtripClient {
         refLon: Double? = null,
     ): List<NtripMountpoint> {
         val cleanHost = host.trim().takeIf { it.isNotEmpty() }
-            ?: throw IllegalArgumentException("Introdueix l'adreça del servidor NTRIP.")
+            ?: throw IllegalArgumentException(tr(R.string.ntrip_enter_host))
         val cleanPort = port.coerceIn(1, 65535)
         openSocket(cleanHost, cleanPort, useTls, readTimeoutMs = 8000).use { sock ->
             val out = sock.getOutputStream()
@@ -235,14 +238,14 @@ class NtripClient {
         val mount = settings.mountpoint.trim().trimStart('/')
         val port = settings.port.coerceIn(1, 65535)
         if (host.isEmpty() || mount.isEmpty()) {
-            onState(NtripConnectionState.OFF, "Configura el servidor i mountpoint NTRIP.", 0L)
+            onState(NtripConnectionState.OFF, message(R.string.ntrip_configure), 0L)
             return
         }
 
         while (coroutineScope { isActive }) {
             var totalBytes = 0L
             try {
-                onState(NtripConnectionState.CONNECTING, "Connectant NTRIP a $host:$port/$mount…", 0L)
+                onState(NtripConnectionState.CONNECTING, message(R.string.ntrip_connecting, host, port, mount), 0L)
                 openSocket(host, port, settings.useTls, readTimeoutMs = 15_000).use { sock ->
                     val out: OutputStream = sock.getOutputStream()
                     val inp = PushbackInputStream(sock.getInputStream(), 4)
@@ -257,10 +260,10 @@ class NtripClient {
                     val header = readHttpHeader(inp)
                     val kind = NtripProtocol.classifyStatusLine(header.statusLine)
                     when (kind) {
-                        NtripResponseKind.UNAUTHORIZED -> throw IllegalStateException("NTRIP: usuari o contrasenya incorrectes (401).")
-                        NtripResponseKind.NOT_FOUND -> throw IllegalStateException("NTRIP: mountpoint «$mount» no trobat (404).")
-                        NtripResponseKind.SOURCETABLE -> throw IllegalStateException("NTRIP: el servidor ha retornat Sourcetable (revisa el mountpoint).")
-                        NtripResponseKind.ERROR -> throw IllegalStateException("NTRIP error: ${header.statusLine.take(60)}")
+                        NtripResponseKind.UNAUTHORIZED -> throw IllegalStateException(tr(R.string.ntrip_unauthorized))
+                        NtripResponseKind.NOT_FOUND -> throw IllegalStateException(tr(R.string.ntrip_not_found, mount))
+                        NtripResponseKind.SOURCETABLE -> throw IllegalStateException(tr(R.string.ntrip_sourcetable))
+                        NtripResponseKind.ERROR -> throw IllegalStateException(tr(R.string.ntrip_error_status, header.statusLine.take(60)))
                         NtripResponseKind.OK_STREAM -> Unit
                     }
 
@@ -273,7 +276,7 @@ class NtripClient {
                         }
                     }
 
-                    onState(NtripConnectionState.CONNECTED, "Actiu · /$mount (0.0 KB RTCM3)", 0L)
+                    onState(NtripConnectionState.CONNECTED, message(R.string.ntrip_active_zero, mount), 0L)
 
                     coroutineScope {
                         val ggaJob = if (settings.sendGga) {
@@ -307,7 +310,7 @@ class NtripClient {
                                         val kb = totalBytes / 1024.0
                                         onState(
                                             NtripConnectionState.CONNECTED,
-                                            String.format(Locale.US, "Actiu · /$mount (%.1f KB RTCM3)", kb),
+                                            message(R.string.ntrip_active, mount, String.format(Locale.US, "%.1f", kb)),
                                             totalBytes,
                                         )
                                     }
@@ -331,8 +334,8 @@ class NtripClient {
             } catch (c: CancellationException) {
                 throw c
             } catch (e: Exception) {
-                val msg = e.message?.take(90)?.ifBlank { "Error NTRIP" } ?: "Error NTRIP"
-                onState(NtripConnectionState.ERROR, "$msg · Reintentant…", totalBytes)
+                val msg = e.message?.take(90)?.ifBlank { message(R.string.ntrip_error) } ?: message(R.string.ntrip_error)
+                onState(NtripConnectionState.ERROR, message(R.string.status_retrying, msg), totalBytes)
             }
             delay(3000L)
         }

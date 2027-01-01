@@ -14,6 +14,9 @@ import android.os.Handler
 import android.os.Looper
 import android.os.SystemClock
 import androidx.core.content.ContextCompat
+import app.mosaicearth.capture.R
+import app.mosaicearth.capture.localization.message
+import app.mosaicearth.capture.localization.tr
 import kotlinx.coroutines.CompletableDeferred
 import java.util.concurrent.Executors
 import java.util.concurrent.atomic.AtomicLong
@@ -89,11 +92,11 @@ class MockLocationRtkTransport(private val context: Context) {
         onFix: (RtkFix, Boolean) -> Unit,
     ) {
         if (!hasLocationPermission()) {
-            throw IllegalStateException("Cal permís d'ubicació precisa per llegir Mock Location / GPS extern.")
+            throw IllegalStateException(tr(R.string.rtk_mock_permission))
         }
-        val mgr = locationManager ?: throw IllegalStateException("Servei d'ubicació no disponible.")
+        val mgr = locationManager ?: throw IllegalStateException(tr(R.string.rtk_location_service))
         if (!mgr.isProviderEnabled(LocationManager.GPS_PROVIDER)) {
-            throw IllegalStateException("Activa la ubicació (GPS) al sistema Android.")
+            throw IllegalStateException(tr(R.string.rtk_enable_location))
         }
 
         val assembler = NmeaStreamAssembler()
@@ -118,8 +121,8 @@ class MockLocationRtkTransport(private val context: Context) {
                 if (nowEl - lastNmeaElapsedMs.get() < 3000L) return
                 val isMock = isLocationMock(location)
                 onStatus(
-                    if (isMock) "Mock Location actiu"
-                    else "GPS intern (activa Mock Location a l'app del receptor)"
+                    if (isMock) message(R.string.rtk_mock_active)
+                    else message(R.string.rtk_mock_internal)
                 )
                 val extras: Bundle? = location.extras
                 val explicitQ = extractFixQuality(extras)
@@ -148,7 +151,7 @@ class MockLocationRtkTransport(private val context: Context) {
 
             override fun onProviderDisabled(provider: String) {
                 if (provider == LocationManager.GPS_PROVIDER) {
-                    endSignal.complete(IllegalStateException("Proveïdor d'ubicació desactivat."))
+                    endSignal.complete(IllegalStateException(tr(R.string.rtk_provider_disabled)))
                 }
             }
 
@@ -165,7 +168,7 @@ class MockLocationRtkTransport(private val context: Context) {
                     @Suppress("DEPRECATION")
                     mgr.addNmeaListener(nmeaListener, mainHandler)
                 }
-                onConnected("Mock Location / Sistema Android")
+                onConnected(message(R.string.rtk_mock_source))
             }.onFailure { err ->
                 endSignal.complete(err)
             }

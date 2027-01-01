@@ -10,6 +10,9 @@ import android.os.IBinder
 import android.os.Process
 import android.os.SystemClock
 import app.mosaicearth.capture.CaptureApp
+import app.mosaicearth.capture.R
+import app.mosaicearth.capture.localization.message
+import app.mosaicearth.capture.localization.tr
 import app.mosaicearth.capture.projects.Model
 import app.mosaicearth.capture.viewer.ModelFiles
 import kotlinx.coroutines.*
@@ -48,7 +51,7 @@ class BrushTrainingService : Service() {
         val runId = intent?.getStringExtra("run")
         if (intent?.action == "cancel") {
             if (projectId == project && runId == run && !terminal && projectId != null && runId != null) {
-                finish(projectId, runId, "Cancel·lat")
+                finish(projectId, runId, message(R.string.status_cancelled))
             } else if (run == null) stopSelf()
             return START_NOT_STICKY
         }
@@ -57,7 +60,7 @@ class BrushTrainingService : Service() {
             return START_NOT_STICKY
         }
         if (run != null) {
-            if (runId != run) runs.update(projectId, runId, "Ja hi ha un entrenament actiu", 0)
+            if (runId != run) runs.update(projectId, runId, message(R.string.training_already_active), 0)
             return START_NOT_STICKY
         }
         project = projectId
@@ -75,10 +78,10 @@ class BrushTrainingService : Service() {
             val cfg = runs.readConfig(projectId, runId)
             lockFile = RandomAccessFile(runs.lockFile(), "rw")
             lock = lockFile?.channel?.tryLock()
-            check(lock != null) { "Ja hi ha un entrenament actiu." }
+            check(lock != null) { tr(R.string.error_training_already_active) }
             val started = SystemClock.elapsedRealtime()
             heartbeat.set(started)
-            runs.update(projectId, runId, "Carregant el conjunt", 0)
+            runs.update(projectId, runId, message(R.string.training_loading), 0)
             withContext(Dispatchers.IO) {
                 verifyBudget(this@BrushTrainingService, initial = true)
                 validateArchive(dataset)
@@ -87,10 +90,10 @@ class BrushTrainingService : Service() {
             while (!finished.isCompleted) {
                 delay(2_000)
                 val now = SystemClock.elapsedRealtime()
-                check(now - started < 45 * 60_000L && now - heartbeat.get() < 180_000L) { "El motor ha deixat de respondre." }
+                check(now - started < 45 * 60_000L && now - heartbeat.get() < 180_000L) { tr(R.string.error_training_engine_stalled) }
                 verifyBudget(this, initial = false)
                 val step = progress.get()
-                runs.update(projectId, runId, if (step == 0) "Carregant el conjunt" else "Entrenant", step)
+                runs.update(projectId, runId, if (step == 0) message(R.string.training_loading) else message(R.string.training_running), step)
                 if (android.os.Build.VERSION.SDK_INT < 33 || androidx.core.content.ContextCompat.checkSelfPermission(
                         this, android.Manifest.permission.POST_NOTIFICATIONS
                     ) == android.content.pm.PackageManager.PERMISSION_GRANTED
@@ -118,17 +121,17 @@ class BrushTrainingService : Service() {
                     longitude = lon,
                     altitude = alt,
                 )
-                check(ply.renameTo(app.storage.file(model))) { "No s’ha pogut desar el PLY." }
+                check(ply.renameTo(app.storage.file(model))) { tr(R.string.error_save_ply) }
                 app.database.projects().insert(model)
                 dataset.delete()
             }
-            finish(projectId, runId, "Gaussian Splat desat ($totalIterations iteracions)")
+            finish(projectId, runId, message(R.string.training_done, totalIterations))
         } catch (cancelled: CancellationException) {
             throw cancelled
         } catch (error: Exception) {
-            finish(projectId, runId, error.message?.take(150) ?: "Entrenament interromput")
+            finish(projectId, runId, error.message?.take(150) ?: message(R.string.training_interrupted))
         } catch (_: LinkageError) {
-            finish(projectId, runId, "La biblioteca nativa Brush no es pot carregar.")
+            finish(projectId, runId, message(R.string.error_brush_library))
         }
     }
 
@@ -168,7 +171,7 @@ class BrushTrainingService : Service() {
 
     private fun notification(project: String, run: String, step: Int): Notification {
         getSystemService(NotificationManager::class.java).createNotificationChannel(
-            NotificationChannel("brush", "Entrenament Brush 3DGS", NotificationManager.IMPORTANCE_LOW)
+            NotificationChannel("brush", tr(R.string.training_channel), NotificationManager.IMPORTANCE_LOW)
         )
         val cancel = PendingIntent.getService(
             this,
@@ -178,11 +181,11 @@ class BrushTrainingService : Service() {
         )
         return Notification.Builder(this, "brush")
             .setSmallIcon(android.R.drawable.stat_notify_sync)
-            .setContentTitle("3D Gaussian Splatting local (GPU Vulkan)")
-            .setContentText("$step / $totalIterations iteracions")
+            .setContentTitle(tr(R.string.training_notification_title))
+            .setContentText(tr(R.string.training_notification_progress, step, totalIterations))
             .setProgress(totalIterations, step, step == 0)
             .setOngoing(true)
-            .addAction(Notification.Action.Builder(null, "Cancel·la", cancel).build())
+            .addAction(Notification.Action.Builder(null, tr(R.string.action_cancel), cancel).build())
             .build()
     }
 

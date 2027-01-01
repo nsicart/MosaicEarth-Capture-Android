@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Catalan text lives in values/. This entry makes Android list Catalan as a supported language;
+         without it, a device set to Catalan and then English would show the app in English. -->
+    <bool name="has_translation">true</bool>
+</resources>
