@@ -7,6 +7,7 @@ from pathlib import Path
 from playwright.sync_api import sync_playwright
 
 ASSETS = Path(__file__).resolve().parents[1] / "app/src/main/assets/viewer"
+VIEWER_SRC = Path(__file__).resolve().parents[1] / "viewer-web"
 HOST = "https://appassets.androidplatform.net"
 
 
@@ -37,7 +38,10 @@ def check(browser, folder, filename, role, language, expected):
     def local(route):
         url = route.request.url.split("?")[0]
         if url.startswith(HOST + "/assets/viewer/"):
-            route.fulfill(path=ASSETS / url.rsplit("/", 1)[1])
+            path = ASSETS / url.rsplit("/", 1)[1]
+            if not path.is_file():
+                path = VIEWER_SRC / url.rsplit("/", 1)[1]
+            route.fulfill(path=path)
         elif url == HOST + "/model/scene" + model.suffix:
             route.fulfill(path=model, content_type="application/octet-stream")
         elif url == HOST + "/model/preview.png" and model.with_suffix(".preview.png").is_file():
@@ -60,17 +64,18 @@ def check(browser, folder, filename, role, language, expected):
         page.locator("#reset:enabled").wait_for(timeout=30000)
     else:
         assert body.get_attribute("data-viewer") == "error"
-    for tag in (language, "en", "zh-CN", "zh-TW", language):
-        if tag != language or tag == "zh-CN":
-            page.evaluate("(tag) => window.setViewerLanguage(tag)", tag)
-        elif page.locator("html").get_attribute("lang") != language:
-            page.evaluate("(tag) => window.setViewerLanguage(tag)", tag)
-        cn = tag == "zh-CN"
-        assert page.locator("html").get_attribute("lang") == ("zh-CN" if cn else "en")
-        assert page.locator("#reset").inner_text() == ("视图居中" if cn else "Center view")
-        assert ("查看器" if cn else "viewer") in page.title()
+    tables = page.evaluate("() => import('./i18n.js').then(m => m.messages)")
+    for tag in (language, "en", "zh-CN", "zh-TW", "ja", language):
+        page.evaluate("(tag) => window.setViewerLanguage(tag)", tag)
+        table = tables[tag]
+        assert page.locator("html").get_attribute("lang") == tag
+        assert page.locator("#reset").inner_text() == table["reset"]
+        assert table["title"] in page.title()
         text = page.locator("#stats" if normal else "#status").inner_text()
-        assert expected[int(cn)] in text, (filename, text)
+        if tag == "en":
+            assert expected[0] in text, (filename, text)
+        elif tag == "zh-CN":
+            assert expected[1] in text, (filename, text)
         if normal:
             assert page.evaluate("window.initialCanvas === document.querySelector('canvas')")
             assert page.locator("#reset").is_enabled()
@@ -95,14 +100,21 @@ def main():
         ("ring.spz", "gaussian", ("Splats", "高斯基元")),
     ]
     with sync_playwright() as playwright:
-        browser = playwright.chromium.launch(args=["--use-gl=angle", "--use-angle=gl", "--ignore-gpu-blocklist",
-                                                   "--disable-gpu-watchdog", "--disable-dev-shm-usage"])
-        try:
-            for filename, role, expected in cases:
-                for language in ("en", "zh-CN"):
-                    check(browser, args.folder, filename, role, language, expected)
-        finally:
-            browser.close()
+        for filename, role, expected in cases:
+            for language in ("en", "zh-CN"):
+                for attempt in range(4):
+                    browser = playwright.chromium.launch(args=["--use-gl=angle", "--use-angle=swiftshader",
+                                                               "--enable-unsafe-swiftshader", "--ignore-gpu-blocklist",
+                                                               "--disable-gpu-watchdog", "--disable-dev-shm-usage"])
+                    try:
+                        check(browser, args.folder, filename, role, language, expected)
+                        break
+                    except AssertionError as error:
+                        # Headless SwiftShader can drop the WebGL context under memory pressure; retry the case.
+                        if attempt == 3 or "graphics memory" not in str(error):
+                            raise
+                    finally:
+                        browser.close()
 
 
 if __name__ == "__main__":

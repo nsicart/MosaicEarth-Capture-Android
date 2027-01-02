@@ -12,9 +12,28 @@ class LanguageTest {
         for (tag in listOf("zh", "zh-CN", "zh-SG", "zh-Hans", "zh-Hans-TW")) {
             assertEquals(tag, Language.SIMPLIFIED, Language.resolve(Locale.forLanguageTag(tag)))
         }
-        for (tag in listOf("en", "fr", "ca", "zh-TW", "zh-Hant", "zh-HK", "zh-MO", "zh-Hant-CN")) {
+        for (tag in listOf("zh-TW", "zh-Hant", "zh-HK", "zh-MO", "zh-Hant-CN")) {
+            assertEquals(tag, Language.TRADITIONAL, Language.resolve(Locale.forLanguageTag(tag)))
+        }
+        for (tag in listOf("en", "ca", "qu", "eo")) {
             assertEquals(tag, Language.ENGLISH, Language.resolve(Locale.forLanguageTag(tag)))
         }
+        assertEquals(Language.JAPANESE, Language.resolve(Locale.forLanguageTag("ja-JP")))
+        assertEquals(Language.KOREAN, Language.resolve(Locale.forLanguageTag("ko-KR")))
+        assertEquals(Language.SPANISH, Language.resolve(Locale.forLanguageTag("es-MX")))
+        assertEquals(Language.FRENCH, Language.resolve(Locale.forLanguageTag("fr-CA")))
+        assertEquals(Language.GERMAN, Language.resolve(Locale.forLanguageTag("de-AT")))
+        assertEquals(Language.PORTUGUESE, Language.resolve(Locale.forLanguageTag("pt")))
+        assertEquals(Language.PORTUGUESE, Language.resolve(Locale.forLanguageTag("pt-BR")))
+        assertEquals(Language.RUSSIAN, Language.resolve(Locale.forLanguageTag("ru-RU")))
+        assertEquals(Language.ARABIC, Language.resolve(Locale.forLanguageTag("ar-EG")))
+        assertEquals(Language.HINDI, Language.resolve(Locale.forLanguageTag("hi-IN")))
+        assertEquals(Language.INDONESIAN, Language.resolve(Locale.forLanguageTag("id-ID")))
+        assertEquals(Language.VIETNAMESE, Language.resolve(Locale.forLanguageTag("vi-VN")))
+        assertEquals(Language.TURKISH, Language.resolve(Locale.forLanguageTag("tr-TR")))
+        assertEquals(Language.ITALIAN, Language.resolve(Locale.forLanguageTag("it-IT")))
+        assertEquals(Language.THAI, Language.resolve(Locale.forLanguageTag("th-TH")))
+        assertEquals(Language.POLISH, Language.resolve(Locale.forLanguageTag("pl-PL")))
     }
 
     @Test fun preservesExistingRunAndCloudState() {

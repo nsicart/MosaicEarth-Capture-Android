@@ -6,7 +6,9 @@
 
 **Capture in the field. Reconstruct Photogrammetry and 3D Gaussian Splats on your phone — or in MosaicEarth Cloud.**
 
-MosaicEarth Capture (`v0.4.2`) is the open-source Android mobile application and field connector for [MosaicEarth](https://mosaicearth.app). Capture overlapping photo bursts with live overlap guidance, record continuous video for 3DGS, or import drone microSD (`DCIM`) folders on site. Process **locally on your Android phone for €0** without an account, upload finished models to your private **MyEarth** storage quota at no processing fee, or send raw captures to **MosaicEarth Cloud** GPU pipelines.
+MosaicEarth Capture (`v0.4.8`) is the open-source Android mobile application and field connector for [MosaicEarth](https://mosaicearth.app). Capture overlapping photo bursts with live overlap guidance, record continuous video for 3DGS, or import drone microSD (`DCIM`) folders on site. Process **locally on your Android phone for €0** without an account, upload finished models to your private **MyEarth** storage quota at no processing fee, or send raw captures to **MosaicEarth Cloud** GPU pipelines.
+
+**English** · [简体中文](README.zh-CN.md)
 
 [Website](https://mosaicearth.app) · [Public map](https://app.mosaicearth.app/en/Map) · [Download APK (ARM64)](https://app.mosaicearth.app/api/connectors/download?target=android-capture) · [Build from source](BUILD.md) · [Release notes](RELEASE_NOTES.md)
 
@@ -45,6 +47,7 @@ Requires JDK 17, Android SDK 35, Android NDK `27.2.12479018` and CMake `3.22.1` 
 - [User Guide](docs/USER_GUIDE.md)
 - [Architecture](docs/ARCHITECTURE.md)
 - [Device Compatibility](docs/DEVICE_COMPATIBILITY.md)
+- [Code audit and known limitations (zh-CN)](docs/CODE_AUDIT_0.4.8.zh-CN.md)
 - [Cloud Connector OpenAPI Contract](contracts/capture-v1.openapi.yaml)
 - [Contributing](CONTRIBUTING.md) · [Security](SECURITY.md) · [Third-Party Licenses](THIRD_PARTY_LICENSES.md)
 

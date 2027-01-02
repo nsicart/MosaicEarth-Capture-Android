@@ -128,18 +128,19 @@ bool occludedInCamera(const MeshCam& mc, double u, double v, double z) {
     if (mc.depth.empty() || mc.depthW <= 0 || mc.depthH <= 0) return false;
     const int cx = std::clamp(int(u * mc.depthW / std::max(1, mc.bgr.cols)), 0, mc.depthW - 1);
     const int cy = std::clamp(int(v * mc.depthH / std::max(1, mc.bgr.rows)), 0, mc.depthH - 1);
-    float best = std::numeric_limits<float>::max();
+    const float limit = float(z * 0.86);
+    int closer = 0;
     for (int dy = -1; dy <= 1; ++dy) {
         for (int dx = -1; dx <= 1; ++dx) {
             const int y = cy + dy, x = cx + dx;
             if (y < 0 || y >= mc.depthH || x < 0 || x >= mc.depthW) continue;
-            best = std::min(best, mc.depth.at<float>(y, x));
+            const float d = mc.depth.at<float>(y, x);
+            if (d < limit) closer++;
         }
     }
-    if (best == std::numeric_limits<float>::max()) return false;
-    // 14% margin: keeps valid grazing-angle depths and cell quantisation noise, while a
-    // foreground object (always much closer) is rejected.
-    return double(best) < z * 0.86;
+    // Two cells must be closer: a single near depth-buffer cell is usually dense-cloud
+    // noise or a thin foreground edge, and rejecting on it punches holes in the texture.
+    return closer >= 2;
 }
 
 cv::Vec3b sampleBestCamerasBgr(const std::vector<MeshCam>& cams, const cv::Vec3f& P3, const cv::Vec3f& N3, const cv::Vec3b& fallbackRgb) {

@@ -79,7 +79,14 @@ object SplatConverter {
                 val (off, type) = layout.getValue(name)
                 return when (type) {
                     "double", "float64" -> bb.getDouble(off).toFloat()
-                    else -> bb.getFloat(off)
+                    "float", "float32" -> bb.getFloat(off)
+                    "char", "int8" -> bb.get(off).toFloat()
+                    "uchar", "uint8" -> (bb.get(off).toInt() and 0xFF).toFloat()
+                    "short", "int16" -> bb.getShort(off).toFloat()
+                    "ushort", "uint16" -> (bb.getShort(off).toInt() and 0xFFFF).toFloat()
+                    "int", "int32" -> bb.getInt(off).toFloat()
+                    "uint", "uint32" -> (bb.getInt(off).toLong() and 0xFFFFFFFFL).toFloat()
+                    else -> error("unsupported type $type")
                 }
             }
 

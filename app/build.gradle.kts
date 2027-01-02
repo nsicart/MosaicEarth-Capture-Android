@@ -56,8 +56,8 @@ android {
         minSdk = if (brushAar == null) 27 else 31
         ndk { abiFilters += "arm64-v8a" }
         targetSdk = 35
-        versionCode = 11
-        versionName = "0.4.7"
+        versionCode = 12
+        versionName = "0.4.8"
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
         buildConfigField("String", "CAPTURE_ORIGIN", "\"$captureOrigin\"")
         buildConfigField("boolean", "BRUSH_ENABLED", (brushAar != null).toString())

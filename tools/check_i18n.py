@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
-"""Check Android string resources for missing translations, broken placeholders
-and dangling R.string / R.plurals references. No third-party packages needed.
+"""Check Android string resources across every locale for missing translations,
+broken placeholders, malformed XML and dangling R.string / R.plurals references.
+No third-party packages needed.
 
 Usage: python3 tools/check_i18n.py [repo-root]
 Exit code 0 when every check passes, 1 otherwise.
@@ -11,8 +12,8 @@ import xml.etree.ElementTree as ET
 from pathlib import Path
 
 ROOT = Path(sys.argv[1]).resolve() if len(sys.argv) > 1 else Path(__file__).resolve().parents[1]
-DEFAULT = ROOT / "app/src/main/res/values/strings.xml"
-ZH = ROOT / "app/src/main/res/values-zh-rCN/strings.xml"
+RES = ROOT / "app/src/main/res"
+DEFAULT = RES / "values/strings.xml"
 SRC = ROOT / "app/src/main/java"
 PLACEHOLDER = re.compile(r"%(?:(\d+)\$)?([sd%])")
 REF = re.compile(r"\bR\.(string|plurals)\.([A-Za-z0-9_]+)")
@@ -56,38 +57,41 @@ def placeholders_for(text):
     return {m.group(0) for m in PLACEHOLDER.finditer(text) if m.group(2) != "%"}
 
 
-def check_pair(english, chinese):
-    missing = sorted(set(english) - set(chinese))
-    extra = sorted(set(chinese) - set(english))
+def check_locale(locale, english, other):
+    missing = sorted(set(english) - set(other))
+    extra = sorted(set(other) - set(english))
     for name in missing:
-        errors.append(f"zh-CN is missing {name}")
+        errors.append(f"{locale}: missing {name}")
     for name in extra:
-        warnings.append(f"zh-CN has extra resource {name}")
+        warnings.append(f"{locale}: extra resource {name}")
     if len(missing) > 60:
-        return
+        return 0, 0
     for name, (kind, value) in english.items():
-        other = chinese.get(name)
-        if other is None:
+        got = other.get(name)
+        if got is None:
             continue
-        if kind != other[0]:
-            errors.append(f"{name}: resource kind differs ({kind} vs {other[0]})")
+        if kind != got[0]:
+            errors.append(f"{name}: resource kind differs in {locale} ({kind} vs {got[0]})")
             continue
         if kind == "plurals":
-            if "other" not in other[1]:
-                errors.append(f"{name}: zh-CN plural missing 'other'")
+            if "other" not in got[1]:
+                errors.append(f"{name}: {locale} plural missing 'other'")
             for quantity, text in value.items():
-                if quantity in other[1] and placeholders_for(text) != placeholders_for(other[1][quantity]):
-                    errors.append(f"{name}[{quantity}]: placeholder mismatch")
+                if quantity in got[1] and placeholders_for(text) != placeholders_for(got[1][quantity]):
+                    errors.append(f"{name}[{quantity}]: placeholder mismatch in {locale}")
         else:
             if not value.strip():
                 errors.append(f"{name}: English value is empty")
-            if not other[1].strip():
-                errors.append(f"{name}: zh-CN value is empty")
-            if placeholders_for(value) != placeholders_for(other[1]):
+            if not got[1].strip():
+                errors.append(f"{name}: {locale} value is empty")
+            if placeholders_for(value) != placeholders_for(got[1]):
                 errors.append(
-                    f"{name}: placeholder mismatch {sorted(placeholders_for(value))} "
-                    f"vs {sorted(placeholders_for(other[1]))}"
+                    f"{name}: placeholder mismatch in {locale} "
+                    f"{sorted(placeholders_for(value))} vs {sorted(placeholders_for(got[1]))}"
                 )
+    strings = sum(1 for kind, _ in other.values() if kind == "string")
+    plurals = sum(1 for kind, _ in other.values() if kind == "plurals")
+    return strings, plurals
 
 
 def check_references(names):
@@ -103,47 +107,30 @@ def check_references(names):
     return seen
 
 
-def known_plural(english, name):
-    entry = english.get(name)
-    return entry is not None and entry[0] == "plurals"
-
-
-def check_plurals_usage(names, english):
-    for name in names:
-        entry = english.get(name)
-        if entry is None:
-            continue
-        if entry[0] == "plurals" and "one" not in entry[1]:
-            warnings.append(f"{name}: English plural lacks 'one' (locale-specific strings may do this)")
-
-
 def main():
     english = parse(DEFAULT)
-    chinese = parse(ZH)
-    if not english or not chinese:
+    if not english:
         for line in errors:
             print("ERROR:", line)
         return 1
-    check_pair(english, chinese)
-    seen = check_references(set(english) | set(chinese))
-    check_plurals_usage([n for k, n in seen if known_plural(english, n)], english)
-
-    # zh-TW is reserved. It must not ship half-built resources.
-    zh_tw = ROOT / "app/src/main/res/values-zh-rTW/strings.xml"
-    if zh_tw.exists():
-        warnings.append("values-zh-rTW/strings.xml exists; enable it in locales_config.xml after review")
-
+    locales = {}
+    for path in sorted(RES.glob("values-*/strings.xml")):
+        locales[path.parent.name] = parse(path)
+    summary = [f"en {sum(1 for k,_ in english.values() if k=='string')} strings + "
+               f"{sum(1 for k,_ in english.values() if k=='plurals')} plurals"]
+    for folder, items in locales.items():
+        if not items:
+            continue
+        s, p = check_locale(folder.removeprefix("values-"), english, items)
+        summary.append(f"{folder.removeprefix('values-')} {s}+{p}")
+    names = set(english) | {n for items in locales.values() for n in items}
+    seen = check_references(names)
     for line in warnings:
         print("WARN:", line)
     for line in errors:
         print("ERROR:", line)
-    def counts(items):
-        strings = sum(1 for kind, _ in items.values() if kind == "string")
-        plurals = sum(1 for kind, _ in items.values() if kind == "plurals")
-        return f"{strings} strings + {plurals} plurals"
-
-    print(f"resources: en {counts(english)} / zh-CN {counts(chinese)}; "
-          f"references: {len(seen)}; errors: {len(errors)}; warnings: {len(warnings)}")
+    print(f"locales: {len(locales) + 1} ({', '.join(['en'] + [l.removeprefix('values-') for l in locales])})")
+    print(f"resources: {' / '.join(summary)}; references: {len(seen)}; errors: {len(errors)}; warnings: {len(warnings)}")
     return 1 if errors else 0
 
 

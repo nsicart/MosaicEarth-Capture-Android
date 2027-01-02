@@ -1,5 +1,13 @@
 # Release Notes
 
+## v0.4.8 — 2 January 2027
+
+- **18-language UI**: the language menu now offers English, 简体中文, 繁體中文, 日本語, 한국어, Español, Français, Deutsch, Português (Brasil), Русский, العربية, हिन्दी, Bahasa Indonesia, Tiếng Việt, Türkçe, Italiano, ไทย and Polski. Translating all 664 strings + plurals and the offline Web Viewer messages; `locales_config.xml` registers all 18 locales so Android's per-app language picker lists them, and RTL (Arabic) now switches the Compose layout direction.
+- **Chinese README**: new `README.zh-CN.md` in the same layout as the English one (logo, badges, TOC, feature sections, format table, privacy, build details, license) with a language switch link in both files.
+- **Texture occlusion vote hardening**: a texel is rejected from a view only when at least two of the 3×3 coarse depth-buffer cells show a clearly nearer surface (≥14% closer), so single noisy dense points no longer punch holes in the baked atlas.
+- **`.splat` converter handles integer PLY fields**: `SplatConverter` now reads char/uchar/short/ushort/int/uint properties (new `SplatConverterTest`), instead of failing the whole conversion when a PLY stores colours as integers.
+- **Code audit**: `docs/CODE_AUDIT_0.4.8.zh-CN.md` records what was fixed and the remaining known limitations (dynamic-scene masks, per-texel occlusion, checkpoint resume, low-GPU fallback).
+
 ## v0.4.7 — 2 January 2027
 
 - **Occlusion-aware texture baking**: every texture camera now gets a coarse z-buffer built from the dense point cloud; a texel whose projected depth lies behind a clearly nearer surface (foreground object) rejects that view instead of blending it in, removing foreground colour bleed on walls and ground behind objects.

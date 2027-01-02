@@ -21,7 +21,9 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.*
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.unit.LayoutDirection
 import app.mosaicearth.capture.R
 import app.mosaicearth.capture.ui.MosaicColors
 import java.io.File
@@ -30,15 +32,51 @@ import java.util.Locale
 internal enum class Language(val tag: String, @StringRes val title: Int) {
     SYSTEM("", R.string.language_system),
     ENGLISH("en", R.string.language_en),
-    SIMPLIFIED("zh-CN", R.string.language_zh_cn);
+    SIMPLIFIED("zh-CN", R.string.language_zh_cn),
+    TRADITIONAL("zh-TW", R.string.language_zh_tw),
+    JAPANESE("ja", R.string.language_ja),
+    KOREAN("ko", R.string.language_ko),
+    SPANISH("es", R.string.language_es),
+    FRENCH("fr", R.string.language_fr),
+    GERMAN("de", R.string.language_de),
+    PORTUGUESE("pt-BR", R.string.language_pt_br),
+    RUSSIAN("ru", R.string.language_ru),
+    ARABIC("ar", R.string.language_ar),
+    HINDI("hi", R.string.language_hi),
+    INDONESIAN("id", R.string.language_id),
+    VIETNAMESE("vi", R.string.language_vi),
+    TURKISH("tr", R.string.language_tr),
+    ITALIAN("it", R.string.language_it),
+    THAI("th", R.string.language_th),
+    POLISH("pl", R.string.language_pl);
 
     companion object {
-        // Keep zh-Hant (including zh-TW) separate until its translation is available.
+        private val byLanguage = mapOf(
+            "en" to ENGLISH,
+            "ja" to JAPANESE,
+            "ko" to KOREAN,
+            "es" to SPANISH,
+            "fr" to FRENCH,
+            "de" to GERMAN,
+            "pt" to PORTUGUESE,
+            "ru" to RUSSIAN,
+            "ar" to ARABIC,
+            "hi" to HINDI,
+            "id" to INDONESIAN,
+            "vi" to VIETNAMESE,
+            "tr" to TURKISH,
+            "it" to ITALIAN,
+            "th" to THAI,
+            "pl" to POLISH,
+        )
+
         fun resolve(locale: Locale): Language {
-            if (locale.language != "zh") return ENGLISH
-            val traditional = locale.script == "Hant" ||
-                (locale.script.isEmpty() && locale.country in setOf("TW", "HK", "MO"))
-            return if (traditional) ENGLISH else SIMPLIFIED
+            if (locale.language == "zh") {
+                val traditional = locale.script.startsWith("Hant") ||
+                    (locale.script.isEmpty() && locale.country in setOf("TW", "HK", "MO"))
+                return if (traditional) TRADITIONAL else SIMPLIFIED
+            }
+            return byLanguage[locale.language] ?: ENGLISH
         }
     }
 }
@@ -114,11 +152,17 @@ internal fun ProvideLanguage(content: @Composable () -> Unit) {
             choice = value
         }
     }
+    val direction = if (resources.configuration.layoutDirection == android.view.View.LAYOUT_DIRECTION_RTL) {
+        LayoutDirection.Rtl
+    } else {
+        LayoutDirection.Ltr
+    }
     CompositionLocalProvider(
         LocalChoice provides choice,
         LocalChoose provides choose,
         LocalConfiguration provides Configuration(resources.configuration),
         LocalContext provides context,
+        LocalLayoutDirection provides direction,
         content = content,
     )
 }
