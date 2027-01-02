@@ -160,6 +160,7 @@ bool writeUndistortedColmapDataset(
     float p1);
 
 bool writeGaussianSplatPly(const std::string& path, const std::vector<DensePoint>& pts);
+bool writeGaussianSplatSet(const std::string& plyPath, const std::string& splatPath, const std::vector<DensePoint>& pts);
 
 // meshing.cpp
 int buildTexturedMeshGlb(

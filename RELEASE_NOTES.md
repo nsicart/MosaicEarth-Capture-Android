@@ -1,5 +1,12 @@
 # Release Notes
 
+## v0.4.7 — 2 January 2027
+
+- **Occlusion-aware texture baking**: every texture camera now gets a coarse z-buffer built from the dense point cloud; a texel whose projected depth lies behind a clearly nearer surface (foreground object) rejects that view instead of blending it in, removing foreground colour bleed on walls and ground behind objects.
+- **Compact .splat export**: the surfel 3DGS writer and the Brush trainer now also emit a 32-byte-per-splat `.splat` file next to the PLY, listed as its own model and loadable by the viewer for faster loading and smaller uploads. PLY stays the lossless master.
+- **Brush training quality signal**: evaluation is enabled (every 10th view held out, PSNR/SSIM every ~10% of iterations) and the latest PSNR is stored per run and shown in the training card, so a run's convergence is visible while it trains.
+- Docs: `docs/PIPELINE_UPGRADE_0.4.6.zh-CN.md` gained a v0.4.7 section with what is done and what remains.
+
 ## v0.4.6 — 2 January 2027
 
 - **Appearance-based image retrieval for unordered captures**: every extracted frame now carries an 8x8 contrast-normalised grey thumbnail; for sets larger than 24 frames the pair generator adds the top-4 most similar views per image (correlation >= 0.80), so loop closures and shuffled / mixed-order photo sets without EXIF GPS are matched too, not only time-window and GPS neighbours.

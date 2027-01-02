@@ -74,3 +74,30 @@
 3. 物体网格体素自适应（按点云密度决定 voxel 尺寸）。
 4. 动态 / 反光掩膜（用 BA 残差与多视一致性生成）。
 5. .splat 导出，给 WebView 查看器更快加载。
+
+## 六、v0.4.7 已落地（本批三项）
+
+1. **纹理逐 texel 可见性（遮挡剔除）** —— `meshing.cpp`
+   - 每个纹理相机在载入后，把稠密点云投影成一张粗 z-buffer（`buildTextureDepthBuffers`，
+     每格取最小深度，宽高 48–160 格）。
+   - `sampleBestCamerasBgr` 对每个候选相机先做投影，再用 `occludedInCamera` 查 3×3 邻域：
+     若最近表面比当前点近 14% 以上（`best < z * 0.86`），说明该像素被前景挡住，直接跳过
+     这台相机。没有点云数据的格子按可见处理，不影响原有权重与融合。
+   - 航拍网格与 360° 物体网格共用同一套渲染相机列表，因此两条路径都获得遮挡剔除。
+2. **.splat 压缩导出（32 字节/点）**
+   - `geomatics.cpp` 新增 `writeSplatBinary` + `writeGaussianSplatSet`：在写
+     `gaussian_splat.ply` 的同一批 splat 行上，同时输出 `gaussian_splat.splat`
+     （3f 位置、3f 线性尺度 exp(scale)、RGBA 字节、四元数 w/x/y/z 字节 q*128+128）。
+   - `PhotogrammetryService` 把该文件登记成第二个模型（`GS_MODEL_SPLAT`，扩展名 splat）。
+   - Brush 训练结果由新的 Kotlin 转换器 `viewer/SplatConverter.kt` 把 `brush-result.ply`
+     读头、按属性偏移解析 float/double，转成同格式 `brush-result.splat` 并登记为模型；
+     转换失败不影响 PLY 主结果。
+3. **Brush 训练 PSNR 评估**
+   - 反射调用 `setEvalEvery(max(100, iterations/10))` 与 `setEvalSplitEvery(10)`
+     （留出约 10% 视角做验证）；监听代理新增 `onEvalResult(int, float, float)` 处理器
+     （必须处理，否则拆箱 NPE），每次回调写入运行目录 `eval.json`。
+   - `LocalRuns.status()` 读取 eval.json 的 psnr/ssim，`LocalRun` 新增 `psnr`/`ssim`
+     字段；训练卡片在阶段文字下显示「验证 PSNR xx.xx dB（留出视角）」。
+
+仍未做（下一批候选）：物体网格体素自适应、动态/反光掩膜、Brush 训练中途快照导出、
+无 Vulkan 设备的 CPU 兜底训练。

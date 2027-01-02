@@ -15,12 +15,14 @@ import android.os.SystemClock
 import app.mosaicearth.capture.CaptureApp
 import app.mosaicearth.capture.projects.Model
 import app.mosaicearth.capture.viewer.ModelFiles
+import app.mosaicearth.capture.viewer.SplatConverter
 import kotlinx.coroutines.*
 import org.json.JSONObject
 import java.io.File
 import java.io.RandomAccessFile
 import java.lang.reflect.Proxy
 import java.nio.channels.FileLock
+import java.util.UUID
 import java.util.concurrent.atomic.AtomicInteger
 import java.util.concurrent.atomic.AtomicLong
 
@@ -85,7 +87,7 @@ class BrushTrainingService : Service() {
             withContext(Dispatchers.IO) {
                 verifyBudget(this@BrushTrainingService, initial = true)
                 validateArchive(dataset)
-                startBrush(dataset, folder, cfg)
+                startBrush(dataset, folder, cfg, projectId, runId)
             }
             val timeoutMs = maxOf(45 * 60_000L, totalIterations * 1_500L)
             while (!finished.isCompleted) {
@@ -110,6 +112,8 @@ class BrushTrainingService : Service() {
                 val lon = cfg?.takeIf { it.has("longitude") }?.optDouble("longitude")?.takeIf { it.isFinite() }
                 val alt = cfg?.takeIf { it.has("altitude") }?.optDouble("altitude")?.takeIf { it.isFinite() }
                 val projTitle = app.database.projects().projectById(projectId)?.title ?: Report.GAUSSIAN_TITLE.wire
+                val splatFile = File(folder, "brush-result.splat")
+                val converted = SplatConverter.convert(ply, splatFile)
                 val model = Model(
                     id = runId,
                     projectId = projectId,
@@ -124,6 +128,23 @@ class BrushTrainingService : Service() {
                 )
                 check(ply.renameTo(app.storage.file(model))) { Report.SAVE_PLY_FAILED.wire }
                 app.database.projects().insert(model)
+                if (converted != null && converted > 0 && splatFile.isFile) {
+                    val splatModel = Model(
+                        id = UUID.randomUUID().toString(),
+                        projectId = projectId,
+                        name = Report.GS_MODEL_SPLAT.encode(projTitle, converted),
+                        extension = "splat",
+                        bytes = splatFile.length(),
+                        createdAt = System.currentTimeMillis() + 1,
+                        role = "gaussian",
+                        latitude = lat,
+                        longitude = lon,
+                        altitude = alt,
+                    )
+                    if (splatFile.renameTo(app.storage.file(splatModel))) {
+                        app.database.projects().insert(splatModel)
+                    }
+                }
                 dataset.delete()
             }
             finish(projectId, runId, Report.TRAINING_DONE.encode(totalIterations))
@@ -136,7 +157,7 @@ class BrushTrainingService : Service() {
         }
     }
 
-    private fun startBrush(dataset: File, folder: File, cfg: JSONObject?) {
+    private fun startBrush(dataset: File, folder: File, cfg: JSONObject?, projectId: String, runId: String) {
         val iterations = (cfg?.optInt("iterations", BRUSH_ITERATIONS) ?: BRUSH_ITERATIONS).coerceIn(300, 6000)
         val maxSplats = (cfg?.optInt("maxSplats", 100_000) ?: 100_000).coerceIn(10_000, 500_000)
         val maxRes = (cfg?.optInt("maxResolution", 960) ?: 960).coerceIn(480, 1600)
@@ -164,11 +185,24 @@ class BrushTrainingService : Service() {
         configType.getMethod("setExportEvery", Integer.TYPE).invoke(config, iterations)
         configType.getMethod("setExportPath", String::class.java).invoke(config, folder.absolutePath)
         configType.getMethod("setExportName", String::class.java).invoke(config, "brush-result.ply")
+        runCatching {
+            configType.getMethod("setEvalEvery", Integer.TYPE).invoke(config, maxOf(100, iterations / 10))
+            configType.getMethod("setEvalSplitEvery", Integer::class.java).invoke(config, Integer.valueOf(10))
+        }.onFailure {
+            android.util.Log.w("BrushTraining", "eval setters unavailable, PSNR disabled", it)
+        }
         val callback = Proxy.newProxyInstance(loader, arrayOf(listener)) { _, method, args ->
             when (method.name) {
                 "onProgress" -> {
                     progress.set(args[0] as Int)
                     heartbeat.set(SystemClock.elapsedRealtime())
+                }
+                "onEvalResult" -> {
+                    val step = (args?.getOrNull(0) as? Number)?.toInt() ?: 0
+                    val psnr = (args?.getOrNull(1) as? Number)?.toFloat() ?: 0f
+                    val ssim = (args?.getOrNull(2) as? Number)?.toFloat() ?: Float.NaN
+                    heartbeat.set(SystemClock.elapsedRealtime())
+                    if (step > 0) runs.saveEval(projectId, runId, step, psnr, ssim)
                 }
                 "onTrainingComplete" -> finished.complete(Unit)
             }

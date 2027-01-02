@@ -896,7 +896,57 @@ bool writeUndistortedColmapDataset(
     return regWritten >= 2 && bool(camsFile) && bool(imgsFile) && bool(pts3File);
 }
 
-bool writeGaussianSplatPly(const std::string& path, const std::vector<DensePoint>& inputPts) {
+struct GaussianSplatRow {
+    float x, y, z;
+    float opacity;
+    float s0, s1, s2;
+    float r0, r1, r2, r3;
+    float dc0, dc1, dc2;
+};
+static_assert(sizeof(GaussianSplatRow) == 14 * sizeof(float), "Packed GaussianSplatRow");
+
+// Binary .splat (antimatter15 layout, 32 bytes per splat): position (3f), linear scale (3f),
+// RGBA bytes, quaternion (w,x,y,z) bytes in [-1,1] mapped with q*128+128. Same rows as the
+// PLY writer, so both files describe identical splats.
+static bool writeSplatBinary(const std::string& path, const std::vector<GaussianSplatRow>& rows) {
+    if (rows.empty()) return false;
+    constexpr float kShC0 = 0.28209479177387814f;
+    struct Record {
+        float x, y, z;
+        float sx, sy, sz;
+        uint8_t r, g, b, a;
+        uint8_t qw, qx, qy, qz;
+    };
+    static_assert(sizeof(Record) == 32, "Packed 32-byte splat record");
+    std::vector<Record> out(rows.size());
+    for (size_t i = 0; i < rows.size(); ++i) {
+        const GaussianSplatRow& s = rows[i];
+        Record& rec = out[i];
+        rec.x = s.x; rec.y = s.y; rec.z = s.z;
+        rec.sx = std::exp(s.s0); rec.sy = std::exp(s.s1); rec.sz = std::exp(s.s2);
+        auto channel = [&](float dc) -> uint8_t {
+            const double c = std::clamp(double(dc) * double(kShC0) + 0.5, 0.0, 1.0);
+            return uint8_t(std::lround(c * 255.0));
+        };
+        rec.r = channel(s.dc0); rec.g = channel(s.dc1); rec.b = channel(s.dc2);
+        const double alpha = 1.0 / (1.0 + std::exp(-double(s.opacity)));
+        rec.a = uint8_t(std::lround(std::clamp(alpha, 0.0, 1.0) * 255.0));
+        double q[4] = {s.r0, s.r1, s.r2, s.r3};
+        const double len = std::sqrt(q[0] * q[0] + q[1] * q[1] + q[2] * q[2] + q[3] * q[3]);
+        if (len > 1e-8) { for (double& v : q) v /= len; }
+        else { q[0] = 1.0; q[1] = q[2] = q[3] = 0.0; }
+        auto quatByte = [](double v) -> uint8_t {
+            return uint8_t(std::lround(std::clamp(v * 128.0 + 128.0, 0.0, 255.0)));
+        };
+        rec.qw = quatByte(q[0]); rec.qx = quatByte(q[1]); rec.qy = quatByte(q[2]); rec.qz = quatByte(q[3]);
+    }
+    std::ofstream sf(path, std::ios::binary);
+    if (!sf) return false;
+    sf.write(reinterpret_cast<const char*>(out.data()), std::streamsize(out.size() * sizeof(Record)));
+    return bool(sf);
+}
+
+bool writeGaussianSplatSet(const std::string& plyPath, const std::string& splatPath, const std::vector<DensePoint>& inputPts) {
     if (inputPts.empty()) return false;
     // Cap to 350,000 splats for smooth offline WebGL rendering on all Android phones
     std::vector<DensePoint> pts;
@@ -958,7 +1008,7 @@ bool writeGaussianSplatPly(const std::string& path, const std::vector<DensePoint
     }
     const int outCount = int(kept.size());
 
-    std::ofstream f(path, std::ios::binary);
+    std::ofstream f(plyPath, std::ios::binary);
     if (!f) return false;
     f << "ply\nformat binary_little_endian 1.0\n"
       << "element vertex " << outCount << "\n"
@@ -970,20 +1020,11 @@ bool writeGaussianSplatPly(const std::string& path, const std::vector<DensePoint
       << "end_header\n";
 
     constexpr float kShC0 = 0.28209479177387814f;
-    struct SplatRow {
-        float x, y, z;
-        float opacity;
-        float s0, s1, s2;
-        float r0, r1, r2, r3;
-        float dc0, dc1, dc2;
-    };
-    static_assert(sizeof(SplatRow) == 14 * sizeof(float), "Packed SplatRow");
-
-    std::vector<SplatRow> rows(outCount);
+    std::vector<GaussianSplatRow> rows(outCount);
     for (int idx = 0; idx < outCount; ++idx) {
         const int i = kept[idx];
         const DensePoint& p = pts[i];
-        SplatRow& row = rows[idx];
+        GaussianSplatRow& row = rows[idx];
         // Store Gaussian Splats in metric ENU Z-up (matching point_cloud.ply, Brush COLMAP, and MosaicEarth 3D Globe)
         row.x = p.X[0];
         row.y = p.X[1];
@@ -1015,8 +1056,14 @@ bool writeGaussianSplatPly(const std::string& path, const std::vector<DensePoint
         row.dc1 = ((float(p.rgb[1]) / 255.0f) - 0.5f) / kShC0;
         row.dc2 = ((float(p.rgb[2]) / 255.0f) - 0.5f) / kShC0;
     }
-    f.write(reinterpret_cast<const char*>(rows.data()), std::streamsize(rows.size() * sizeof(SplatRow)));
-    return bool(f);
+    f.write(reinterpret_cast<const char*>(rows.data()), std::streamsize(rows.size() * sizeof(GaussianSplatRow)));
+    if (!f) return false;
+    if (!splatPath.empty() && !writeSplatBinary(splatPath, rows)) return false;
+    return true;
+}
+
+bool writeGaussianSplatPly(const std::string& path, const std::vector<DensePoint>& inputPts) {
+    return writeGaussianSplatSet(path, std::string(), inputPts);
 }
 
 }  // namespace parallax

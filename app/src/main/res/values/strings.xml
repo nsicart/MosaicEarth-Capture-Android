@@ -374,6 +374,7 @@
     <string name="brush">Brush 3DGS</string>
     <string name="cancel_failed">Could not send the cancellation request.</string>
     <string name="gpu_iterations">%1$s / %2$s GPU iterations</string>
+    <string name="gpu_psnr">Eval PSNR %1$s dB (held-out views)</string>
     <string name="view_gs">View generated Gaussian splat</string>
     <string name="quality_fast">Fast (field)</string>
     <string name="balanced">Balanced</string>
@@ -406,6 +407,7 @@
     <string name="starting_brush">Poses calibrated (%1$s/%2$s). Training 3DGS on the Vulkan GPU…</string>
     <string name="gs_failed">Could not generate the Gaussian splat PLY model.</string>
     <string name="gs_model">%1$s · Gaussian splat (%2$s splats)</string>
+    <string name="gs_model_splat">%1$s · Gaussian splat .splat (%2$s splats)</string>
     <string name="gs_generated">Gaussian splat created on device (%1$s splats).</string>
     <string name="photo_channel">On-device 3D reconstruction</string>
     <string name="gs_local">On-device Gaussian splatting</string>

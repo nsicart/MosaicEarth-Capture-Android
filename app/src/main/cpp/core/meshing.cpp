@@ -12,6 +12,7 @@
 #include <cstdio>
 #include <cstring>
 #include <fstream>
+#include <limits>
 #include <sstream>
 #include <unordered_map>
 #include <vector>
@@ -28,6 +29,9 @@ struct MeshCam {
     cv::Vec3d t;
     cv::Vec3d C;
     float sharpness = 1.0f; // Laplacian variance relative to the median of the selected cameras
+    cv::Mat depth;          // coarse camera z-buffer built from dense points (CV_32F, FLT_MAX = empty)
+    int depthW = 0;
+    int depthH = 0;
 };
 
 std::vector<MeshCam> loadTextureCameras(const State& s, int maxCams = 20, int maxSide = 1280) {
@@ -88,6 +92,56 @@ std::vector<MeshCam> loadTextureCameras(const State& s, int maxCams = 20, int ma
     return out;
 }
 
+// Rasterise the dense point cloud into a coarse z-buffer for every texture camera. A texel
+// whose projected depth is clearly behind the nearest observed sample means some other
+// surface covers that pixel of the photo: using it would bleed foreground colour onto the
+// background, so the sampler simply skips that camera.
+void buildTextureDepthBuffers(std::vector<MeshCam>& cams, const std::vector<DensePoint>& pts) {
+    if (cams.empty() || pts.empty()) return;
+    const float inf = std::numeric_limits<float>::max();
+    for (auto& mc : cams) {
+        const int rows = mc.bgr.rows, cols = mc.bgr.cols;
+        if (rows <= 0 || cols <= 0) continue;
+        const int dw = std::clamp(cols / 8, 48, 160);
+        const int dh = std::clamp(rows / 8, 48, 160);
+        mc.depth.create(dh, dw, CV_32F);
+        mc.depth.setTo(cv::Scalar(inf));
+        mc.depthW = dw;
+        mc.depthH = dh;
+        for (const auto& p : pts) {
+            const cv::Vec3d X(p.X[0], p.X[1], p.X[2]);
+            const cv::Vec3d pc = mc.R * X + mc.t;
+            if (!(pc[2] > 1e-4) || !std::isfinite(pc[2])) continue;
+            const double u = mc.K(0, 0) * (pc[0] / pc[2]) + mc.K(0, 2);
+            const double v = mc.K(1, 1) * (pc[1] / pc[2]) + mc.K(1, 2);
+            if (u < 0.0 || u >= cols || v < 0.0 || v >= rows) continue;
+            const int cx = std::clamp(int(u * dw / cols), 0, dw - 1);
+            const int cy = std::clamp(int(v * dh / rows), 0, dh - 1);
+            float& d = mc.depth.at<float>(cy, cx);
+            const float z = float(pc[2]);
+            if (z < d) d = z;
+        }
+    }
+}
+
+bool occludedInCamera(const MeshCam& mc, double u, double v, double z) {
+    if (mc.depth.empty() || mc.depthW <= 0 || mc.depthH <= 0) return false;
+    const int cx = std::clamp(int(u * mc.depthW / std::max(1, mc.bgr.cols)), 0, mc.depthW - 1);
+    const int cy = std::clamp(int(v * mc.depthH / std::max(1, mc.bgr.rows)), 0, mc.depthH - 1);
+    float best = std::numeric_limits<float>::max();
+    for (int dy = -1; dy <= 1; ++dy) {
+        for (int dx = -1; dx <= 1; ++dx) {
+            const int y = cy + dy, x = cx + dx;
+            if (y < 0 || y >= mc.depthH || x < 0 || x >= mc.depthW) continue;
+            best = std::min(best, mc.depth.at<float>(y, x));
+        }
+    }
+    if (best == std::numeric_limits<float>::max()) return false;
+    // 14% margin: keeps valid grazing-angle depths and cell quantisation noise, while a
+    // foreground object (always much closer) is rejected.
+    return double(best) < z * 0.86;
+}
+
 cv::Vec3b sampleBestCamerasBgr(const std::vector<MeshCam>& cams, const cv::Vec3f& P3, const cv::Vec3f& N3, const cv::Vec3b& fallbackRgb) {
     const cv::Vec3d P(P3[0], P3[1], P3[2]);
     cv::Vec3d N(N3[0], N3[1], N3[2]);
@@ -104,6 +158,7 @@ cv::Vec3b sampleBestCamerasBgr(const std::vector<MeshCam>& cams, const cv::Vec3f
         const double u = mc.K(0, 0) * (pc[0] / pc[2]) + mc.K(0, 2);
         const double v = mc.K(1, 1) * (pc[1] / pc[2]) + mc.K(1, 2);
         if (u < 1.0 || v < 1.0 || u + 2.0 >= mc.bgr.cols || v + 2.0 >= mc.bgr.rows) continue;
+        if (occludedInCamera(mc, u, v, pc[2])) continue;
 
         const cv::Vec3d toCam = mc.C - P;
         const double dist = std::max(1e-3, cv::norm(toCam));
@@ -793,7 +848,8 @@ int buildTexturedMeshGlb(
     float p0,
     float p1) {
     if (!s.opt.exportMesh || pts.size() < 16) return 0;
-    const auto cams = loadTextureCameras(s, 20, std::clamp(s.opt.meshTextureSize, 960, 1600));
+    auto cams = loadTextureCameras(s, 20, std::clamp(s.opt.meshTextureSize, 960, 1600));
+    buildTextureDepthBuffers(cams, pts);
     if (s.opt.aerialScene) {
         return buildAerialMeshGlb(s, pts, cams, glbPath, progress, p0, p1);
     }

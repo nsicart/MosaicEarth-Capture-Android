@@ -371,6 +371,7 @@
     <string name="brush">Brush 3DGS</string>
     <string name="cancel_failed">无法发送取消请求。</string>
     <string name="gpu_iterations">GPU 训练迭代次数：%1$s / %2$s</string>
+    <string name="gpu_psnr">验证 PSNR %1$s dB（留出视角）</string>
     <string name="view_gs">查看生成的高斯泼溅模型</string>
     <string name="quality_fast">快速（外业）</string>
     <string name="balanced">均衡</string>
@@ -403,6 +404,7 @@
     <string name="starting_brush">位姿标定完成（%1$s/%2$s），正在使用 Vulkan GPU 训练 3DGS…</string>
     <string name="gs_failed">无法生成高斯泼溅 PLY 模型。</string>
     <string name="gs_model">%1$s · 高斯泼溅（%2$s 个高斯基元）</string>
+    <string name="gs_model_splat">%1$s · 高斯泼溅 .splat（%2$s 个高斯基元）</string>
     <string name="gs_generated">已在本机生成高斯泼溅模型（%1$s 个高斯基元）。</string>
     <string name="photo_channel">本机三维重建</string>
     <string name="gs_local">本机高斯泼溅</string>

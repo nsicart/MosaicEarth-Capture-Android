@@ -110,6 +110,7 @@ internal enum class Report(@StringRes val resource: Int, val wire: String) {
     STARTING_BRUSH(R.string.starting_brush, "Poses calibrades (@1/@2). Entrenant 3DGS amb GPU Vulkan…"),
     GS_FAILED(R.string.gs_failed, "No s’ha pogut generar el model Gaussian Splat PLY."),
     GS_MODEL(R.string.gs_model, "@1 · Gaussian Splat (@2 splats)"),
+    GS_MODEL_SPLAT(R.string.gs_model_splat, "@1 · Gaussian Splat .splat (@2 splats)"),
     GS_GENERATED(R.string.gs_generated, "Gaussian Splat generat localment (@1 splats)."),
     CAPTURE_EMPTY(R.string.capture_empty, "El fitxer de captura és buit."),
     FILE_SAVE_FAILED(R.string.file_save_failed, "No s’ha pogut desar el fitxer."),
@@ -261,7 +262,9 @@ internal enum class Report(@StringRes val resource: Int, val wire: String) {
         private val exact = entries.filter { it.pattern == null }.associateBy { it.wire }
         private val prefixes = listOf(NATIVE_CV, NATIVE_ERROR, NATIVE_PARALLAX)
         private val templates = entries.filter { it.pattern != null }
-        private val titles = setOf(POINT_MODEL, MESH_MODEL, ORTHO_MODEL, DSM_MODEL, GS_MODEL, BRUSH_MODEL, CLOUD_MODEL)
+        private val titles = setOf(
+            POINT_MODEL, MESH_MODEL, ORTHO_MODEL, DSM_MODEL, GS_MODEL, GS_MODEL_SPLAT, BRUSH_MODEL, CLOUD_MODEL
+        )
 
         fun decode(value: String, model: Boolean = false): Pair<Report, List<String>>? {
             if (!model) {

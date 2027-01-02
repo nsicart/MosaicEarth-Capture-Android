@@ -23,7 +23,9 @@ data class LocalRun(
     val stage: String,
     val iteration: Int,
     val totalIterations: Int = BRUSH_ITERATIONS,
-    val updated: Long
+    val updated: Long,
+    val psnr: Float? = null,
+    val ssim: Float? = null,
 ) {
     val active: Boolean get() = stage in listOf(Report.PREPARED.wire, Report.LOADING_DATASET.wire, Report.TRAINING.wire)
 }
@@ -37,8 +39,11 @@ class LocalRuns(private val context: Context) {
     fun status(project: String, id: String): LocalRun? {
         val record = read(File(directory(project, id), "status.json")) ?: return null
         val cfg = read(File(directory(project, id), "config.json"))
+        val eval = read(File(directory(project, id), "eval.json"))
+        val psnr = eval?.optDouble("psnr", Double.NaN)?.takeIf { it.isFinite() }?.toFloat()
+        val ssim = eval?.optDouble("ssim", Double.NaN)?.takeIf { it.isFinite() }?.toFloat()
         val total = cfg?.optInt("iterations", BRUSH_ITERATIONS) ?: BRUSH_ITERATIONS
-        return LocalRun(id, record.getString("stage"), record.getInt("iteration"), total, record.getLong("updated"))
+        return LocalRun(id, record.getString("stage"), record.getInt("iteration"), total, record.getLong("updated"), psnr, ssim)
     }
 
     fun update(project: String, id: String, stage: String, iteration: Int) {
@@ -47,6 +52,12 @@ class LocalRuns(private val context: Context) {
             .put("iteration", iteration)
             .put("updated", System.currentTimeMillis())
         write(File(directory(project, id), "status.json"), record)
+    }
+
+    fun saveEval(project: String, id: String, iteration: Int, psnr: Float, ssim: Float) {
+        val record = JSONObject().put("iteration", iteration).put("psnr", psnr.toDouble())
+        if (ssim.isFinite()) record.put("ssim", ssim.toDouble())
+        write(File(directory(project, id), "eval.json"), record)
     }
 
     fun directory(project: String, id: String): File = File(root(project), UUID.fromString(id).toString())

@@ -882,7 +882,10 @@ Result Reconstructor::run(const std::string& outputDir, const std::string& image
         // 8. Surfel 3D Gaussian Splat (.ply) fallback / direct export
         if (opt_.exportGaussianSplatFallback && !workingPoints.empty()) {
             pipe.report("Generant 3D Gaussian Splat (.ply)", 0.98f);
-            res.hasGaussianSplat = writeGaussianSplatPly(outputDir + "/gaussian_splat.ply", workingPoints);
+            res.hasGaussianSplat = writeGaussianSplatSet(
+                outputDir + "/gaussian_splat.ply",
+                outputDir + "/gaussian_splat.splat",
+                workingPoints);
         }
     } catch (const Cancelled&) {
         res.message = "cancelled";

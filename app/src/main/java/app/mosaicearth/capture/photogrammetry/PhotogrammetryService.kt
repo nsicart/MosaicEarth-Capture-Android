@@ -387,6 +387,25 @@ class PhotogrammetryService : Service() {
             alt = refAlt,
             createdAt = System.currentTimeMillis()
         )
+        val splatBinary = File(workDir, "gaussian_splat.splat")
+        if (splatBinary.isFile) {
+            runCatching {
+                val binaryCount = ModelFiles.verify(splatBinary, "splat")
+                saveGeneratedModel(
+                    app = app,
+                    projectId = project.id,
+                    source = splatBinary,
+                    preview = null,
+                    name = Report.GS_MODEL_SPLAT.encode(project.title, binaryCount),
+                    extension = "splat",
+                    role = "gaussian",
+                    lat = refLat,
+                    lon = refLon,
+                    alt = refAlt,
+                    createdAt = System.currentTimeMillis() + 1
+                )
+            }
+        }
         runs.update(
             project.id,
             runId,

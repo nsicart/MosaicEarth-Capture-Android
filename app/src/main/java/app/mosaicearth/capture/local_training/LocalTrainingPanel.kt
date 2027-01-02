@@ -564,6 +564,13 @@ fun LocalTrainingPanel(
                         }
                     }
                     Text(reportText(current.stage), style = MaterialTheme.typography.bodyMedium, color = MosaicColors.TextPrimary)
+                    current.psnr?.let { p ->
+                        Text(
+                            text = stringResource(R.string.gpu_psnr, String.format(java.util.Locale.US, "%.2f", p)),
+                            style = MaterialTheme.typography.bodySmall,
+                            color = MosaicColors.TextSecondary,
+                        )
+                    }
                     if (brushActive) {
                         val frac = (current.iteration.toFloat() / current.totalIterations.coerceAtLeast(1)).coerceIn(0f, 1f)
                         LinearProgressIndicator(
