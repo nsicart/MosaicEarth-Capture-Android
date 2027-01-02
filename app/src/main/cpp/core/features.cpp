@@ -43,6 +43,33 @@ bool extractFeatures(State& s, int imageIndex) {
     if (scale < 1.0) cv::resize(gray, work, cv::Size(), scale, scale, cv::INTER_AREA);
     else work = gray;
 
+    // 8x8 contrast-normalised grey thumbnail: cheap global descriptor used by candidatePairs()
+    // to find revisit / loop-closure pairs in unordered photo sets without EXIF GPS.
+    {
+        cv::Mat tiny;
+        cv::resize(work, tiny, cv::Size(8, 8), 0, 0, cv::INTER_AREA);
+        cv::Scalar m, sd;
+        cv::meanStdDev(tiny, m, sd);
+        const float invSd = 1.0f / float(std::max(1e-3, sd[0]));
+        im.thumb.resize(64);
+        for (int y = 0; y < 8; ++y)
+            for (int x = 0; x < 8; ++x)
+                im.thumb[y * 8 + x] = float((double(tiny.at<uchar>(y, x)) - m[0]) * invSd);
+    }
+
+    // Low-contrast frames (overcast, indoor, dusk): lift local contrast before SIFT.
+    // Only when global contrast is far below a normal exposed photo, so well-lit frames are untouched.
+    {
+        cv::Scalar gm, gsd;
+        cv::meanStdDev(work, gm, gsd);
+        if (gsd[0] < 35.0) {
+            cv::Mat enhanced;
+            cv::Ptr<cv::CLAHE> clahe = cv::createCLAHE(2.0, cv::Size(8, 8));
+            clahe->apply(work, enhanced);
+            work = enhanced;
+        }
+    }
+
     // Lowe's SIFT, the de-facto standard detector/descriptor for SfM (patent expired 2020).
     auto sift = cv::SIFT::create(s.opt.maxFeatures, 3, 0.02, 10.0, 1.6);
     std::vector<cv::KeyPoint> kps;

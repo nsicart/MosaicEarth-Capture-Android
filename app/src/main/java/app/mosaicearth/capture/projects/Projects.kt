@@ -1,89 +1,91 @@
 package app.mosaicearth.capture.projects
 
+import androidx.annotation.StringRes
+import app.mosaicearth.capture.R
 import androidx.room.*
 import androidx.room.migration.Migration
 import androidx.sqlite.db.SupportSQLiteDatabase
 import kotlinx.coroutines.flow.Flow
 
-enum class Scene(val label: String, val steps: List<String>) {
+enum class Scene(@StringRes val label: Int, val steps: List<Int>) {
     DRONE_AERIAL(
-        "Mapeig aeri / Dron (SD)",
+        R.string.aerial_scene,
         listOf(
-            "Importa les fotos des de la targeta SD o carpeta DCIM del dron amb un solapament del 70–80%.",
-            "Revisa la nitidesa i verifica que les metadades GPS EXIF s’han detectat automàticament.",
-            "Genera núvol de punts, malla 3D, ortofoto GeoTIFF i MDS localment (0 €) o al núvol."
+            R.string.aerial_first,
+            R.string.aerial_second,
+            R.string.aerial_third
         )
     ),
     TERRAIN(
-        "Terreny / Topografia",
+        R.string.terrain_scene,
         listOf(
-            "Recorre la parcel·la o talús amb preses solapades mantenint l’horitzó o vista elevada.",
-            "Afegeix una segona passada creuada o obliqua per reforçar la geometria i l’elevació.",
-            "Processa en mode aeri/terreny per obtenir MDS i ortofoto georeferenciats."
+            R.string.terrain_first,
+            R.string.terrain_second,
+            R.string.terrain_third
         )
     ),
     OBJECT(
-        "Objecte petit",
+        R.string.object_scene,
         listOf(
-            "Enquadra l’objecte sencer i fes una volta completa.",
-            "Repeteix la volta des d’una altra alçada.",
-            "Fes passades curtes pels detalls i les zones ocultes."
+            R.string.object_first,
+            R.string.object_second,
+            R.string.object_third
         )
     ),
     SCULPTURE(
-        "Escultura",
+        R.string.sculpture_scene,
         listOf(
-            "Fes una volta mantenint la base dins el quadre.",
-            "Canvia d’alçada i inclou la part posterior.",
-            "Afegeix preses obliqües de les cavitats i els volums."
+            R.string.sculpture_first,
+            R.string.sculpture_second,
+            R.string.sculpture_third
         )
     ),
     MONUMENT(
-        "Monument",
+        R.string.monument_scene,
         listOf(
-            "Cobreix cada costat accessible amb preses solapades.",
-            "Combina vistes generals, obliqües i de detall.",
-            "Revisa les parts altes, la base i les zones tapades."
+            R.string.monument_first,
+            R.string.monument_second,
+            R.string.monument_third
         )
     ),
     FACADE(
-        "Façana",
+        R.string.facade_scene,
         listOf(
-            "Mou-te lateralment amb solapament entre preses.",
-            "Fes una passada obliqua en cada sentit.",
-            "Alterna la distància i cobreix les parts altes i baixes."
+            R.string.facade_first,
+            R.string.facade_second,
+            R.string.facade_third
         )
     ),
     BUILDING(
-        "Edifici",
+        R.string.building_scene,
         listOf(
-            "Cobreix les cares accessibles i travessa les cantonades.",
-            "Repeteix des d’una distància diferent.",
-            "Revisa el coronament i la connexió amb el terra."
+            R.string.building_first,
+            R.string.building_second,
+            R.string.building_third
         )
     ),
     STREET(
-        "Carrer",
+        R.string.street_scene,
         listOf(
-            "Fes una passada lenta amb vistes laterals solapades.",
-            "Torna en sentit contrari i cobreix l’altre costat.",
-            "Repeteix zones amb vehicles, persones, vidre o oclusions."
+            R.string.street_first,
+            R.string.street_second,
+            R.string.street_third
         )
     ),
     OUTDOOR(
-        "Espai exterior",
+        R.string.outdoor_scene,
         listOf(
-            "Divideix l’espai en trams amb punts comuns.",
-            "Fes passades creuades mantenint punts de referència.",
-            "Revisa les zones amb poca textura o llum variable."
+            R.string.outdoor_first,
+            R.string.outdoor_second,
+            R.string.outdoor_third
         )
     ),
     FREE(
-        "Escena lliure",
+        R.string.free_scene,
         listOf(
-            "Comença per les vistes generals solapades.",
-            "Canvia de perspectiva mantenint zones comunes.",
-            "Afegeix vistes complementàries dels buits."
+            R.string.free_first,
+            R.string.free_second,
+            R.string.free_third
         )
     );
 
@@ -170,13 +172,13 @@ data class Model(
     val cloudAssetId: String? = null,
     val cloudProjectId: String? = null,
 ) {
-    val roleBadge: String
+    @get:StringRes val roleBadge: Int
         get() = when (role) {
-            "pointcloud" -> "NÚVOL DE PUNTS"
-            "mesh" -> "MALLA 3D TEXTURITZADA"
-            "orthophoto" -> "ORTOFOTO GEOTIFF"
-            "dsm" -> "MDS ELEVACIÓ GEOTIFF"
-            else -> "3D GAUSSIAN SPLAT"
+            "pointcloud" -> R.string.role_points
+            "mesh" -> R.string.role_mesh
+            "orthophoto" -> R.string.ortho_geo
+            "dsm" -> R.string.dsm_geotiff
+            else -> R.string.role_gs
         }
 }
 

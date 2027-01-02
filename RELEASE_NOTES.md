@@ -1,5 +1,33 @@
 # Release Notes
 
+## v0.4.6 — 2 January 2027
+
+- **Appearance-based image retrieval for unordered captures**: every extracted frame now carries an 8x8 contrast-normalised grey thumbnail; for sets larger than 24 frames the pair generator adds the top-4 most similar views per image (correlation >= 0.80), so loop closures and shuffled / mixed-order photo sets without EXIF GPS are matched too, not only time-window and GPS neighbours.
+- **Low-contrast frame boost before feature detection**: frames whose global grey standard deviation is below 35/255 (overcast, indoor, dusk) get a 2.0 / 8x8 CLAHE pass before SIFT, giving more stable keypoints in flat light while normally exposed photos take the untouched path.
+- **Sharpness-weighted multi-view texture blending**: texture cameras are scored by Laplacian variance (normalised to the median, clamped 0.35-3.0) and that factor multiplies the view weight, so motion-blurred / out-of-focus frames stop ghosting the atlas; UV atlas JPEG quality raised from 90 to 95.
+- Docs: new `docs/PIPELINE_UPGRADE_0.4.6.zh-CN.md` lists what was implemented and what remains open in recognition, dense / mesh / texture clarity and Gaussian splatting.
+
+## v0.4.5 — 2 January 2027
+
+- **Top bar no longer clips the brand on phones**: the header now measures its width; on narrow screens (< 480 dp) the `MosaicEarth` wordmark gets the remaining space with ellipsis, the `CAPTURE` tag is dropped, and the MyEarth account pill collapses to a 34 dp icon button so the title is never cut off mid-word.
+- **Model tab import button fits its two lines**: the button now uses a minimum height (48 dp) and a title/subtitle column — "Import file" plus the supported formats (.ply, .glb, .tif, .splat, .spz) — instead of a fixed 44 dp box, so the format line is no longer clipped.
+- **Empty-state copy is centred**: the "no models yet" description uses centred text for cleaner alignment inside the card.
+- Localisation: added `import_model_formats` (EN + zh-CN) and shortened `import_model` to the action label only.
+- **16 KB page-size compatibility for the on-device photogrammetry engine**: OpenCV upgraded 4.10.0 → 4.12.0, whose `libopencv_java4.so` is built with 16 KB ELF segment alignment (`p_align=0x4000`), so the native SfM/MVS module can load on Android 15+ 16 KB-page devices. All other native libraries were already 16 KB aligned.
+
+## v0.4.4 — 2 January 2027
+
+- **On-demand Gaussian rendering (Android WebView)**: the viewer now runs in `RenderMode.OnChange` instead of a permanent 60 fps loop — a frame is only drawn when the camera moves, the viewport changes or the splat sort finishes, cutting steady-state GPU/CPU work while idle.
+- **Faster sort path with automatic SIMD detection**: integer-based sorting is enabled, and the WASM SIMD sort worker is only selected after `WebAssembly.validate()` accepts a real SIMD module — no runtime crash on WebViews without SIMD support.
+- **Adaptive pixel budget for the splat shader**: device pixel ratio is now capped by a 2.4 MP drawing-buffer budget (still ≤ 2× DPR, ≥ 0.6×) and kept in sync across the renderer, `SplatMesh` uniforms and camera aspect, cutting fragment work on high-DPI phones without changing the CSS layout. The point-cloud fallback renderer uses the same budget.
+- **2nd-order spherical harmonics (view-dependent colour)**: Brush training now writes `shDegree=2` (configurable through `config.json` `shDegree`, clamped 0–2) and the viewer requests degree 2, so highlight/sheen variation with view angle is preserved end to end. Row size stays well inside the 96 MiB model cap at the default 100k splats (≈15 MB).
+- **Iteration-aware training timeout**: the 45-minute hard stop is now `max(45 min, iterations × 1.5 s)` (6000 iterations → 150 min), so long high-resolution runs are no longer killed just before completion.
+
+## v0.4.3 — 2 January 2027
+
+- **Gaussian Splatting densification schedule aligned with phone iteration budgets**: Brush's stock `growthStopIter=15000` / `refineEvery=200` assumed a 30k-iteration desktop run, so a 1500-iteration phone run kept splitting until the last step and never entered its refinement phase. The trainer now scales `growthStopIter` to 60% of the requested iterations and `refineEvery` to one round per ~10% (clamped 50–200), leaving the last 40% to refine geometry and appearance.
+- Added `BrushSchedule` (pure Kotlin, unit-tested across 300–6000 iterations) and wired it into `BrushTrainingService` through guarded reflection.
+
 ## v0.4.2 — 29 November 2026
 
 - **Universal external GNSS RTK support across 5 transports**: connect virtually any RTK/GNSS receiver over **Bluetooth Classic SPP**, **Bluetooth LE GATT** (Nordic UART, u-blox SPS, Microchip Transparent UART, HM-10), **USB-C OTG Serial** (CDC-ACM, CP210x, FTDI, CH340), **Wi-Fi / LAN TCP**, or **Android Mock Location** (streaming standard NMEA `GGA`+`GST` or Emlid/RTKLIB `LLH`).

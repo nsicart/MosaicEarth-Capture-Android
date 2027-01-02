@@ -1,5 +1,6 @@
 package app.mosaicearth.capture.rtk
 
+import app.mosaicearth.capture.i18n.Report
 import androidx.exifinterface.media.ExifInterface
 import java.io.ByteArrayOutputStream
 import java.io.File
@@ -49,7 +50,7 @@ object RtkMetadataWriter {
             check(tmp.renameTo(jpegFile) || run {
                 tmp.copyTo(jpegFile, overwrite = true)
                 true
-            }) { "No s'ha pogut actualitzar el paquet XMP de la fotografia." }
+            }) { Report.XMP_FAILED.wire }
         } finally {
             tmp.delete()
         }
@@ -120,11 +121,11 @@ object RtkMetadataWriter {
 
     fun injectXmpIntoJpeg(jpegBytes: ByteArray, xmpXml: String): ByteArray {
         require(jpegBytes.size >= 4 && jpegBytes[0] == 0xFF.toByte() && jpegBytes[1] == 0xD8.toByte()) {
-            "Not a valid JPEG buffer"
+            Report.INVALID_JPEG.wire
         }
         val xmpBody = xmpXml.toByteArray(Charsets.UTF_8)
         val payloadLen = XMP_HEADER.size + xmpBody.size + 2
-        require(payloadLen <= 65535) { "XMP payload exceeds APP1 segment limit" }
+        require(payloadLen <= 65535) { Report.XMP_SIZE.wire }
 
         val prefix = ByteArrayOutputStream(jpegBytes.size + payloadLen + 16)
         val suffix = ByteArrayOutputStream(jpegBytes.size)

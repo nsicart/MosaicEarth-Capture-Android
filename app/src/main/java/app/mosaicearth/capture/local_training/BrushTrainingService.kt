@@ -1,5 +1,8 @@
 package app.mosaicearth.capture.local_training
 
+import app.mosaicearth.capture.R
+import app.mosaicearth.capture.i18n.Report
+import app.mosaicearth.capture.i18n.uiResources
 import android.app.Notification
 import android.app.NotificationChannel
 import android.app.NotificationManager
@@ -48,7 +51,7 @@ class BrushTrainingService : Service() {
         val runId = intent?.getStringExtra("run")
         if (intent?.action == "cancel") {
             if (projectId == project && runId == run && !terminal && projectId != null && runId != null) {
-                finish(projectId, runId, "Cancel·lat")
+                finish(projectId, runId, Report.CANCELLED.wire)
             } else if (run == null) stopSelf()
             return START_NOT_STICKY
         }
@@ -57,7 +60,7 @@ class BrushTrainingService : Service() {
             return START_NOT_STICKY
         }
         if (run != null) {
-            if (runId != run) runs.update(projectId, runId, "Ja hi ha un entrenament actiu", 0)
+            if (runId != run) runs.update(projectId, runId, Report.TRAINING_ACTIVE.wire, 0)
             return START_NOT_STICKY
         }
         project = projectId
@@ -75,22 +78,23 @@ class BrushTrainingService : Service() {
             val cfg = runs.readConfig(projectId, runId)
             lockFile = RandomAccessFile(runs.lockFile(), "rw")
             lock = lockFile?.channel?.tryLock()
-            check(lock != null) { "Ja hi ha un entrenament actiu." }
+            check(lock != null) { Report.TRAINING_ACTIVE.wire }
             val started = SystemClock.elapsedRealtime()
             heartbeat.set(started)
-            runs.update(projectId, runId, "Carregant el conjunt", 0)
+            runs.update(projectId, runId, Report.LOADING_DATASET.wire, 0)
             withContext(Dispatchers.IO) {
                 verifyBudget(this@BrushTrainingService, initial = true)
                 validateArchive(dataset)
                 startBrush(dataset, folder, cfg)
             }
+            val timeoutMs = maxOf(45 * 60_000L, totalIterations * 1_500L)
             while (!finished.isCompleted) {
                 delay(2_000)
                 val now = SystemClock.elapsedRealtime()
-                check(now - started < 45 * 60_000L && now - heartbeat.get() < 180_000L) { "El motor ha deixat de respondre." }
+                check(now - started < timeoutMs && now - heartbeat.get() < 180_000L) { Report.ENGINE_TIMEOUT.wire }
                 verifyBudget(this, initial = false)
                 val step = progress.get()
-                runs.update(projectId, runId, if (step == 0) "Carregant el conjunt" else "Entrenant", step)
+                runs.update(projectId, runId, if (step == 0) Report.LOADING_DATASET.wire else Report.TRAINING.wire, step)
                 if (android.os.Build.VERSION.SDK_INT < 33 || androidx.core.content.ContextCompat.checkSelfPermission(
                         this, android.Manifest.permission.POST_NOTIFICATIONS
                     ) == android.content.pm.PackageManager.PERMISSION_GRANTED
@@ -105,11 +109,11 @@ class BrushTrainingService : Service() {
                 val lat = cfg?.takeIf { it.has("latitude") }?.optDouble("latitude")?.takeIf { it.isFinite() }
                 val lon = cfg?.takeIf { it.has("longitude") }?.optDouble("longitude")?.takeIf { it.isFinite() }
                 val alt = cfg?.takeIf { it.has("altitude") }?.optDouble("altitude")?.takeIf { it.isFinite() }
-                val projTitle = app.database.projects().projectById(projectId)?.title ?: "Gaussian Splat"
+                val projTitle = app.database.projects().projectById(projectId)?.title ?: Report.GAUSSIAN_TITLE.wire
                 val model = Model(
                     id = runId,
                     projectId = projectId,
-                    name = "$projTitle · Brush Vulkan ($splats splats)",
+                    name = Report.BRUSH_MODEL.encode(projTitle, splats),
                     extension = "ply",
                     bytes = ply.length(),
                     createdAt = System.currentTimeMillis(),
@@ -118,17 +122,17 @@ class BrushTrainingService : Service() {
                     longitude = lon,
                     altitude = alt,
                 )
-                check(ply.renameTo(app.storage.file(model))) { "No s’ha pogut desar el PLY." }
+                check(ply.renameTo(app.storage.file(model))) { Report.SAVE_PLY_FAILED.wire }
                 app.database.projects().insert(model)
                 dataset.delete()
             }
-            finish(projectId, runId, "Gaussian Splat desat ($totalIterations iteracions)")
+            finish(projectId, runId, Report.TRAINING_DONE.encode(totalIterations))
         } catch (cancelled: CancellationException) {
             throw cancelled
         } catch (error: Exception) {
-            finish(projectId, runId, error.message?.take(150) ?: "Entrenament interromput")
+            finish(projectId, runId, error.message?.take(150) ?: Report.TRAINING_INTERRUPTED.wire)
         } catch (_: LinkageError) {
-            finish(projectId, runId, "La biblioteca nativa Brush no es pot carregar.")
+            finish(projectId, runId, Report.BRUSH_MISSING.wire)
         }
     }
 
@@ -136,6 +140,7 @@ class BrushTrainingService : Service() {
         val iterations = (cfg?.optInt("iterations", BRUSH_ITERATIONS) ?: BRUSH_ITERATIONS).coerceIn(300, 6000)
         val maxSplats = (cfg?.optInt("maxSplats", 100_000) ?: 100_000).coerceIn(10_000, 500_000)
         val maxRes = (cfg?.optInt("maxResolution", 960) ?: 960).coerceIn(480, 1600)
+        val shDegree = (cfg?.optInt("shDegree", 2) ?: 2).coerceIn(0, 2)
         totalIterations = iterations
 
         val loader = javaClass.classLoader
@@ -146,8 +151,16 @@ class BrushTrainingService : Service() {
         configType.getMethod("setTotalTrainIters", Integer.TYPE).invoke(config, iterations)
         configType.getMethod("setMaxSplats", Integer.TYPE).invoke(config, maxSplats)
         configType.getMethod("setMaxResolution", Integer.TYPE).invoke(config, maxRes)
-        configType.getMethod("setShDegree", Integer.TYPE).invoke(config, 1)
+        configType.getMethod("setShDegree", Integer.TYPE).invoke(config, shDegree)
         configType.getMethod("setMaxSceneBatchCacheSize", String::class.java).invoke(config, "256MiB")
+        runCatching {
+            configType.getMethod("setGrowthStopIter", Integer.TYPE)
+                .invoke(config, BrushSchedule.growthStopIter(iterations))
+            configType.getMethod("setRefineEvery", Integer.TYPE)
+                .invoke(config, BrushSchedule.refineEvery(iterations))
+        }.onFailure {
+            android.util.Log.w("BrushTraining", "schedule setters unavailable, keeping Brush defaults", it)
+        }
         configType.getMethod("setExportEvery", Integer.TYPE).invoke(config, iterations)
         configType.getMethod("setExportPath", String::class.java).invoke(config, folder.absolutePath)
         configType.getMethod("setExportName", String::class.java).invoke(config, "brush-result.ply")
@@ -168,7 +181,7 @@ class BrushTrainingService : Service() {
 
     private fun notification(project: String, run: String, step: Int): Notification {
         getSystemService(NotificationManager::class.java).createNotificationChannel(
-            NotificationChannel("brush", "Entrenament Brush 3DGS", NotificationManager.IMPORTANCE_LOW)
+            NotificationChannel("brush", uiResources.getString(R.string.brush_channel), NotificationManager.IMPORTANCE_LOW)
         )
         val cancel = PendingIntent.getService(
             this,
@@ -178,11 +191,11 @@ class BrushTrainingService : Service() {
         )
         return Notification.Builder(this, "brush")
             .setSmallIcon(android.R.drawable.stat_notify_sync)
-            .setContentTitle("3D Gaussian Splatting local (GPU Vulkan)")
-            .setContentText("$step / $totalIterations iteracions")
+            .setContentTitle(uiResources.getString(R.string.brush_title))
+            .setContentText(uiResources.getString(R.string.brush_progress, step, totalIterations))
             .setProgress(totalIterations, step, step == 0)
             .setOngoing(true)
-            .addAction(Notification.Action.Builder(null, "Cancel·la", cancel).build())
+            .addAction(Notification.Action.Builder(null, uiResources.getString(R.string.cancel), cancel).build())
             .build()
     }
 

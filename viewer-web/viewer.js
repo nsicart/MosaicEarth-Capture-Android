@@ -1,3 +1,4 @@
+import { translate, viewerLanguage } from "./i18n.js";
 import {
     AmbientLight,
     Box3,
@@ -67,6 +68,48 @@ function getViewportDims() {
     return { w, h };
 }
 
+// Cap the drawing-buffer fill cost: phones can have huge CSS viewports but only need ~2.4 MP of
+// real pixels for a sharp view; capping keeps fragment work (the splat shader) bounded on mobile.
+const PIXEL_BUDGET = 2400000;
+function targetPixelRatio(w, h) {
+    const cap = Math.min(window.devicePixelRatio || 1, 2);
+    const area = Math.max(64, w) * Math.max(64, h);
+    if (!(area > 0)) return cap;
+    return Math.max(0.6, Math.min(cap, Math.sqrt(PIXEL_BUDGET / area)));
+}
+
+// Keep renderer, splat uniforms and camera aspect in lockstep whenever the viewport changes.
+function applyViewerResolution(viewer, w, h) {
+    const vw = Math.max(64, Math.floor(w));
+    const vh = Math.max(64, Math.floor(h));
+    const ratio = targetPixelRatio(vw, vh);
+    if (viewer.devicePixelRatio !== ratio) {
+        viewer.devicePixelRatio = ratio;
+        if (viewer.splatMesh) viewer.splatMesh.devicePixelRatio = ratio;
+    }
+    viewer.renderer.setPixelRatio(ratio);
+    viewer.renderer.setSize(vw, vh);
+    viewer.camera.aspect = vw / vh;
+    viewer.camera.updateProjectionMatrix();
+}
+
+// Sort worker is compiled from a SIMD WASM blob; there is no runtime fallback inside the library,
+// so only enable SIMD when this WebView can actually validate a SIMD module.
+const WASM_SIMD = (() => {
+    try {
+        return typeof WebAssembly !== "undefined" &&
+            typeof WebAssembly.validate === "function" &&
+            WebAssembly.validate(new Uint8Array([
+                0, 97, 115, 109, 1, 0, 0, 0,
+                1, 5, 1, 96, 0, 1, 123,
+                3, 2, 1, 0,
+                10, 10, 1, 8, 0, 65, 0, 253, 15, 253, 98, 11,
+            ]));
+    } catch (_) {
+        return false;
+    }
+})();
+
 async function waitForViewportSize(timeoutMs = 3000) {
     const initial = getViewportDims();
     if (initial.w > 8 && initial.h > 8) return initial;
@@ -98,35 +141,63 @@ async function waitForViewportSize(timeoutMs = 3000) {
     });
 }
 
-function showStats(tag, detail) {
-    if (!statsEl) return;
-    statsEl.innerHTML = "";
-    const strong = document.createElement("strong");
-    strong.textContent = tag;
-    statsEl.appendChild(strong);
-    if (detail) {
-        statsEl.appendChild(document.createTextNode(" · " + detail));
+let language;
+let currentStatus = ["loading"];
+let currentStats;
+
+class ViewerError extends Error {
+    constructor(key, ...args) {
+        super(key);
+        this.key = key;
+        this.args = args;
     }
+}
+
+function setStatus(key, ...args) {
+    currentStatus = [key, ...args];
+    status.textContent = translate(language, key, ...args);
+}
+
+function showStats(tag, detail, ...args) {
+    if (!statsEl) return;
+    currentStats = [tag, detail, ...args];
+    const strong = document.createElement("strong");
+    strong.textContent = translate(language, tag);
+    statsEl.textContent = "";
+    statsEl.appendChild(strong);
+    statsEl.appendChild(document.createTextNode(" · " + translate(language, detail, ...args)));
     statsEl.hidden = false;
 }
 
-function addButton(label, onClick) {
+function addButton(key, onClick) {
     const btn = document.createElement("button");
     btn.type = "button";
-    btn.textContent = label;
+    btn.dataset.label = key;
+    btn.textContent = translate(language, key);
     btn.addEventListener("click", () => onClick(btn));
     controlsBar.appendChild(btn);
     return btn;
 }
 
-function formatCount(n) {
-    if (n >= 1_000_000) return (n / 1_000_000).toFixed(2) + "M";
-    if (n >= 1_000) return (n / 1_000).toFixed(1) + "k";
-    return String(n);
+// Only update text. The active renderer, model, orbit and raster zoom stay intact.
+function setLanguage(tag) {
+    language = viewerLanguage(tag);
+    document.documentElement.lang = language;
+    const title = translate(language, "title");
+    document.title = title + " · MosaicEarth Capture";
+    root.setAttribute("aria-label", title);
+    reset.textContent = translate(language, "reset");
+    for (const button of controlsBar.querySelectorAll("button[data-label]")) {
+        button.textContent = translate(language, button.dataset.label);
+    }
+    setStatus(...currentStatus);
+    if (currentStats) showStats(...currentStats);
 }
+window.setViewerLanguage = setLanguage;
+setLanguage(params.get("lang") || navigator.language);
 
-function fail(msg) {
-    status.textContent = msg || "L’actiu no es pot renderitzar al visor mòbil. Pots exportar-lo o pujar-lo a MosaicEarth.";
+function fail(key, ...args) {
+    setStatus(key, ...args);
     status.hidden = false;
     reset.disabled = true;
     document.body.dataset.viewer = "error";
@@ -199,11 +270,11 @@ async function setupThreeOrbitScene() {
     const camera = new PerspectiveCamera(48, width / height, 0.01, 4000);
     const renderer = createMobileWebGLRenderer();
     renderer.outputColorSpace = SRGBColorSpace;
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+    renderer.setPixelRatio(targetPixelRatio(width, height));
     renderer.setSize(width, height);
     renderer.domElement.addEventListener("webglcontextlost", (e) => {
         e.preventDefault();
-        fail("Context WebGL perdut per límit de memòria gràfica.");
+        fail("contextLost");
     });
     root.innerHTML = "";
     root.appendChild(renderer.domElement);
@@ -235,6 +306,7 @@ async function setupThreeOrbitScene() {
         if (d.w <= 4 || d.h <= 4) return;
         camera.aspect = d.w / d.h;
         camera.updateProjectionMatrix();
+        renderer.setPixelRatio(targetPixelRatio(d.w, d.h));
         renderer.setSize(d.w, d.h);
     };
     window.addEventListener("resize", syncSize);
@@ -258,7 +330,7 @@ async function setupThreeOrbitScene() {
 
         if (!gridBtnCreated) {
             gridBtnCreated = true;
-            const gridBtn = addButton("Graella", (btn) => {
+            const gridBtn = addButton("grid", (btn) => {
                 if (gridHelper) {
                     gridHelper.visible = !gridHelper.visible;
                     btn.classList.toggle("active", gridHelper.visible);
@@ -296,15 +368,15 @@ async function setupThreeOrbitScene() {
 }
 
 async function loadMeshGlb() {
-    status.textContent = "Carregant malla 3D texturitzada (.glb)…";
+    setStatus("loadingMesh");
     const ctx = await setupThreeOrbitScene();
     const res = await fetch("/model/scene." + format);
-    if (!res.ok) throw new Error("No s'ha pogut llegir el fitxer GLB (" + res.status + ")");
+    if (!res.ok) throw new ViewerError("readMesh", String(res.status));
     const arrayBuffer = await res.arrayBuffer();
 
     const loader = new GLTFLoader();
     const gltf = await loader.parseAsync(arrayBuffer, "");
-    if (!gltf || !gltf.scene) throw new Error("Fitxer GLB buit");
+    if (!gltf || !gltf.scene) throw new ViewerError("emptyMesh");
 
     let triangles = 0;
     let vertices = 0;
@@ -326,25 +398,25 @@ async function loadMeshGlb() {
     ctx.frameObject(gltf.scene);
 
     let wireframe = false;
-    addButton("Filferro", (btn) => {
+    addButton("wireframe", (btn) => {
         wireframe = !wireframe;
         for (const m of materials) m.wireframe = wireframe;
         btn.classList.toggle("active", wireframe);
     });
-    showStats("MALLA 3D", `${formatCount(triangles)} tris · ${formatCount(vertices)} vèrtexs`);
+    showStats("mesh", "triangles", triangles, vertices);
 }
 
 async function loadPointCloudPly() {
-    status.textContent = "Carregant núvol de punts 3D (.ply)…";
+    setStatus("loadingPoints");
     const ctx = await setupThreeOrbitScene();
     const res = await fetch("/model/scene." + format);
-    if (!res.ok) throw new Error("No s'ha pogut llegir el núvol PLY (" + res.status + ")");
+    if (!res.ok) throw new ViewerError("readPoints", String(res.status));
     const arrayBuffer = await res.arrayBuffer();
 
     const loader = new PLYLoader();
     const geometry = loader.parse(arrayBuffer);
     const posAttr = geometry.getAttribute("position");
-    if (!posAttr || posAttr.count <= 0) throw new Error("Núvol PLY buit");
+    if (!posAttr || posAttr.count <= 0) throw new ViewerError("emptyPoints");
     geometry.computeBoundingBox();
     const box = geometry.boundingBox;
     const size = box ? box.getSize(new Vector3()) : new Vector3(1, 1, 1);
@@ -365,15 +437,15 @@ async function loadPointCloudPly() {
     ptSize = Math.max(extent * 0.0075, 0.004);
     mat.size = ptSize;
 
-    addButton("Punts −", () => {
+    addButton("smaller", () => {
         ptSize = Math.max(extent * 0.001, ptSize * 0.75);
         mat.size = ptSize;
     });
-    addButton("Punts +", () => {
+    addButton("larger", () => {
         ptSize = Math.min(extent * 0.08, ptSize * 1.33);
         mat.size = ptSize;
     });
-    showStats("NÚVOL PLY", `${formatCount(posAttr.count)} punts`);
+    showStats("cloud", "points", posAttr.count);
 }
 
 function decodeSimpleTiffToImageData(buffer) {
@@ -447,7 +519,7 @@ function decodeSimpleTiffToImageData(buffer) {
 
 async function loadRasterPreview() {
     await waitForViewportSize();
-    status.textContent = "Carregant capa ràster GeoTIFF…";
+    setStatus("loadingRaster");
     let bitmapSource = null;
     try {
         const res = await fetch("/model/preview.png");
@@ -459,10 +531,10 @@ async function loadRasterPreview() {
 
     if (!bitmapSource) {
         const tifRes = await fetch("/model/scene." + format);
-        if (!tifRes.ok) throw new Error("Missing raster");
+        if (!tifRes.ok) throw new ViewerError("missingRaster");
         const buf = await tifRes.arrayBuffer();
         const imgData = decodeSimpleTiffToImageData(buf);
-        if (!imgData) throw new Error("Unsupported TIFF compression");
+        if (!imgData) throw new ViewerError("compression");
         bitmapSource = await createImageBitmap(imgData);
     }
 
@@ -565,8 +637,8 @@ async function loadRasterPreview() {
         draw();
     }, { passive: false });
 
-    addButton("Zoom +", () => { scale = Math.min(40, scale * 1.35); draw(); });
-    addButton("Zoom −", () => { scale = Math.max(0.08, scale * 0.74); draw(); });
+    addButton("zoomIn", () => { scale = Math.min(40, scale * 1.35); draw(); });
+    addButton("zoomOut", () => { scale = Math.max(0.08, scale * 0.74); draw(); });
 
     window.addEventListener("resize", fit);
     reset.onclick = fit;
@@ -574,14 +646,14 @@ async function loadRasterPreview() {
     fit();
     status.hidden = true;
     document.body.dataset.viewer = "ready";
-    const tag = role === "dsm" ? "MDS GEOTIFF" : "ORTOFOTO GEOTIFF";
-    showStats(tag, `${bitmapSource.width} × ${bitmapSource.height} px`);
+    const tag = role === "dsm" ? "dsm" : "ortho";
+    showStats(tag, "dimensions", String(bitmapSource.width), String(bitmapSource.height));
 }
 
 // Pure-WebGL Gaussian sprite fallback if WASM / Blob Worker is ever restricted on a custom WebView ROM
 async function loadGaussianShaderFallback() {
     const res = await fetch("/model/scene." + format);
-    if (!res.ok) throw new Error("No s'ha pogut llegir el fitxer Gaussian");
+    if (!res.ok) throw new ViewerError("readSplat");
     const buf = await res.arrayBuffer();
     const bytes = new Uint8Array(buf);
     const dv = new DataView(buf);
@@ -619,12 +691,12 @@ async function loadGaussianShaderFallback() {
         const idxCrLf = ascii.indexOf("end_header\r\n");
         if (idxCrLf >= 0) hdrEnd = idxCrLf + 12;
         else if (idx >= 0) hdrEnd = idx + 11;
-        if (hdrEnd < 0) throw new Error("Invalid Gaussian PLY header");
+        if (hdrEnd < 0) throw new ViewerError("header");
 
         const lines = ascii.slice(0, hdrEnd).split(/\r?\n/).map((s) => s.trim());
         const vLine = lines.find((l) => l.startsWith("element vertex "));
         count = vLine ? parseInt(vLine.split(/\s+/)[2], 10) : 0;
-        if (count <= 0) throw new Error("Empty Gaussian PLY");
+        if (count <= 0) throw new ViewerError("emptyPly");
 
         const propOffsets = {};
         let stride = 0;
@@ -668,7 +740,7 @@ async function loadGaussianShaderFallback() {
             colors[i * 4 + 3] = alpha;
         }
     } else {
-        throw new Error("Unsupported fallback format");
+        throw new ViewerError("fallback");
     }
 
     const ctx = await setupThreeOrbitScene();
@@ -677,7 +749,8 @@ async function loadGaussianShaderFallback() {
     geom.setAttribute("splatColor", new Float32BufferAttribute(colors.subarray(0, count * 4), 4));
     geom.setAttribute("splatScale", new Float32BufferAttribute(scales.subarray(0, count), 1));
 
-    const pixelScale = Math.max(300, getViewportDims().h * Math.min(window.devicePixelRatio || 1, 2));
+    const fbDims = getViewportDims();
+    const pixelScale = Math.max(300, fbDims.h * targetPixelRatio(fbDims.w, fbDims.h));
     const mat = new ShaderMaterial({
         transparent: true,
         depthWrite: true,
@@ -718,13 +791,13 @@ async function loadGaussianShaderFallback() {
     cloud.rotation.x = -Math.PI / 2;
     ctx.scene.add(cloud);
     ctx.frameObject(cloud);
-    showStats("3D GAUSSIAN SPLAT", `${formatCount(count)} splats`);
+    showStats("gaussian", "splats", count);
 }
 
 async function loadGaussianSplat() {
-    if (!Object.prototype.hasOwnProperty.call(gaussianFormats, format)) throw new Error("Format");
+    if (!Object.prototype.hasOwnProperty.call(gaussianFormats, format)) throw new ViewerError("format");
     const dims = await waitForViewportSize();
-    status.textContent = "Carregant el model 3D Gaussian Splat…";
+    setStatus("loadingSplat");
     root.innerHTML = "";
 
     let viewer = null;
@@ -736,28 +809,23 @@ async function loadGaussianSplat() {
             initialCameraLookAt: [0, 0, 0],
             sharedMemoryForWorkers: false,
             gpuAcceleratedSort: false,
-            enableSIMDInSort: false,
-            integerBasedSort: false,
+            enableSIMDInSort: WASM_SIMD,
+            integerBasedSort: true,
             halfPrecisionCovariancesOnGPU: true,
             ignoreDevicePixelRatio: false,
-            sphericalHarmonicsDegree: 1,
+            sphericalHarmonicsDegree: 2,
             sceneRevealMode: SceneRevealMode.Instant,
-            renderMode: RenderMode.Always,
+            renderMode: RenderMode.OnChange,
         });
         viewer.renderer.setClearColor(new Color(0x090f0b), 1.0);
-        viewer.renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
-        viewer.renderer.setSize(Math.max(64, dims.w), Math.max(64, dims.h));
-        viewer.camera.aspect = Math.max(64, dims.w) / Math.max(64, dims.h);
-        viewer.camera.updateProjectionMatrix();
+        applyViewerResolution(viewer, dims.w, dims.h);
 
         // Keep camera aspect synchronized on Android WebView resize (gaussian-splats-3d's own ResizeObserver omits camera.aspect!)
         if (typeof ResizeObserver !== "undefined") {
             const camRo = new ResizeObserver(() => {
                 const d = getViewportDims();
                 if (d.w > 8 && d.h > 8 && viewer && viewer.camera && viewer.renderer) {
-                    viewer.camera.aspect = d.w / d.h;
-                    viewer.camera.updateProjectionMatrix();
-                    viewer.renderer.setSize(d.w, d.h);
+                    applyViewerResolution(viewer, d.w, d.h);
                     viewer.forceRenderNextFrame();
                 }
             });
@@ -766,7 +834,7 @@ async function loadGaussianSplat() {
 
         viewer.renderer.domElement.addEventListener("webglcontextlost", (e) => {
             e.preventDefault();
-            fail("Context WebGL perdut per límit de memòria gràfica.");
+            fail("contextLost");
         });
 
         await viewer.addSplatScene("/model/scene." + format, {
@@ -776,7 +844,7 @@ async function loadGaussianSplat() {
             showLoadingUI: false,
         });
         const count = viewer.splatMesh.getSplatCount();
-        if (count <= 0) throw new Error("Empty model");
+        if (count <= 0) throw new ViewerError("emptyModel");
 
         const samples = [[], [], []];
         const point = new Vector3();
@@ -789,7 +857,7 @@ async function loadGaussianSplat() {
                 samples[2].push(point.z);
             }
         }
-        if (!samples[0].length) throw new Error("Invalid bounds");
+        if (!samples[0].length) throw new ViewerError("bounds");
         for (const axis of samples) axis.sort((a, b) => a - b);
         const quantile = (axis, q) => axis[Math.min(axis.length - 1, Math.max(0, Math.floor((axis.length - 1) * q)))];
 
@@ -801,7 +869,7 @@ async function loadGaussianSplat() {
 
         const curDims = getViewportDims();
         if (curDims.w > 8 && curDims.h > 8) {
-            viewer.camera.aspect = curDims.w / curDims.h;
+            applyViewerResolution(viewer, curDims.w, curDims.h);
         }
         viewer.camera.near = Math.max(0.001, coreExtent * 0.001);
         viewer.camera.far = Math.max(60, fullExtent * 180);
@@ -828,7 +896,7 @@ async function loadGaussianSplat() {
             [0, 0, 1],
         ];
         let upIdx = 0;
-        addButton("Gira eix", async () => {
+        addButton("flip", async () => {
             upIdx = (upIdx + 1) % upAxes.length;
             viewer.camera.up.set(...upAxes[upIdx]);
             viewer.controls.update();
@@ -850,7 +918,7 @@ async function loadGaussianSplat() {
         status.hidden = true;
         document.body.dataset.viewer = "ready";
         document.body.dataset.splats = String(count);
-        showStats("3D GAUSSIAN SPLAT", `${formatCount(count)} splats`);
+        showStats("gaussian", "splats", count);
     } catch (gsErr) {
         console.warn("Primary Gaussian viewer fallback triggered:", gsErr);
         try {
@@ -875,6 +943,6 @@ async function main() {
 
 main().catch((error) => {
     console.error(error);
-    const detail = error && error.message ? ` (${error.message})` : "";
-    fail(`L’actiu no s’ha pogut mostrar al visor mòbil${detail}.`);
+    if (error instanceof ViewerError) fail(error.key, ...error.args);
+    else fail("unsupported");
 });

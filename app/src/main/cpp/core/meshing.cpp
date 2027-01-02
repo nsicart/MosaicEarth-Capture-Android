@@ -27,6 +27,7 @@ struct MeshCam {
     cv::Matx33d R;
     cv::Vec3d t;
     cv::Vec3d C;
+    float sharpness = 1.0f; // Laplacian variance relative to the median of the selected cameras
 };
 
 std::vector<MeshCam> loadTextureCameras(const State& s, int maxCams = 20, int maxSide = 1280) {
@@ -54,7 +55,35 @@ std::vector<MeshCam> loadTextureCameras(const State& s, int maxCams = 20, int ma
             0, 0, 1);
         cv::Mat undist;
         cv::undistort(scaled, undist, cv::Mat(Ks), distortionVector(cm), cv::Mat(Ks));
-        out.push_back({undist, Ks, im.R, im.t, im.centre()});
+        // Focus / sharpness score: variance of the Laplacian on a small grey copy. Blurred frames
+        // (motion blur, missed autofocus) then lose weight during multi-view texture blending.
+        cv::Mat small, smallGray, lap;
+        const double sc2 = std::min(1.0, 512.0 / double(std::max(1, std::max(undist.cols, undist.rows))));
+        if (sc2 < 1.0) cv::resize(undist, small, cv::Size(), sc2, sc2, cv::INTER_AREA);
+        else small = undist;
+        cv::cvtColor(small, smallGray, cv::COLOR_BGR2GRAY);
+        cv::Laplacian(smallGray, lap, CV_64F);
+        cv::Scalar lapMean, lapStd;
+        cv::meanStdDev(lap, lapMean, lapStd);
+        MeshCam mc;
+        mc.bgr = undist;
+        mc.K = Ks;
+        mc.R = im.R;
+        mc.t = im.t;
+        mc.C = im.centre();
+        mc.sharpness = float(lapStd[0] * lapStd[0]);
+        out.push_back(std::move(mc));
+    }
+    // Normalise sharpness to the median so the blend weight is dimensionless (0.35 … 3.0).
+    if (out.size() > 1) {
+        std::vector<float> v;
+        v.reserve(out.size());
+        for (const auto& mc : out) v.push_back(mc.sharpness);
+        std::nth_element(v.begin(), v.begin() + v.size() / 2, v.end());
+        const float med = std::max(1e-6f, v[v.size() / 2]);
+        for (auto& mc : out) mc.sharpness = std::clamp(mc.sharpness / med, 0.35f, 3.0f);
+    } else if (out.size() == 1) {
+        out[0].sharpness = 1.0f;
     }
     return out;
 }
@@ -84,7 +113,7 @@ cv::Vec3b sampleBestCamerasBgr(const std::vector<MeshCam>& cams, const cv::Vec3f
         const double nx = (u - 0.5 * mc.bgr.cols) / (0.5 * mc.bgr.cols);
         const double ny = (v - 0.5 * mc.bgr.rows) / (0.5 * mc.bgr.rows);
         const double vig = std::max(0.05, 1.0 - 0.65 * (nx * nx + ny * ny));
-        const double w = (facing * facing * vig) / (0.2 * dist + 1.0);
+        const double w = (facing * facing * vig * mc.sharpness) / (0.2 * dist + 1.0);
         if (w <= w2) continue;
 
         const int u0 = int(std::floor(u)), v0 = int(std::floor(v));
@@ -166,7 +195,7 @@ bool writeGlbFile(const std::string& path, const GlbMeshData& m) {
     }
 
     std::vector<uchar> jpgBytes;
-    if (!cv::imencode(".jpg", m.atlasBgr, jpgBytes, {cv::IMWRITE_JPEG_QUALITY, 90}) || jpgBytes.empty()) {
+    if (!cv::imencode(".jpg", m.atlasBgr, jpgBytes, {cv::IMWRITE_JPEG_QUALITY, 95}) || jpgBytes.empty()) {
         return false;
     }
 

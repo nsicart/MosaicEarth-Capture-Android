@@ -6,7 +6,7 @@ The application integrates or links against the following open-source software c
 
 | Component | Upstream License | Role in MosaicEarth Capture | Upstream Source |
 | --- | --- | --- | --- |
-| OpenCV (`org.opencv:opencv:4.10.0`) | Apache-2.0 | Native C++ NDK image processing, feature extraction and geometry primitives for on-device SfM/MVS | https://github.com/opencv/opencv |
+| OpenCV (`org.opencv:opencv:4.12.0`) | Apache-2.0 | Native C++ NDK image processing, feature extraction and geometry primitives for on-device SfM/MVS | https://github.com/opencv/opencv |
 | Brush / Brush Android (`brush-aar-release.aar`) | Apache-2.0 | Optional Vulkan compute 3D Gaussian Splatting training engine (`:brush` isolated service process); license text bundled at `third_party/brush/assets/third-party/brush/LICENSE.txt` | https://github.com/ArthurBrussee/brush · https://github.com/SuleMareVientu/brush-android |
 | Three.js (`0.170.0`) | MIT | Offline 3D mesh, point cloud and GeoTIFF terrain/orthophoto WebGL rendering; license text bundled at `app/src/main/assets/viewer/LICENSE-three.txt` | https://github.com/mrdoob/three.js |
 | GaussianSplats3D (`0.4.7`) | MIT | Offline 3D Gaussian Splat renderer (`.ply`, `.splat`, `.spz`); license text bundled at `app/src/main/assets/viewer/LICENSE-gaussian-splats-3d.txt` | https://github.com/mkkellogg/GaussianSplats3D |

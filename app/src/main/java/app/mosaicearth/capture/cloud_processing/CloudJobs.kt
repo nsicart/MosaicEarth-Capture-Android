@@ -1,5 +1,6 @@
 package app.mosaicearth.capture.cloud_processing
 
+import app.mosaicearth.capture.i18n.Report
 import androidx.room.*
 import app.mosaicearth.capture.projects.Project
 import kotlinx.coroutines.flow.Flow
@@ -25,7 +26,7 @@ data class CloudJob(
     val totalBytes: Long,
     val createdAt: Long,
     val control: JobControl = JobControl.RUN,
-    val status: String = "Confirmat",
+    val status: String = Report.CONFIRMED.wire,
     val remoteId: String? = null,
     val uploaded: Long = 0,
     val percent: Int = 0,
