@@ -683,4 +683,20 @@
     <string name="native_surface">Извлечение 3D-сетки поверхности</string>
     <string name="native_atlas360">Запекание атласа текстур камеры 360°</string>
     <string name="native_dense">Плотное соответствие</string>
+    <string name="depth_sensor_title">Датчик глубины (ToF/LiDAR)</string>
+    <string name="depth_sensor_scanning">Обнаружение камер глубины…</string>
+    <string name="depth_sensor_found">Обнаружено %1$s камеры с функцией измерения глубины</string>
+    <string name="depth_sensor_none">Лидар или датчик глубины не обнаружены — фотограмметрия RGB все еще работает.</string>
+    <string name="depth_sensor_details">Камера %1$s · %2$s · %3$s</string>
+    <string name="depth_sensor_facing_back">задний</string>
+    <string name="depth_sensor_facing_front">фронт</string>
+    <string name="depth_sensor_facing_other">внешний</string>
+    <string name="depth_sensor_point_cloud">облако точек</string>
+    <string name="depth_sensor_rescan">Обнаружить снова</string>
+    <string name="depth_sensor_capture">Захват тестовой глубины</string>
+    <string name="depth_sensor_capturing">Захват глубины…</string>
+    <string name="depth_sensor_result">Глубина %1$s×%2$s · действительная %3$s · медиана %4$s мм</string>
+    <string name="depth_sensor_failed">Не удалось зафиксировать глубину: %1$s</string>
+    <string name="depth_sensor_scan_failed">Ошибка определения глубины: %1$s</string>
+    <string name="depth_sensor_permission">Для использования камеры глубины требуется разрешение камеры.</string>
 </resources>

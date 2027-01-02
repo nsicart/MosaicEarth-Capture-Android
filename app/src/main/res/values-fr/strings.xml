@@ -680,4 +680,20 @@
     <string name="native_surface">Extraction du maillage de surface 3D</string>
     <string name="native_atlas360">Atlas des textures de caméra à 360° pour la cuisson</string>
     <string name="native_dense">Correspondance dense</string>
+    <string name="depth_sensor_title">Capteur de profondeur (ToF / LiDAR)</string>
+    <string name="depth_sensor_scanning">Détection des caméras de profondeur…</string>
+    <string name="depth_sensor_found">%1$s caméra(s) compatible(s) de profondeur détectée(s)</string>
+    <string name="depth_sensor_none">Aucun LiDAR ou capteur de profondeur détecté – la photogrammétrie RVB fonctionne toujours.</string>
+    <string name="depth_sensor_details">Caméra %1$s · %2$s · %3$s</string>
+    <string name="depth_sensor_facing_back">arrière</string>
+    <string name="depth_sensor_facing_front">avant</string>
+    <string name="depth_sensor_facing_other">externe</string>
+    <string name="depth_sensor_point_cloud">nuage de points</string>
+    <string name="depth_sensor_rescan">Détecter à nouveau</string>
+    <string name="depth_sensor_capture">Capture de profondeur de test</string>
+    <string name="depth_sensor_capturing">Capturer la profondeur…</string>
+    <string name="depth_sensor_result">Profondeur %1$s×%2$s · valide %3$s · médiane %4$s mm</string>
+    <string name="depth_sensor_failed">Échec de la capture de profondeur : %1$s</string>
+    <string name="depth_sensor_scan_failed">Échec de la détection de profondeur : %1$s</string>
+    <string name="depth_sensor_permission">L\'autorisation de la caméra est requise pour utiliser la caméra de profondeur.</string>
 </resources>

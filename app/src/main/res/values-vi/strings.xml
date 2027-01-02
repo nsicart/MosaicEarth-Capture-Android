@@ -674,4 +674,20 @@
     <string name="native_surface">Trích xuất lưới bề mặt 3D</string>
     <string name="native_atlas360">Bản đồ kết cấu máy ảnh 360° nướng</string>
     <string name="native_dense">Kết hợp dày đặc</string>
+    <string name="depth_sensor_title">Cảm biến độ sâu (ToF / LiDAR)</string>
+    <string name="depth_sensor_scanning">Đang phát hiện camera đo độ sâu…</string>
+    <string name="depth_sensor_found">Đã phát hiện (các) máy ảnh có khả năng đo độ sâu %1$s</string>
+    <string name="depth_sensor_none">Không phát hiện thấy LiDAR hoặc cảm biến độ sâu - phép chụp ảnh RGB vẫn hoạt động.</string>
+    <string name="depth_sensor_details">Máy ảnh %1$s · %2$s · %3$s</string>
+    <string name="depth_sensor_facing_back">phía sau</string>
+    <string name="depth_sensor_facing_front">phía trước</string>
+    <string name="depth_sensor_facing_other">bên ngoài</string>
+    <string name="depth_sensor_point_cloud">đám mây điểm</string>
+    <string name="depth_sensor_rescan">Phát hiện lại</string>
+    <string name="depth_sensor_capture">Kiểm tra độ sâu chụp</string>
+    <string name="depth_sensor_capturing">Chụp độ sâu…</string>
+    <string name="depth_sensor_result">Độ sâu %1$s×%2$s · hợp lệ %3$s · trung bình %4$s mm</string>
+    <string name="depth_sensor_failed">Chụp độ sâu không thành công: %1$s</string>
+    <string name="depth_sensor_scan_failed">Phát hiện độ sâu không thành công: %1$s</string>
+    <string name="depth_sensor_permission">Cần có sự cho phép của máy ảnh để sử dụng máy ảnh độ sâu.</string>
 </resources>

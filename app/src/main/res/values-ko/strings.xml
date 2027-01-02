@@ -674,4 +674,20 @@
     <string name="native_surface">3D 표면 메쉬 추출</string>
     <string name="native_atlas360">360° 카메라 텍스처 아틀라스 베이킹</string>
     <string name="native_dense">조밀한 매칭</string>
+    <string name="depth_sensor_title">깊이 센서(ToF/LiDAR)</string>
+    <string name="depth_sensor_scanning">심도 카메라 감지 중…</string>
+    <string name="depth_sensor_found">%1$s 심도 지원 카메라 감지됨</string>
+    <string name="depth_sensor_none">LiDAR 또는 깊이 센서가 감지되지 않습니다. RGB 사진 측량은 계속 작동합니다.</string>
+    <string name="depth_sensor_details">카메라 %1$s · %2$s · %3$s</string>
+    <string name="depth_sensor_facing_back">후방</string>
+    <string name="depth_sensor_facing_front">앞</string>
+    <string name="depth_sensor_facing_other">외부</string>
+    <string name="depth_sensor_point_cloud">포인트 클라우드</string>
+    <string name="depth_sensor_rescan">다시 감지</string>
+    <string name="depth_sensor_capture">테스트 깊이 캡처</string>
+    <string name="depth_sensor_capturing">깊이를 포착하다…</string>
+    <string name="depth_sensor_result">깊이 %1$s×%2$s · 유효 %3$s · 중앙값 %4$smm</string>
+    <string name="depth_sensor_failed">깊이 캡처 실패: %1$s</string>
+    <string name="depth_sensor_scan_failed">깊이 감지 실패: %1$s</string>
+    <string name="depth_sensor_permission">깊이 카메라를 사용하려면 카메라 권한이 필요합니다.</string>
 </resources>

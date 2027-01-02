@@ -674,4 +674,20 @@
     <string name="native_surface">Mengekstraksi jaring permukaan 3D</string>
     <string name="native_atlas360">Memanggang atlas tekstur kamera 360°</string>
     <string name="native_dense">Pencocokan padat</string>
+    <string name="depth_sensor_title">Sensor kedalaman (ToF / LiDAR)</string>
+    <string name="depth_sensor_scanning">Mendeteksi kamera kedalaman…</string>
+    <string name="depth_sensor_found">Mendeteksi %1$s kamera berkemampuan kedalaman</string>
+    <string name="depth_sensor_none">Tidak ada LiDAR atau sensor kedalaman yang terdeteksi — Fotogrametri RGB masih berfungsi.</string>
+    <string name="depth_sensor_details">Kamera %1$s · %2$s · %3$s</string>
+    <string name="depth_sensor_facing_back">belakang</string>
+    <string name="depth_sensor_facing_front">depan</string>
+    <string name="depth_sensor_facing_other">eksternal</string>
+    <string name="depth_sensor_point_cloud">titik awan</string>
+    <string name="depth_sensor_rescan">Deteksi lagi</string>
+    <string name="depth_sensor_capture">Uji penangkapan kedalaman</string>
+    <string name="depth_sensor_capturing">Menangkap kedalaman…</string>
+    <string name="depth_sensor_result">Kedalaman %1$s×%2$s · valid %3$s · median %4$s mm</string>
+    <string name="depth_sensor_failed">Pengambilan kedalaman gagal: %1$s</string>
+    <string name="depth_sensor_scan_failed">Deteksi kedalaman gagal: %1$s</string>
+    <string name="depth_sensor_permission">Izin kamera diperlukan untuk menggunakan kamera kedalaman.</string>
 </resources>

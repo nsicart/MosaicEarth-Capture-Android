@@ -683,4 +683,20 @@
     <string name="native_surface">Wyodrębnianie siatki powierzchniowej 3D</string>
     <string name="native_atlas360">Atlas tekstur z aparatu do pieczenia 360°</string>
     <string name="native_dense">Gęste dopasowanie</string>
+    <string name="depth_sensor_title">Czujnik głębokości (ToF / LiDAR)</string>
+    <string name="depth_sensor_scanning">Wykrywanie kamer głębinowych…</string>
+    <string name="depth_sensor_found">Wykryto kamery obsługujące głębokość (%1$s)</string>
+    <string name="depth_sensor_none">Nie wykryto LiDAR ani czujnika głębokości — fotogrametria RGB nadal działa.</string>
+    <string name="depth_sensor_details">Kamera %1$s · %2$s · %3$s</string>
+    <string name="depth_sensor_facing_back">tył</string>
+    <string name="depth_sensor_facing_front">przód</string>
+    <string name="depth_sensor_facing_other">zewnętrzne</string>
+    <string name="depth_sensor_point_cloud">chmura punktów</string>
+    <string name="depth_sensor_rescan">Wykryj ponownie</string>
+    <string name="depth_sensor_capture">Przetestuj uchwycenie głębi</string>
+    <string name="depth_sensor_capturing">Uchwycenie głębi…</string>
+    <string name="depth_sensor_result">Głębokość %1$s×%2$s · ważne %3$s · mediana %4$s mm</string>
+    <string name="depth_sensor_failed">Nie udało się przechwycić głębi: %1$s</string>
+    <string name="depth_sensor_scan_failed">Wykrycie głębokości nie powiodło się: %1$s</string>
+    <string name="depth_sensor_permission">Do korzystania z kamery głębi wymagane jest pozwolenie na korzystanie z kamery.</string>
 </resources>

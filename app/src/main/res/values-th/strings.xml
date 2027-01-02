@@ -674,4 +674,20 @@
     <string name="native_surface">การแยกตาข่ายพื้นผิว 3 มิติ</string>
     <string name="native_atlas360">การอบแผนที่พื้นผิวกล้อง 360°</string>
     <string name="native_dense">การจับคู่ที่หนาแน่น</string>
+    <string name="depth_sensor_title">เซ็นเซอร์ความลึก (ToF / LiDAR)</string>
+    <string name="depth_sensor_scanning">กำลังตรวจจับกล้องเชิงลึก...</string>
+    <string name="depth_sensor_found">ตรวจพบกล้องที่สามารถวัดความลึกได้ %1$s</string>
+    <string name="depth_sensor_none">ตรวจไม่พบ LiDAR หรือเซ็นเซอร์ความลึก — โฟโตแกรมเมทรี RGB ยังคงใช้งานได้</string>
+    <string name="depth_sensor_details">กล้อง %1$s · %2$s · %3$s</string>
+    <string name="depth_sensor_facing_back">ด้านหลัง</string>
+    <string name="depth_sensor_facing_front">ด้านหน้า</string>
+    <string name="depth_sensor_facing_other">ภายนอก</string>
+    <string name="depth_sensor_point_cloud">เมฆจุด</string>
+    <string name="depth_sensor_rescan">ตรวจพบอีกครั้ง</string>
+    <string name="depth_sensor_capture">ทดสอบการจับความลึก</string>
+    <string name="depth_sensor_capturing">จับภาพความลึก...</string>
+    <string name="depth_sensor_result">ความลึก %1$s×%2$s · ถูกต้อง %3$s · ค่ามัธยฐาน %4$s มม.</string>
+    <string name="depth_sensor_failed">การจับความลึกล้มเหลว: %1$s</string>
+    <string name="depth_sensor_scan_failed">การตรวจจับความลึกล้มเหลว: %1$s</string>
+    <string name="depth_sensor_permission">ต้องได้รับอนุญาตจากกล้องเพื่อใช้กล้องความลึก</string>
 </resources>

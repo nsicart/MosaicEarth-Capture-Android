@@ -677,4 +677,20 @@
     <string name="native_surface">Extrahieren eines 3D-Oberflächennetzes</string>
     <string name="native_atlas360">Backender 360°-Kamera-Texturatlas</string>
     <string name="native_dense">Dichte Übereinstimmung</string>
+    <string name="depth_sensor_title">Tiefensensor (ToF / LiDAR)</string>
+    <string name="depth_sensor_scanning">Tiefenkameras erkennen…</string>
+    <string name="depth_sensor_found">%1$s tiefenfähige Kamera(s) erkannt</string>
+    <string name="depth_sensor_none">Kein LiDAR oder Tiefensensor erkannt – RGB-Photogrammetrie funktioniert weiterhin.</string>
+    <string name="depth_sensor_details">Kamera %1$s · %2$s · %3$s</string>
+    <string name="depth_sensor_facing_back">hinten</string>
+    <string name="depth_sensor_facing_front">vorne</string>
+    <string name="depth_sensor_facing_other">extern</string>
+    <string name="depth_sensor_point_cloud">Punktwolke</string>
+    <string name="depth_sensor_rescan">Erneut erkennen</string>
+    <string name="depth_sensor_capture">Testen Sie die Tiefenerfassung</string>
+    <string name="depth_sensor_capturing">Tiefe einfangen…</string>
+    <string name="depth_sensor_result">Tiefe %1$s×%2$s · gültig %3$s · Median %4$s mm</string>
+    <string name="depth_sensor_failed">Tiefenerfassung fehlgeschlagen: %1$s</string>
+    <string name="depth_sensor_scan_failed">Tiefenerkennung fehlgeschlagen: %1$s</string>
+    <string name="depth_sensor_permission">Für die Verwendung der Tiefenkamera ist eine Kameragenehmigung erforderlich.</string>
 </resources>

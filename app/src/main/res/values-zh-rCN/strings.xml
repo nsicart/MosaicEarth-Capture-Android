@@ -695,4 +695,20 @@
     <string name="native_surface">正在提取三维表面网格模型</string>
     <string name="native_atlas360">正在烘焙 360° 相机纹理图集</string>
     <string name="native_dense">正在进行稠密匹配</string>
+    <string name="depth_sensor_title">深度传感器（ToF / 激光雷达）</string>
+    <string name="depth_sensor_scanning">正在检测深度相机…</string>
+    <string name="depth_sensor_found">检测到 %1$s 个支持深度输出的摄像头</string>
+    <string name="depth_sensor_none">未检测到激光雷达或深度传感器，仍可正常使用 RGB 摄影测量。</string>
+    <string name="depth_sensor_details">摄像头 %1$s · %2$s · %3$s</string>
+    <string name="depth_sensor_facing_back">后置</string>
+    <string name="depth_sensor_facing_front">前置</string>
+    <string name="depth_sensor_facing_other">外置</string>
+    <string name="depth_sensor_point_cloud">点云</string>
+    <string name="depth_sensor_rescan">重新检测</string>
+    <string name="depth_sensor_capture">试拍一帧深度</string>
+    <string name="depth_sensor_capturing">正在采集深度…</string>
+    <string name="depth_sensor_result">深度 %1$s×%2$s · 有效像素 %3$s · 中位深度 %4$s mm</string>
+    <string name="depth_sensor_failed">深度采集失败：%1$s</string>
+    <string name="depth_sensor_scan_failed">深度检测失败：%1$s</string>
+    <string name="depth_sensor_permission">需要相机权限才能打开深度相机。</string>
 </resources>

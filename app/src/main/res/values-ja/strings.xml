@@ -674,4 +674,20 @@
     <string name="native_surface">3Dサーフェスメッシュの抽出</string>
     <string name="native_atlas360">360° カメラ テクスチャ アトラスのベイク処理</string>
     <string name="native_dense">緻密なマッチング</string>
+    <string name="depth_sensor_title">深度センサー（ToF / LiDAR）</string>
+    <string name="depth_sensor_scanning">深度カメラを検出しています…</string>
+    <string name="depth_sensor_found">%1$s の深度対応カメラが検出されました</string>
+    <string name="depth_sensor_none">LiDAR または深度センサーが検出されませんでした。RGB 写真測量は引き続き機能します。</string>
+    <string name="depth_sensor_details">カメラ %1$s · %2$s · %3$s</string>
+    <string name="depth_sensor_facing_back">後部</string>
+    <string name="depth_sensor_facing_front">フロント</string>
+    <string name="depth_sensor_facing_other">外部</string>
+    <string name="depth_sensor_point_cloud">点群</string>
+    <string name="depth_sensor_rescan">再検出</string>
+    <string name="depth_sensor_capture">深度キャプチャのテスト</string>
+    <string name="depth_sensor_capturing">奥行きを捉えています…</string>
+    <string name="depth_sensor_result">深さ %1$s×%2$s · 有効な %3$s · 中央値 %4$s mm</string>
+    <string name="depth_sensor_failed">深度のキャプチャに失敗しました: %1$s</string>
+    <string name="depth_sensor_scan_failed">深さの検出に失敗しました: %1$s</string>
+    <string name="depth_sensor_permission">深度カメラを使用するにはカメラの許可が必要です。</string>
 </resources>

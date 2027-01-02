@@ -677,4 +677,20 @@
     <string name="native_surface">3D yüzey ağını çıkarma</string>
     <string name="native_atlas360">360° kamera dokusu atlası pişirme</string>
     <string name="native_dense">Yoğun eşleştirme</string>
+    <string name="depth_sensor_title">Derinlik sensörü (ToF / LiDAR)</string>
+    <string name="depth_sensor_scanning">Derinlik kameraları algılanıyor…</string>
+    <string name="depth_sensor_found">%1$s derinlik özellikli kamera algılandı</string>
+    <string name="depth_sensor_none">LiDAR veya derinlik sensörü algılanmadı — RGB fotogrametrisi hâlâ çalışıyor.</string>
+    <string name="depth_sensor_details">Kamera %1$s · %2$s · %3$s</string>
+    <string name="depth_sensor_facing_back">arka</string>
+    <string name="depth_sensor_facing_front">ön</string>
+    <string name="depth_sensor_facing_other">harici</string>
+    <string name="depth_sensor_point_cloud">nokta bulutu</string>
+    <string name="depth_sensor_rescan">Tekrar tespit et</string>
+    <string name="depth_sensor_capture">Derinlik yakalamayı test edin</string>
+    <string name="depth_sensor_capturing">Derinlik yakalamak…</string>
+    <string name="depth_sensor_result">Derinlik %1$s×%2$s · geçerli %3$s · ortalama %4$s mm</string>
+    <string name="depth_sensor_failed">Derinlik yakalama başarısız oldu: %1$s</string>
+    <string name="depth_sensor_scan_failed">Derinlik tespiti başarısız oldu: %1$s</string>
+    <string name="depth_sensor_permission">Derinlik kamerasını kullanmak için kamera izni gereklidir.</string>
 </resources>

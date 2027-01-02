@@ -80,3 +80,13 @@
 
 - 3DGS 的数学核心所有软件同一套；工程实现各不相同。本 App 的 Brush 路径是真 3DGS，`gaussian_splat.ply` 兜底只是一次「点云转高斯」的近似，不是训练产物。
 - 手机 LiDAR/ToF **可以配合**，但安卓上没有苹果那种统一 LiDAR；现实收益主要是尺度和稠密先验，且受 ToF 量程/精度与设备开放度限制。现阶段 RTK + 摄影测量仍是最可靠的高精度路线；ARCore/ToF 接入可作为后续可选增强。
+
+## v0.4.9 已实现：深度传感器能力探测 + 试拍（`DepthProbe`）
+
+- `app/src/main/java/app/mosaicearth/capture/depth/DepthProbe.kt`
+  - `scan(context)`：遍历 `CameraManager.cameraIdList`，检查 `CameraCharacteristics.REQUEST_AVAILABLE_CAPABILITIES` 是否含 `DEPTH_OUTPUT`（同时标记 `LOGICAL_MULTI_CAMERA`），读取 `SCALER_STREAM_CONFIGURATION_MAP.getOutputSizes(ImageFormat.DEPTH16)` 的尺寸、是否支持 `DEPTH_POINT_CLOUD` 与焦距。
+  - `capture(context, cameraId)`：用 Camera2 打开最小 DEPTH16 尺寸的 `ImageReader`，`TEMPLATE_PREVIEW` 请求一帧深度（`TEMPLATE_STILL_CAPTURE` 在部分深度输出设备上不可用，故统一用 `TEMPLATE_PREVIEW`），超时 8 秒；不落盘任何深度数据。
+  - `depthStats()`：纯函数统计有效像素比例、最小/最大/中位深度（毫米），0 视为无效。
+- `DepthSensorCard.kt`：拍照页顶部卡片，进入即自动探测，显示每个深度相机的 id / 朝向 / 支持尺寸 / 点云能力；「试拍一帧深度」按钮按需申请相机权限并显示采集结果；无深度相机时明确提示「未检测到激光雷达或深度传感器，仍可正常使用 RGB 摄影测量」。
+- `DepthProbeTest.kt`：4 个单元测试覆盖统计（含 0 值、奇数中位）与 `DepthScan` 过滤。
+- 局限：这一步只证明「能探测、能出帧」，还没有把深度图写入项目或作为 SfM/3DGS 先验；也没有接 ARCore Depth API。下一步仍是文档第 4 节第 2 条（离线深度先验）与第 3 条（实时 RGB-D 采集）。

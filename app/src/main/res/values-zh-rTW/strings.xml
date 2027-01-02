@@ -674,4 +674,20 @@
     <string name="native_surface">提取 3D 表面網格</string>
     <string name="native_atlas360">烘焙360°相機紋理圖集</string>
     <string name="native_dense">密集匹配</string>
+    <string name="depth_sensor_title">深度感測器（ToF/LiDAR）</string>
+    <string name="depth_sensor_scanning">偵測深度相機...</string>
+    <string name="depth_sensor_found">偵測到 %1$s 個具有深度功能的相機</string>
+    <string name="depth_sensor_none">未偵測到 LiDAR 或深度感測器 — RGB 攝影測量仍然有效。</string>
+    <string name="depth_sensor_details">相機 %1$s · %2$s · %3$s</string>
+    <string name="depth_sensor_facing_back">後部</string>
+    <string name="depth_sensor_facing_front">前面</string>
+    <string name="depth_sensor_facing_other">外部的</string>
+    <string name="depth_sensor_point_cloud">點雲</string>
+    <string name="depth_sensor_rescan">再次檢測</string>
+    <string name="depth_sensor_capture">測試深度捕獲</string>
+    <string name="depth_sensor_capturing">捕捉深度…</string>
+    <string name="depth_sensor_result">深度 %1$s×%2$s · 有效 %3$s · 中位數 %4$s 毫米</string>
+    <string name="depth_sensor_failed">深度捕獲失敗：%1$s</string>
+    <string name="depth_sensor_scan_failed">深度檢測失敗：%1$s</string>
+    <string name="depth_sensor_permission">使用深度相機需要相機許可。</string>
 </resources>

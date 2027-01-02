@@ -59,6 +59,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import app.mosaicearth.capture.authentication.Session
 import app.mosaicearth.capture.capture.CaptureDriveMode
 import app.mosaicearth.capture.capture.CaptureStudioLauncher
+import app.mosaicearth.capture.depth.DepthSensorCard
 import app.mosaicearth.capture.capture.FullScreenCameraScreen
 import app.mosaicearth.capture.cloud_processing.ApiFailure
 import app.mosaicearth.capture.cloud_processing.CloudPanel
@@ -760,6 +761,8 @@ private fun ProjectScreen(
                 rtk = app.rtk,
                 onOpenConfig = { showRtkDialog = true },
             )
+
+            DepthSensorCard()
 
             CaptureStudioLauncher(
                 projectTitle = project.title,

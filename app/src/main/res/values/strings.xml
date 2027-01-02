@@ -698,4 +698,20 @@
     <string name="native_surface">Extracting 3D surface mesh</string>
     <string name="native_atlas360">Baking 360° camera texture atlas</string>
     <string name="native_dense">Dense matching</string>
+    <string name="depth_sensor_title">Depth sensor (ToF / LiDAR)</string>
+    <string name="depth_sensor_scanning">Detecting depth cameras…</string>
+    <string name="depth_sensor_found">Detected %1$s depth-capable camera(s)</string>
+    <string name="depth_sensor_none">No LiDAR or depth sensor detected — RGB photogrammetry still works.</string>
+    <string name="depth_sensor_details">Camera %1$s · %2$s · %3$s</string>
+    <string name="depth_sensor_facing_back">rear</string>
+    <string name="depth_sensor_facing_front">front</string>
+    <string name="depth_sensor_facing_other">external</string>
+    <string name="depth_sensor_point_cloud">point cloud</string>
+    <string name="depth_sensor_rescan">Detect again</string>
+    <string name="depth_sensor_capture">Test depth capture</string>
+    <string name="depth_sensor_capturing">Capturing depth…</string>
+    <string name="depth_sensor_result">Depth %1$s×%2$s · valid %3$s · median %4$s mm</string>
+    <string name="depth_sensor_failed">Depth capture failed: %1$s</string>
+    <string name="depth_sensor_scan_failed">Depth detection failed: %1$s</string>
+    <string name="depth_sensor_permission">Camera permission is required to use the depth camera.</string>
 </resources>

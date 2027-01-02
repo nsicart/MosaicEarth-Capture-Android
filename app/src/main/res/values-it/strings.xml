@@ -680,4 +680,20 @@
     <string name="native_surface">Estrazione della mesh di superficie 3D</string>
     <string name="native_atlas360">Atlante delle texture con fotocamera a 360° per la cottura al forno</string>
     <string name="native_dense">Abbinamento denso</string>
+    <string name="depth_sensor_title">Sensore di profondità (ToF/LiDAR)</string>
+    <string name="depth_sensor_scanning">Rilevamento delle telecamere di profondità…</string>
+    <string name="depth_sensor_found">Rilevate %1$s fotocamere con capacità di profondità</string>
+    <string name="depth_sensor_none">Nessun sensore LiDAR o di profondità rilevato: la fotogrammetria RGB funziona ancora.</string>
+    <string name="depth_sensor_details">Fotocamera %1$s · %2$s · %3$s</string>
+    <string name="depth_sensor_facing_back">posteriore</string>
+    <string name="depth_sensor_facing_front">anteriore</string>
+    <string name="depth_sensor_facing_other">esterno</string>
+    <string name="depth_sensor_point_cloud">nuvola di punti</string>
+    <string name="depth_sensor_rescan">Rileva di nuovo</string>
+    <string name="depth_sensor_capture">Prova la cattura della profondità</string>
+    <string name="depth_sensor_capturing">Catturare la profondità...</string>
+    <string name="depth_sensor_result">Profondità %1$s×%2$s · valida %3$s · mediana %4$s mm</string>
+    <string name="depth_sensor_failed">Acquisizione della profondità non riuscita: %1$s</string>
+    <string name="depth_sensor_scan_failed">Rilevamento della profondità non riuscito: %1$s</string>
+    <string name="depth_sensor_permission">Per utilizzare la fotocamera di profondità è necessaria l\'autorizzazione della fotocamera.</string>
 </resources>

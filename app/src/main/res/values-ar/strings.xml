@@ -689,4 +689,20 @@
     <string name="native_surface">استخراج شبكة سطحية ثلاثية الأبعاد</string>
     <string name="native_atlas360">أطلس نسيج الكاميرا للخبز بزاوية 360 درجة</string>
     <string name="native_dense">مطابقة كثيفة</string>
+    <string name="depth_sensor_title">مستشعر العمق (ToF / LiDAR)</string>
+    <string name="depth_sensor_scanning">كشف كاميرات العمق…</string>
+    <string name="depth_sensor_found">تم اكتشاف %1$s من الكاميرات ذات القدرة على العمق</string>
+    <string name="depth_sensor_none">لم يتم اكتشاف مستشعر LiDAR أو مستشعر العمق - لا يزال القياس التصويري RGB يعمل.</string>
+    <string name="depth_sensor_details">الكاميرا %1$s · %2$s · %3$s</string>
+    <string name="depth_sensor_facing_back">خلفي</string>
+    <string name="depth_sensor_facing_front">الجبهة</string>
+    <string name="depth_sensor_facing_other">خارجي</string>
+    <string name="depth_sensor_point_cloud">سحابة النقطة</string>
+    <string name="depth_sensor_rescan">كشف مرة أخرى</string>
+    <string name="depth_sensor_capture">اختبار التقاط العمق</string>
+    <string name="depth_sensor_capturing">التقاط العمق…</string>
+    <string name="depth_sensor_result">العمق %1$s×%2$s · صالح %3$s · المتوسط %4$s ملم</string>
+    <string name="depth_sensor_failed">فشل التقاط العمق: %1$s</string>
+    <string name="depth_sensor_scan_failed">فشل اكتشاف العمق: %1$s</string>
+    <string name="depth_sensor_permission">مطلوب إذن الكاميرا لاستخدام كاميرا العمق.</string>
 </resources>

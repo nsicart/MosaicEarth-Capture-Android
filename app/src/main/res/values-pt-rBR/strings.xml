@@ -680,4 +680,20 @@
     <string name="native_surface">Extraindo malha de superfície 3D</string>
     <string name="native_atlas360">Atlas de textura de câmera de cozimento 360°</string>
     <string name="native_dense">Correspondência densa</string>
+    <string name="depth_sensor_title">Sensor de profundidade (ToF/LiDAR)</string>
+    <string name="depth_sensor_scanning">Detectando câmeras de profundidade…</string>
+    <string name="depth_sensor_found">Foram detectadas %1$s câmeras com capacidade de profundidade</string>
+    <string name="depth_sensor_none">Nenhum LiDAR ou sensor de profundidade detectado – a fotogrametria RGB ainda funciona.</string>
+    <string name="depth_sensor_details">Câmera %1$s · %2$s · %3$s</string>
+    <string name="depth_sensor_facing_back">traseira</string>
+    <string name="depth_sensor_facing_front">frente</string>
+    <string name="depth_sensor_facing_other">externo</string>
+    <string name="depth_sensor_point_cloud">nuvem de pontos</string>
+    <string name="depth_sensor_rescan">Detectar novamente</string>
+    <string name="depth_sensor_capture">Captura de profundidade de teste</string>
+    <string name="depth_sensor_capturing">Capturando profundidade…</string>
+    <string name="depth_sensor_result">Profundidade %1$s×%2$s · válido %3$s · mediana %4$s mm</string>
+    <string name="depth_sensor_failed">Falha na captura de profundidade: %1$s</string>
+    <string name="depth_sensor_scan_failed">Falha na detecção de profundidade: %1$s</string>
+    <string name="depth_sensor_permission">É necessária permissão da câmera para usar a câmera de profundidade.</string>
 </resources>

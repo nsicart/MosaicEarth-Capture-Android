@@ -1,5 +1,11 @@
 # Release Notes
 
+## v0.4.9 — 3 January 2027
+
+- **Depth sensor probe (ToF / LiDAR)**: a new card at the top of the capture tab automatically scans Camera2 characteristics for `DEPTH_OUTPUT` cameras (time-of-flight / LiDAR-class sensors), lists each camera's id, orientation and supported DEPTH16 sizes, and reports when the device has none (RGB photogrammetry still works). The device reports "Vulkan supported" style capability info, and now depth too.
+- **One-frame depth test capture**: "Test depth capture" opens the depth camera, requests a DEPTH16 frame (`TEMPLATE_PREVIEW`), and reports frame size, valid-pixel ratio and median depth in millimetres, proving the sensor streams. No depth data is stored; camera permission is requested on demand.
+- **18-language strings**: the 16 new strings ship in all 18 locales (`tools/check_i18n.py` 680 strings + 3 plurals per locale, 0 errors) and the DeepProbe unit tests cover the statistics and filtering logic.
+
 ## v0.4.8 — 2 January 2027
 
 - **18-language UI**: the language menu now offers English, 简体中文, 繁體中文, 日本語, 한국어, Español, Français, Deutsch, Português (Brasil), Русский, العربية, हिन्दी, Bahasa Indonesia, Tiếng Việt, Türkçe, Italiano, ไทย and Polski. Translating all 664 strings + plurals and the offline Web Viewer messages; `locales_config.xml` registers all 18 locales so Android's per-app language picker lists them, and RTL (Arabic) now switches the Compose layout direction.

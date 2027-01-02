@@ -677,4 +677,20 @@
     <string name="native_surface">3डी सतह जाल निकालना</string>
     <string name="native_atlas360">बेकिंग 360° कैमरा बनावट एटलस</string>
     <string name="native_dense">सघन मिलान</string>
+    <string name="depth_sensor_title">गहराई सेंसर (ToF/LiDAR)</string>
+    <string name="depth_sensor_scanning">गहराई वाले कैमरों का पता लगाया जा रहा है…</string>
+    <string name="depth_sensor_found">%1$s गहराई-सक्षम कैमरे का पता लगाया गया</string>
+    <string name="depth_sensor_none">कोई LiDAR या गहराई सेंसर नहीं मिला - RGB फोटोग्रामेट्री अभी भी काम करती है।</string>
+    <string name="depth_sensor_details">कैमरा %1$s · %2$s · %3$s</string>
+    <string name="depth_sensor_facing_back">पीछे</string>
+    <string name="depth_sensor_facing_front">सामने</string>
+    <string name="depth_sensor_facing_other">बाहरी</string>
+    <string name="depth_sensor_point_cloud">बिंदु बादल</string>
+    <string name="depth_sensor_rescan">फिर से पता लगाएं</string>
+    <string name="depth_sensor_capture">गहराई पकड़ने का परीक्षण करें</string>
+    <string name="depth_sensor_capturing">गहराई कैप्चर कर रहा हूँ...</string>
+    <string name="depth_sensor_result">गहराई %1$s×%2$s · वैध %3$s · औसत %4$s मिमी</string>
+    <string name="depth_sensor_failed">गहराई कैप्चर करने में विफल: %1$s</string>
+    <string name="depth_sensor_scan_failed">गहराई का पता लगाना विफल: %1$s</string>
+    <string name="depth_sensor_permission">डेप्थ कैमरे का उपयोग करने के लिए कैमरे की अनुमति आवश्यक है।</string>
 </resources>
