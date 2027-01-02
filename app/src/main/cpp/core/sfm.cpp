@@ -132,6 +132,32 @@ public:
         // Sparse long-range pairs catch loop closures
         for (int i = 0; i < n; i += 4)
             for (int j = i + 4; j < n; j += 4) pairs.insert({i, j});
+        // Appearance retrieval: 8x8 grey thumbnail correlation catches revisits and unordered
+        // photo sets that neither the time window nor GPS proximity covers.
+        {
+            const int topK = 4;
+            std::vector<std::pair<float, int>> sims;
+            for (int i = 0; i < n; ++i) {
+                const auto& ti = s_.images[i].thumb;
+                if (ti.size() != 64) continue;
+                sims.clear();
+                for (int j = 0; j < n; ++j) {
+                    if (j == i) continue;
+                    const auto& tj = s_.images[j].thumb;
+                    if (tj.size() != 64) continue;
+                    float d = 0.f;
+                    for (int k = 0; k < 64; ++k) d += ti[k] * tj[k];
+                    sims.push_back({d / 64.f, j});
+                }
+                const int keep = std::min<int>(topK, int(sims.size()));
+                std::partial_sort(sims.begin(), sims.begin() + keep, sims.end(),
+                                  [](const auto& a, const auto& b) { return a.first > b.first; });
+                for (int k = 0; k < keep; ++k) {
+                    if (sims[k].first < 0.80f) break;
+                    pairs.insert(std::minmax(i, sims[k].second));
+                }
+            }
+        }
         // Simultaneous captures of camera rig
         for (int i = 0; i < n; ++i)
             for (int j = i + 1; j < n; ++j)
@@ -856,7 +882,10 @@ Result Reconstructor::run(const std::string& outputDir, const std::string& image
         // 8. Surfel 3D Gaussian Splat (.ply) fallback / direct export
         if (opt_.exportGaussianSplatFallback && !workingPoints.empty()) {
             pipe.report("Generant 3D Gaussian Splat (.ply)", 0.98f);
-            res.hasGaussianSplat = writeGaussianSplatPly(outputDir + "/gaussian_splat.ply", workingPoints);
+            res.hasGaussianSplat = writeGaussianSplatSet(
+                outputDir + "/gaussian_splat.ply",
+                outputDir + "/gaussian_splat.splat",
+                workingPoints);
         }
     } catch (const Cancelled&) {
         res.message = "cancelled";

@@ -1,5 +1,6 @@
 package app.mosaicearth.capture.rtk
 
+import app.mosaicearth.capture.i18n.Report
 import android.Manifest
 import android.annotation.SuppressLint
 import android.content.Context
@@ -89,11 +90,11 @@ class MockLocationRtkTransport(private val context: Context) {
         onFix: (RtkFix, Boolean) -> Unit,
     ) {
         if (!hasLocationPermission()) {
-            throw IllegalStateException("Cal permís d'ubicació precisa per llegir Mock Location / GPS extern.")
+            throw IllegalStateException(Report.PRECISE_PERMISSION.wire)
         }
-        val mgr = locationManager ?: throw IllegalStateException("Servei d'ubicació no disponible.")
+        val mgr = locationManager ?: throw IllegalStateException(Report.NO_LOCATION_SERVICE.wire)
         if (!mgr.isProviderEnabled(LocationManager.GPS_PROVIDER)) {
-            throw IllegalStateException("Activa la ubicació (GPS) al sistema Android.")
+            throw IllegalStateException(Report.GPS_OFF.wire)
         }
 
         val assembler = NmeaStreamAssembler()
@@ -118,8 +119,8 @@ class MockLocationRtkTransport(private val context: Context) {
                 if (nowEl - lastNmeaElapsedMs.get() < 3000L) return
                 val isMock = isLocationMock(location)
                 onStatus(
-                    if (isMock) "Mock Location actiu"
-                    else "GPS intern (activa Mock Location a l'app del receptor)"
+                    if (isMock) Report.MOCK_ON.wire
+                    else Report.INTERNAL_GPS.wire
                 )
                 val extras: Bundle? = location.extras
                 val explicitQ = extractFixQuality(extras)
@@ -148,7 +149,7 @@ class MockLocationRtkTransport(private val context: Context) {
 
             override fun onProviderDisabled(provider: String) {
                 if (provider == LocationManager.GPS_PROVIDER) {
-                    endSignal.complete(IllegalStateException("Proveïdor d'ubicació desactivat."))
+                    endSignal.complete(IllegalStateException(Report.PROVIDER_OFF.wire))
                 }
             }
 
@@ -165,7 +166,7 @@ class MockLocationRtkTransport(private val context: Context) {
                     @Suppress("DEPRECATION")
                     mgr.addNmeaListener(nmeaListener, mainHandler)
                 }
-                onConnected("Mock Location / Sistema Android")
+                onConnected(Report.MOCK_SYSTEM.wire)
             }.onFailure { err ->
                 endSignal.complete(err)
             }

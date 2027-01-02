@@ -1,5 +1,6 @@
 package app.mosaicearth.capture.local_training
 
+import app.mosaicearth.capture.i18n.Report
 import android.content.Context
 import android.content.Intent
 import android.net.Uri
@@ -22,9 +23,11 @@ data class LocalRun(
     val stage: String,
     val iteration: Int,
     val totalIterations: Int = BRUSH_ITERATIONS,
-    val updated: Long
+    val updated: Long,
+    val psnr: Float? = null,
+    val ssim: Float? = null,
 ) {
-    val active: Boolean get() = stage in listOf("Preparat", "Carregant el conjunt", "Entrenant")
+    val active: Boolean get() = stage in listOf(Report.PREPARED.wire, Report.LOADING_DATASET.wire, Report.TRAINING.wire)
 }
 
 class LocalRuns(private val context: Context) {
@@ -36,8 +39,11 @@ class LocalRuns(private val context: Context) {
     fun status(project: String, id: String): LocalRun? {
         val record = read(File(directory(project, id), "status.json")) ?: return null
         val cfg = read(File(directory(project, id), "config.json"))
+        val eval = read(File(directory(project, id), "eval.json"))
+        val psnr = eval?.optDouble("psnr", Double.NaN)?.takeIf { it.isFinite() }?.toFloat()
+        val ssim = eval?.optDouble("ssim", Double.NaN)?.takeIf { it.isFinite() }?.toFloat()
         val total = cfg?.optInt("iterations", BRUSH_ITERATIONS) ?: BRUSH_ITERATIONS
-        return LocalRun(id, record.getString("stage"), record.getInt("iteration"), total, record.getLong("updated"))
+        return LocalRun(id, record.getString("stage"), record.getInt("iteration"), total, record.getLong("updated"), psnr, ssim)
     }
 
     fun update(project: String, id: String, stage: String, iteration: Int) {
@@ -48,6 +54,12 @@ class LocalRuns(private val context: Context) {
         write(File(directory(project, id), "status.json"), record)
     }
 
+    fun saveEval(project: String, id: String, iteration: Int, psnr: Float, ssim: Float) {
+        val record = JSONObject().put("iteration", iteration).put("psnr", psnr.toDouble())
+        if (ssim.isFinite()) record.put("ssim", ssim.toDouble())
+        write(File(directory(project, id), "eval.json"), record)
+    }
+
     fun directory(project: String, id: String): File = File(root(project), UUID.fromString(id).toString())
     fun lockFile() = File(context.filesDir, "brush-process.lock")
 
@@ -56,7 +68,8 @@ class LocalRuns(private val context: Context) {
         source: Uri,
         iterations: Int = BRUSH_ITERATIONS,
         maxSplats: Int = 100_000,
-        maxResolution: Int = 960
+        maxResolution: Int = 960,
+        shDegree: Int = 2
     ): String {
         verifyBudget(context, initial = true)
         val id = UUID.randomUUID().toString()
@@ -71,8 +84,9 @@ class LocalRuns(private val context: Context) {
                     .put("iterations", iterations)
                     .put("maxSplats", maxSplats)
                     .put("maxResolution", maxResolution)
+                    .put("shDegree", shDegree)
             )
-            update(project, id, "Preparat", 0)
+            update(project, id, Report.PREPARED.wire, 0)
             write(File(root(project), "latest.json"), JSONObject().put("id", id))
             return id
         } catch (error: Exception) {
@@ -87,6 +101,7 @@ class LocalRuns(private val context: Context) {
         iterations: Int,
         maxSplats: Int,
         maxResolution: Int,
+        shDegree: Int = 2,
         latitude: Double? = null,
         longitude: Double? = null,
         altitude: Double? = null,
@@ -102,12 +117,13 @@ class LocalRuns(private val context: Context) {
                 .put("iterations", iterations)
                 .put("maxSplats", maxSplats)
                 .put("maxResolution", maxResolution)
+                .put("shDegree", shDegree)
             if (latitude != null && longitude != null) {
                 cfg.put("latitude", latitude).put("longitude", longitude)
                 if (altitude != null) cfg.put("altitude", altitude)
             }
             write(File(folder, "config.json"), cfg)
-            update(project, id, "Preparat", 0)
+            update(project, id, Report.PREPARED.wire, 0)
             write(File(root(project), "latest.json"), JSONObject().put("id", id))
             return id
         } catch (error: Exception) {
@@ -168,16 +184,16 @@ internal fun canStartBrushVulkan(context: Context): Boolean {
 internal fun verifyBudget(context: Context, initial: Boolean) {
     val device = inspectDevice(context)
     check(BuildConfig.BRUSH_ENABLED && Build.VERSION.SDK_INT >= 31 && device.abi == "arm64-v8a" && device.vulkanReported) {
-        "Cal un dispositiu Android 12+ ARM64 amb Vulkan per al motor GPU Brush."
+        Report.BRUSH_REQUIREMENTS.wire
     }
-    check(device.availableMemory >= (if (initial) 1536 else 256) * MIB) { "Memòria RAM disponible insuficient." }
-    check(device.availableStorage >= (if (initial) 512 else 128) * MIB) { "Espai d’emmagatzematge lliure insuficient." }
-    check((device.battery ?: 100) >= if (initial) 15 else 10) { "Bateria massa baixa per entrenar." }
-    check((device.thermal ?: 0) < 3) { "Dispositiu massa calent per entrenar." }
+    check(device.availableMemory >= (if (initial) 1536 else 256) * MIB) { Report.LOW_RAM.wire }
+    check(device.availableStorage >= (if (initial) 512 else 128) * MIB) { Report.LOW_STORAGE.wire }
+    check((device.battery ?: 100) >= if (initial) 15 else 10) { Report.LOW_BATTERY.wire }
+    check((device.thermal ?: 0) < 3) { Report.TOO_HOT.wire }
 }
 
 internal fun validateArchive(file: File) {
-    require(file.length() in 1..ARCHIVE_LIMIT) { "ZIP fora del pressupost de 256 MiB." }
+    require(file.length() in 1..ARCHIVE_LIMIT) { Report.ZIP_SIZE.wire }
     ZipFile(file).use { zip ->
         var total = 0L
         var images = 0
@@ -186,16 +202,16 @@ internal fun validateArchive(file: File) {
             if (entry.isDirectory) continue
             val name = entry.name.trimEnd('/')
             require(name.isNotBlank() && name.split('/').none { it in listOf("", ".", "..") } && '\\' !in name) {
-                "Ruta ZIP invàlida."
+                Report.ZIP_PATH.wire
             }
-            require(names.add(name) && names.size <= 1024 && entry.size in 0..UNPACKED_LIMIT) { "Índex ZIP invàlid." }
+            require(names.add(name) && names.size <= 1024 && entry.size in 0..UNPACKED_LIMIT) { Report.ZIP_INDEX.wire }
             total += entry.size
-            require(total <= UNPACKED_LIMIT) { "ZIP descomprimit massa gran." }
+            require(total <= UNPACKED_LIMIT) { Report.ZIP_EXPANDED.wire }
             if (name.endsWith(".jpg", true) || name.endsWith(".jpeg", true) || name.endsWith(".png", true)) images++
         }
         val basenames = names.map { it.substringAfterLast('/') }.toSet()
         val posed = "transforms.json" in basenames || "transforms_train.json" in basenames ||
             listOf("bin", "txt").any { "cameras.$it" in basenames && "images.$it" in basenames }
-        require(posed && images in 2..250) { "Cal un ZIP COLMAP o Nerfstudio amb entre 2 i 250 imatges calibrades." }
+        require(posed && images in 2..250) { Report.ZIP_PHOTOS.wire }
     }
 }

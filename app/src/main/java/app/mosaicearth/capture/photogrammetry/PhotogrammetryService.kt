@@ -1,5 +1,9 @@
 package app.mosaicearth.capture.photogrammetry
 
+import app.mosaicearth.capture.R
+import app.mosaicearth.capture.i18n.Report
+import app.mosaicearth.capture.i18n.reportText
+import app.mosaicearth.capture.i18n.uiResources
 import android.app.Notification
 import android.app.NotificationChannel
 import android.app.NotificationManager
@@ -58,7 +62,7 @@ class PhotogrammetryService : Service() {
         }
         if (activeRun != null) {
             if (runId != activeRun) {
-                runs.update(projectId, runId, mode, "Ja hi ha una reconstrucció local en curs.", 0, false)
+                runs.update(projectId, runId, mode, Report.PHOTO_ACTIVE.wire, 0, false)
             }
             return START_NOT_STICKY
         }
@@ -66,7 +70,7 @@ class PhotogrammetryService : Service() {
         activeRun = runId
         activeMode = mode
         cancelled.set(false)
-        startForeground(612, buildNotification(projectId, runId, "Preparant imatges…", 1))
+        startForeground(612, buildNotification(projectId, runId, Report.PREPARE_IMAGES.wire, 1))
         scope.launch {
             executeRun(projectId, runId, mode)
         }
@@ -78,12 +82,12 @@ class PhotogrammetryService : Service() {
         val workDir = runs.workDir(projectId, runId)
         try {
             check(NativePhotogrammetry.isAvailable()) {
-                "El motor natiu C++ OpenCV de fotogrametria no s’ha pogut carregar en aquest dispositiu."
+                Report.NATIVE_MISSING.wire
             }
             val dao = app.database.projects()
-            val project = checkNotNull(dao.projectById(projectId)) { "Projecte no trobat." }
+            val project = checkNotNull(dao.projectById(projectId)) { Report.PROJECT_MISSING.wire }
             val selected = dao.selectedPhotos(projectId).filter { app.storage.file(it).isFile }
-            require(selected.size >= 3) { "Selecciona com a mínim 3 fotografies per iniciar la reconstrucció." }
+            require(selected.size >= 3) { Report.RECONSTRUCTION_MIN.wire }
 
             if (mode == "gaussian") {
                 runGaussianFromCaptures(app, project, selected, runId, workDir)
@@ -92,11 +96,11 @@ class PhotogrammetryService : Service() {
                 runPhotogrammetryPipeline(app, project, selected, runId, workDir, options)
             }
         } catch (error: CancellationException) {
-            runs.update(projectId, runId, mode, "Reconstrucció cancel·lada.", 0, false)
+            runs.update(projectId, runId, mode, Report.RECONSTRUCTION_CANCELLED.wire, 0, false)
             throw error
         } catch (error: Exception) {
-            val msg = if (cancelled.get()) "Reconstrucció cancel·lada."
-            else (error.message?.take(180) ?: "Error durant la reconstrucció local.")
+            val msg = if (cancelled.get()) Report.RECONSTRUCTION_CANCELLED.wire
+            else (error.message?.take(180) ?: Report.RECONSTRUCTION_FAILED.wire)
             runs.update(projectId, runId, mode, msg, 0, false)
         } finally {
             runCatching { workDir.deleteRecursively() }
@@ -161,9 +165,9 @@ class PhotogrammetryService : Service() {
                 }
             }
         )
-        check(!cancelled.get()) { "Reconstrucció cancel·lada." }
+        check(!cancelled.get()) { Report.RECONSTRUCTION_CANCELLED.wire }
         val res = NativePhotogrammetry.parseResult(rawJson)
-        check(res.ok) { res.message.ifBlank { "No s’han pogut orientar les imatges." } }
+        check(res.ok) { res.message.ifBlank { Report.ORIENTATION_FAILED.wire } }
 
         val refLat = res.refLat.takeIf { res.georeferenced } ?: project.latitude
         val refLon = res.refLon.takeIf { res.georeferenced } ?: project.longitude
@@ -192,7 +196,7 @@ class PhotogrammetryService : Service() {
                     projectId = project.id,
                     source = ply,
                     preview = null,
-                    name = "${project.title} · Núvol de punts (${res.densePoints} pts)",
+                    name = Report.POINT_MODEL.encode(project.title, res.densePoints),
                     extension = "ply",
                     role = "pointcloud",
                     lat = refLat,
@@ -200,7 +204,7 @@ class PhotogrammetryService : Service() {
                     alt = refAlt,
                     createdAt = now
                 )
-                savedLabels += "Núvol PLY"
+                savedLabels += Report.PLY_CLOUD.wire
             }
         }
 
@@ -212,7 +216,7 @@ class PhotogrammetryService : Service() {
                     projectId = project.id,
                     source = glb,
                     preview = null,
-                    name = "${project.title} · Malla 3D (${res.meshTriangles} tris)",
+                    name = Report.MESH_MODEL.encode(project.title, res.meshTriangles),
                     extension = "glb",
                     role = "mesh",
                     lat = refLat,
@@ -220,7 +224,7 @@ class PhotogrammetryService : Service() {
                     alt = refAlt,
                     createdAt = now + 1
                 )
-                savedLabels += "Malla 3D GLB"
+                savedLabels += Report.GLB_3D.wire
             }
         }
 
@@ -234,7 +238,7 @@ class PhotogrammetryService : Service() {
                     projectId = project.id,
                     source = tif,
                     preview = preview,
-                    name = "${project.title} · Ortofoto ($gsdCmStr)",
+                    name = Report.ORTHO_MODEL.encode(project.title, gsdCmStr),
                     extension = "tif",
                     role = "orthophoto",
                     lat = refLat,
@@ -242,7 +246,7 @@ class PhotogrammetryService : Service() {
                     alt = refAlt,
                     createdAt = now + 2
                 )
-                savedLabels += "Ortofoto GeoTIFF"
+                savedLabels += Report.ORTHO_GEO.wire
             }
         }
 
@@ -255,7 +259,7 @@ class PhotogrammetryService : Service() {
                     projectId = project.id,
                     source = tif,
                     preview = preview,
-                    name = "${project.title} · Model d’Elevació MDS",
+                    name = Report.DSM_MODEL.encode(project.title),
                     extension = "tif",
                     role = "dsm",
                     lat = refLat,
@@ -263,16 +267,16 @@ class PhotogrammetryService : Service() {
                     alt = refAlt,
                     createdAt = now + 3
                 )
-                savedLabels += "MDS GeoTIFF"
+                savedLabels += Report.DSM_GEOTIFF.wire
             }
         }
 
-        check(savedLabels.isNotEmpty()) { "La reconstrucció ha finalitzat però no s’ha generat cap producte." }
+        check(savedLabels.isNotEmpty()) { Report.NO_OUTPUT.wire }
         runs.update(
             project.id,
             runId,
             "photogrammetry",
-            "Completat (${res.imagesRegistered}/${res.imagesTotal} càmeres): ${savedLabels.joinToString(", ")}",
+            Report.PHOTO_COMPLETE.encode(res.imagesRegistered, res.imagesTotal, savedLabels.joinToString(", ")),
             100,
             false
         )
@@ -330,9 +334,9 @@ class PhotogrammetryService : Service() {
                 }
             }
         )
-        check(!cancelled.get()) { "Reconstrucció cancel·lada." }
+        check(!cancelled.get()) { Report.RECONSTRUCTION_CANCELLED.wire }
         val res = NativePhotogrammetry.parseResult(rawJson)
-        check(res.ok) { res.message.ifBlank { "No s’han pogut calibrar les càmeres per a Gaussian Splatting." } }
+        check(res.ok) { res.message.ifBlank { Report.CALIBRATION_FAILED.wire } }
 
         val refLat = res.refLat.takeIf { res.georeferenced } ?: project.latitude
         val refLon = res.refLon.takeIf { res.georeferenced } ?: project.longitude
@@ -360,7 +364,7 @@ class PhotogrammetryService : Service() {
                 project.id,
                 runId,
                 "gaussian",
-                "Poses calibrades (${res.imagesRegistered}/${res.imagesTotal}). Entrenant 3DGS amb GPU Vulkan…",
+                Report.STARTING_BRUSH.encode(res.imagesRegistered, res.imagesTotal),
                 100,
                 false
             )
@@ -368,14 +372,14 @@ class PhotogrammetryService : Service() {
         }
 
         val splatPly = File(workDir, "gaussian_splat.ply")
-        check(res.hasGaussianSplat && splatPly.isFile) { "No s’ha pogut generar el model Gaussian Splat PLY." }
+        check(res.hasGaussianSplat && splatPly.isFile) { Report.GS_FAILED.wire }
         val splatCount = ModelFiles.verify(splatPly, "ply")
         saveGeneratedModel(
             app = app,
             projectId = project.id,
             source = splatPly,
             preview = null,
-            name = "${project.title} · Gaussian Splat ($splatCount splats)",
+            name = Report.GS_MODEL.encode(project.title, splatCount),
             extension = "ply",
             role = "gaussian",
             lat = refLat,
@@ -383,11 +387,30 @@ class PhotogrammetryService : Service() {
             alt = refAlt,
             createdAt = System.currentTimeMillis()
         )
+        val splatBinary = File(workDir, "gaussian_splat.splat")
+        if (splatBinary.isFile) {
+            runCatching {
+                val binaryCount = ModelFiles.verify(splatBinary, "splat")
+                saveGeneratedModel(
+                    app = app,
+                    projectId = project.id,
+                    source = splatBinary,
+                    preview = null,
+                    name = Report.GS_MODEL_SPLAT.encode(project.title, binaryCount),
+                    extension = "splat",
+                    role = "gaussian",
+                    lat = refLat,
+                    lon = refLon,
+                    alt = refAlt,
+                    createdAt = System.currentTimeMillis() + 1
+                )
+            }
+        }
         runs.update(
             project.id,
             runId,
             "gaussian",
-            "Gaussian Splat generat localment ($splatCount splats).",
+            Report.GS_GENERATED.encode(splatCount),
             100,
             false
         )
@@ -510,7 +533,7 @@ class PhotogrammetryService : Service() {
         nm.createNotificationChannel(
             NotificationChannel(
                 "photogrammetry",
-                "Reconstrucció 3D local",
+                uiResources.getString(R.string.photo_channel),
                 NotificationManager.IMPORTANCE_LOW
             )
         )
@@ -523,14 +546,14 @@ class PhotogrammetryService : Service() {
                 .putExtra("run", runId),
             PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT
         )
-        val title = if (activeMode == "gaussian") "Gaussian Splatting local" else "Fotogrametria local"
+        val title = if (activeMode == "gaussian") uiResources.getString(R.string.gs_local) else uiResources.getString(R.string.photo_local)
         return Notification.Builder(this, "photogrammetry")
             .setSmallIcon(android.R.drawable.stat_notify_sync)
             .setContentTitle(title)
-            .setContentText("$stage ($percent%)")
+            .setContentText(uiResources.getString(R.string.notification_progress, uiResources.reportText(stage), percent))
             .setProgress(100, percent, percent <= 1)
             .setOngoing(true)
-            .addAction(Notification.Action.Builder(null, "Cancel·la", cancelIntent).build())
+            .addAction(Notification.Action.Builder(null, uiResources.getString(R.string.cancel), cancelIntent).build())
             .build()
     }
 

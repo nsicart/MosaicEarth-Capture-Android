@@ -1,5 +1,8 @@
 package app.mosaicearth.capture.photogrammetry
 
+import androidx.annotation.StringRes
+import app.mosaicearth.capture.R
+import app.mosaicearth.capture.i18n.Report
 import android.content.Context
 import android.content.Intent
 import android.util.AtomicFile
@@ -9,21 +12,21 @@ import java.io.File
 import java.util.UUID
 
 enum class PhotogrammetryQuality(
-    val label: String,
+    @StringRes val label: Int,
     val featureMaxSide: Int,
     val maxFeatures: Int,
     val denseMaxSide: Int,
     val maxDenseImages: Int,
 ) {
-    FAST("Ràpid (Camp)", 1024, 2400, 640, 24),
-    BALANCED("Equilibrat", 1600, 4000, 960, 48),
-    HIGH("Alta qualitat", 2048, 6000, 1280, 72),
+    FAST(R.string.quality_fast, 1024, 2400, 640, 24),
+    BALANCED(R.string.balanced, 1600, 4000, 960, 48),
+    HIGH(R.string.quality_high, 2048, 6000, 1280, 72),
 }
 
-enum class PointDensity(val label: String, val denseScale: Double) {
-    LOW("Baixa", 0.72),
-    MEDIUM("Mitjana", 1.0),
-    HIGH("Alta", 1.28),
+enum class PointDensity(@StringRes val label: Int, val denseScale: Double) {
+    LOW(R.string.density_low, 0.72),
+    MEDIUM(R.string.density_medium, 1.0),
+    HIGH(R.string.density_high, 1.28),
 }
 
 data class PhotogrammetryOptions(
@@ -133,7 +136,7 @@ class PhotogrammetryRuns(private val context: Context) {
         val runId = UUID.randomUUID().toString()
         val dir = workDir(projectId, runId)
         write(File(dir, "options.json"), options.toJson())
-        update(projectId, runId, "photogrammetry", "Iniciant fotogrametria local…", 1, true)
+        update(projectId, runId, "photogrammetry", Report.PHOTO_START.wire, 1, true)
         ContextCompat.startForegroundService(
             context,
             Intent(context, PhotogrammetryService::class.java)
@@ -148,7 +151,7 @@ class PhotogrammetryRuns(private val context: Context) {
         val runId = UUID.randomUUID().toString()
         val dir = workDir(projectId, runId)
         write(File(dir, "gaussian_options.json"), options.toJson())
-        update(projectId, runId, "gaussian", "Calibrant càmeres SfM per a Gaussian Splatting…", 1, true)
+        update(projectId, runId, "gaussian", Report.GS_CALIBRATION.wire, 1, true)
         ContextCompat.startForegroundService(
             context,
             Intent(context, PhotogrammetryService::class.java)

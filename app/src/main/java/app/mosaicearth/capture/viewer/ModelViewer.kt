@@ -1,5 +1,8 @@
 package app.mosaicearth.capture.viewer
 
+import androidx.compose.ui.res.stringResource
+import app.mosaicearth.capture.R
+import app.mosaicearth.capture.i18n.modelTitle
 import android.annotation.SuppressLint
 import android.graphics.Color as AndroidColor
 import android.net.Uri
@@ -51,6 +54,8 @@ fun ModelViewer(
     share: () -> Unit,
     close: () -> Unit,
 ) {
+    val language = androidx.compose.ui.platform.LocalConfiguration.current.locales[0].toLanguageTag()
+    val latestLanguage by rememberUpdatedState(language)
     var error by remember(model.id) { mutableStateOf(false) }
     val ext = remember(model.extension) {
         model.extension.trim().trimStart('.').lowercase(Locale.ROOT)
@@ -82,13 +87,13 @@ fun ModelViewer(
                         ) {
                             Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = null, modifier = Modifier.size(15.dp))
                             Spacer(Modifier.width(4.dp))
-                            Text("Models", style = MaterialTheme.typography.labelMedium)
+                            Text(stringResource(R.string.models), style = MaterialTheme.typography.labelMedium)
                         }
-                        MosaicBadge(text = model.roleBadge)
+                        MosaicBadge(text = stringResource(model.roleBadge))
                     }
                     if (model.cloudAssetId != null) {
                         MosaicBadge(
-                            text = "A MYEARTH",
+                            text = stringResource(R.string.on_myearth),
                             color = MosaicColors.Emerald,
                             containerColor = MosaicColors.EmeraldContainer,
                             icon = Icons.Default.CloudDone,
@@ -96,7 +101,7 @@ fun ModelViewer(
                     }
                 }
                 Text(
-                    text = model.name,
+                    text = modelTitle(model.name),
                     style = MaterialTheme.typography.titleMedium,
                     color = MosaicColors.TextPrimary,
                     maxLines = 2,
@@ -117,7 +122,7 @@ fun ModelViewer(
         if (!file.isFile || file.length() <= 0L) {
             MosaicCard(modifier = Modifier.fillMaxWidth().weight(1f)) {
                 Text(
-                    text = "No s’ha trobat el fitxer local de l’actiu a l’emmagatzematge del dispositiu.",
+                    text = stringResource(R.string.missing_asset),
                     color = MosaicColors.Amber,
                     style = MaterialTheme.typography.bodyMedium,
                 )
@@ -125,7 +130,7 @@ fun ModelViewer(
         } else if (error) {
             MosaicCard(modifier = Modifier.fillMaxWidth().weight(1f)) {
                 Text(
-                    text = "El procés gràfic del visor s’ha aturat per límit de memòria. Pots exportar el fitxer o pujar-lo gratuïtament a MosaicEarth MyEarth.",
+                    text = stringResource(R.string.renderer_error),
                     color = MosaicColors.Amber,
                     style = MaterialTheme.typography.bodyMedium,
                 )
@@ -186,7 +191,7 @@ fun ModelViewer(
 
                             val targetUrl =
                                 "https://$HOST/assets/viewer/index.html" +
-                                    "?format=${Uri.encode(ext)}&role=${Uri.encode(roleNorm)}"
+                                    "?format=${Uri.encode(ext)}&role=${Uri.encode(roleNorm)}&lang=${Uri.encode(language)}"
 
                             WebView(context).apply {
                                 layoutParams = ViewGroup.LayoutParams(
@@ -212,6 +217,10 @@ fun ModelViewer(
                                     }
                                 }
                                 webViewClient = object : WebViewClient() {
+                                    override fun onPageFinished(view: WebView, url: String) {
+                                        if (url == targetUrl) view.applyLanguage(latestLanguage)
+                                    }
+
                                     override fun shouldOverrideUrlLoading(view: WebView, request: WebResourceRequest) = true
                                     override fun shouldInterceptRequest(
                                         view: WebView,
@@ -259,6 +268,7 @@ fun ModelViewer(
                                 }
                             }
                         },
+                        update = { it.applyLanguage(language) },
                         onRelease = { webView ->
                             webView.stopLoading()
                             webView.loadUrl("about:blank")
@@ -286,7 +296,7 @@ fun ModelViewer(
                     Icon(Icons.Default.CloudUpload, contentDescription = null, modifier = Modifier.size(18.dp))
                     Spacer(Modifier.width(6.dp))
                     Text(
-                        text = if (model.cloudAssetId != null) "Actualitza MyEarth" else "Puja a MyEarth (0 €)",
+                        text = if (model.cloudAssetId != null) stringResource(R.string.update_myearth) else stringResource(R.string.upload_free),
                         fontWeight = FontWeight.Bold,
                         maxLines = 1,
                     )
@@ -299,7 +309,7 @@ fun ModelViewer(
             ) {
                 Icon(Icons.Default.Download, contentDescription = null, modifier = Modifier.size(17.dp))
                 Spacer(Modifier.width(5.dp))
-                Text("Exporta", maxLines = 1)
+                Text(stringResource(R.string.export), maxLines = 1)
             }
             OutlinedButton(
                 onClick = share,
@@ -307,7 +317,7 @@ fun ModelViewer(
                 shape = RoundedCornerShape(10.dp),
                 contentPadding = PaddingValues(horizontal = 12.dp),
             ) {
-                Icon(Icons.Default.Share, contentDescription = "Comparteix", modifier = Modifier.size(18.dp))
+                Icon(Icons.Default.Share, contentDescription = stringResource(R.string.share), modifier = Modifier.size(18.dp))
             }
         }
     }
@@ -319,4 +329,11 @@ private fun WebView.configureViewer() {
     settings.domStorageEnabled = true
     settings.allowFileAccess = false
     settings.allowContentAccess = false
+}
+
+
+// Only pass a fixed language tag to the local viewer. Keep its WebGL state intact.
+private fun WebView.applyLanguage(language: String) {
+    val tag = if (language == "zh-CN") "zh-CN" else "en"
+    evaluateJavascript("window.setViewerLanguage && window.setViewerLanguage('$tag')", null)
 }

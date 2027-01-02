@@ -1,5 +1,6 @@
 package app.mosaicearth.capture.rtk
 
+import app.mosaicearth.capture.i18n.Report
 import app.mosaicearth.capture.CaptureApp
 import app.mosaicearth.capture.projects.CaptureMedia
 import app.mosaicearth.capture.projects.Project
@@ -95,7 +96,7 @@ object OdmDatasetExporter {
         outStream: OutputStream,
     ): Int {
         val valid = photos.filter { app.storage.file(it).isFile }
-        require(valid.isNotEmpty()) { "No hi ha fotografies seleccionades per exportar." }
+        require(valid.isNotEmpty()) { Report.NO_EXPORT_PHOTOS.wire }
 
         val geoEntries = mutableListOf<GeoTxtEntry>()
         val rawEntries = mutableListOf<RawCsvEntry>()

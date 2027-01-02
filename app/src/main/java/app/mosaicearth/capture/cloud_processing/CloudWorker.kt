@@ -1,5 +1,8 @@
 package app.mosaicearth.capture.cloud_processing
 
+import app.mosaicearth.capture.R
+import app.mosaicearth.capture.i18n.Report
+import app.mosaicearth.capture.i18n.uiResources
 import android.app.NotificationChannel
 import android.app.NotificationManager
 import android.content.Context
@@ -78,7 +81,7 @@ class CloudWorker(context: Context, params: WorkerParameters) : CoroutineWorker(
         } catch (error: ApiFailure) {
             when {
                 error.code == 401 || error.code == 403 -> {
-                    jobs.progress(id, "Sessió caducada o accés denegat. Torna a iniciar sessió.", job.percent, null)
+                    jobs.progress(id, Report.SESSION_EXPIRED.wire, job.percent, null)
                     Result.success()
                 }
                 error.retryable || error.code == 409 -> retry(job)
@@ -87,11 +90,11 @@ class CloudWorker(context: Context, params: WorkerParameters) : CoroutineWorker(
         } catch (_: IOException) {
             retry(job)
         } catch (e: IllegalStateException) {
-            finishWithError(job, e.message ?: "Resposta cloud o dades locals invàlides.")
+            finishWithError(job, e.message ?: Report.CLOUD_INVALID.wire)
         } catch (e: IllegalArgumentException) {
-            finishWithError(job, e.message ?: "Resposta cloud o dades locals invàlides.")
+            finishWithError(job, e.message ?: Report.CLOUD_INVALID.wire)
         } catch (_: org.json.JSONException) {
-            finishWithError(job, "El servidor no compleix el contracte Capture v1.")
+            finishWithError(job, Report.CLOUD_V1.wire)
         }
     }
 
@@ -173,7 +176,7 @@ class CloudWorker(context: Context, params: WorkerParameters) : CoroutineWorker(
                 val model = Model(
                     id = job.id,
                     projectId = job.projectId,
-                    name = "$title · Resultat Cloud",
+                    name = Report.CLOUD_MODEL.encode(title),
                     extension = format,
                     owner = job.owner,
                     bytes = temp.length(),
@@ -192,7 +195,7 @@ class CloudWorker(context: Context, params: WorkerParameters) : CoroutineWorker(
 
     private suspend fun updateStatus(job: CloudJob, response: JSONObject) {
         val state = response.getString("state")
-        val status = statuses[state] ?: error("Estat desconegut: $state")
+        val status = statuses[state] ?: error(Report.CLOUD_UNKNOWN.encode(state))
         val checkoutUrl = response.optString("checkoutUrl", "").takeIf { it.startsWith("https://") }
         jobs.progress(
             job.id,
@@ -211,7 +214,7 @@ class CloudWorker(context: Context, params: WorkerParameters) : CoroutineWorker(
     private suspend fun retry(job: CloudJob): Result {
         jobs.progress(
             job.id,
-            "Connexió o processament en curs. Actualitzant automàticament…",
+            Report.CLOUD_RETRY.wire,
             jobs.get(job.id)?.percent ?: 0,
             null,
             job.checkoutUrl
@@ -228,12 +231,12 @@ class CloudWorker(context: Context, params: WorkerParameters) : CoroutineWorker(
     private fun foreground(job: CloudJob): ForegroundInfo {
         val manager = app.getSystemService(NotificationManager::class.java)
         manager.createNotificationChannel(
-            NotificationChannel("cloud-transfer", "Transferència MosaicEarth", NotificationManager.IMPORTANCE_LOW)
+            NotificationChannel("cloud-transfer", app.uiResources.getString(R.string.cloud_channel), NotificationManager.IMPORTANCE_LOW)
         )
         val notification = NotificationCompat.Builder(app, "cloud-transfer")
             .setSmallIcon(android.R.drawable.stat_sys_upload)
-            .setContentTitle("MosaicEarth Cloud")
-            .setContentText("Sincronitzant captures amb MosaicEarth Cloud…")
+            .setContentTitle(app.uiResources.getString(R.string.cloud))
+            .setContentText(app.uiResources.getString(R.string.cloud_synchronizing))
             .setOngoing(true)
             .build()
         val id = job.id.hashCode() and Int.MAX_VALUE
@@ -249,15 +252,15 @@ class CloudWorker(context: Context, params: WorkerParameters) : CoroutineWorker(
     companion object {
         private val terminal = setOf("READY", "FAILED", "CANCELLED", "REJECTED")
         private val statuses = mapOf(
-            "UPLOADING" to "Pujant captures a MosaicEarth",
-            "AWAITING_PAYMENT" to "Pendent de pagament Stripe",
-            "QUEUED" to "En cua al servidor GPU",
-            "PROCESSING" to "Processant al núvol MosaicEarth",
-            "QUALITY_GATE" to "Verificant qualitat",
-            "READY" to "Resultat aprovat i descarregat",
-            "FAILED" to "El processament ha fallat",
-            "CANCELLED" to "Cancel·lat",
-            "REJECTED" to "Quality Gate rebutjat"
+            "UPLOADING" to Report.CLOUD_UPLOADING.wire,
+            "AWAITING_PAYMENT" to Report.CLOUD_PAYMENT.wire,
+            "QUEUED" to Report.CLOUD_QUEUED.wire,
+            "PROCESSING" to Report.CLOUD_PROCESSING.wire,
+            "QUALITY_GATE" to Report.QUALITY_GATE.wire,
+            "READY" to Report.CLOUD_READY.wire,
+            "FAILED" to Report.CLOUD_FAILED.wire,
+            "CANCELLED" to Report.CANCELLED.wire,
+            "REJECTED" to Report.REJECTED.wire
         )
 
         fun schedule(context: Context, id: String, policy: ExistingWorkPolicy = ExistingWorkPolicy.KEEP) {

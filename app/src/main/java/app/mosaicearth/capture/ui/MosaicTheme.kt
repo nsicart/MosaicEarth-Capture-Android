@@ -1,5 +1,8 @@
 package app.mosaicearth.capture.ui
 
+import androidx.compose.ui.res.stringResource
+import app.mosaicearth.capture.R
+import app.mosaicearth.capture.i18n.LanguageMenu
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -160,22 +163,20 @@ fun MosaicTopBar(
     isSignedIn: Boolean = false,
     onAccountClick: (() -> Unit)? = null,
 ) {
-    Column(
+    BoxWithConstraints(
         modifier = Modifier
             .fillMaxWidth()
             .background(MosaicColors.TopBarBg)
             .statusBarsPadding()
     ) {
-        Row(
-            modifier = Modifier
-                .fillMaxWidth()
-                .padding(horizontal = 14.dp, vertical = 10.dp),
-            verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.SpaceBetween,
-        ) {
+        val compact = maxWidth < 480.dp
+        Column(Modifier.fillMaxWidth()) {
             Row(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(horizontal = 14.dp, vertical = 10.dp),
                 verticalAlignment = Alignment.CenterVertically,
-                modifier = Modifier.weight(1f, fill = false),
+                horizontalArrangement = Arrangement.spacedBy(4.dp),
             ) {
                 if (onBack != null) {
                     IconButton(
@@ -188,7 +189,7 @@ fun MosaicTopBar(
                     ) {
                         Icon(
                             imageVector = Icons.AutoMirrored.Filled.ArrowBack,
-                            contentDescription = "Enrere",
+                            contentDescription = stringResource(R.string.back),
                             tint = MosaicColors.TextPrimary,
                             modifier = Modifier.size(18.dp),
                         )
@@ -218,17 +219,23 @@ fun MosaicTopBar(
                     )
                 }
                 Spacer(Modifier.width(9.dp))
-                Column(Modifier.weight(1f, fill = false)) {
-                    Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                Column(Modifier.weight(1f)) {
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.spacedBy(6.dp),
+                    ) {
                         Text(
-                            text = "MosaicEarth",
+                            text = stringResource(R.string.brand),
                             color = MosaicColors.TextPrimary,
                             fontWeight = FontWeight.Bold,
                             fontSize = 16.sp,
                             maxLines = 1,
                             softWrap = false,
+                            overflow = TextOverflow.Ellipsis,
+                            modifier = Modifier.weight(1f, fill = false),
                         )
-                        if (onBack == null) {
+                        if (onBack == null && !compact) {
                             Box(
                                 modifier = Modifier
                                     .clip(RoundedCornerShape(4.dp))
@@ -237,7 +244,7 @@ fun MosaicTopBar(
                                     .padding(horizontal = 5.dp, vertical = 1.dp)
                             ) {
                                 Text(
-                                    text = "CAPTURE",
+                                    text = stringResource(R.string.brand_capture),
                                     color = MosaicColors.Lime,
                                     fontSize = 9.5.sp,
                                     fontWeight = FontWeight.ExtraBold,
@@ -258,51 +265,73 @@ fun MosaicTopBar(
                         )
                     }
                 }
-            }
-
-            if (onAccountClick != null) {
-                Spacer(Modifier.width(8.dp))
-                Row(
-                    modifier = Modifier
-                        .widthIn(max = 136.dp)
-                        .clip(CircleShape)
-                        .background(Color(0xFF17211B))
-                        .border(
-                            1.dp,
-                            if (isSignedIn) MosaicColors.BorderLime else MosaicColors.BorderSubtle,
-                            CircleShape
-                        )
-                        .clickable(onClick = onAccountClick)
-                        .padding(horizontal = 10.dp, vertical = 6.dp),
-                    verticalAlignment = Alignment.CenterVertically,
-                    horizontalArrangement = Arrangement.spacedBy(6.dp),
-                ) {
-                    Box(
-                        modifier = Modifier
-                            .size(7.dp)
-                            .clip(CircleShape)
-                            .background(if (isSignedIn) MosaicColors.Lime else MosaicColors.TextMuted)
-                    )
-                    Text(
-                        text = accountLabel?.takeIf { it.isNotBlank() } ?: "MyEarth",
-                        color = if (isSignedIn) MosaicColors.TextPrimary else MosaicColors.TextSecondary,
-                        fontSize = 11.5.sp,
-                        fontWeight = FontWeight.Medium,
-                        maxLines = 1,
-                        overflow = TextOverflow.Ellipsis,
-                    )
-                    if (!isSignedIn) {
-                        Icon(
-                            imageVector = Icons.Default.Person,
-                            contentDescription = null,
-                            tint = MosaicColors.Lime,
-                            modifier = Modifier.size(13.dp),
-                        )
+                LanguageMenu()
+                if (onAccountClick != null) {
+                    if (compact) {
+                        Box(
+                            modifier = Modifier
+                                .size(34.dp)
+                                .clip(CircleShape)
+                                .background(Color(0xFF17211B))
+                                .border(
+                                    1.dp,
+                                    if (isSignedIn) MosaicColors.BorderLime else MosaicColors.BorderSubtle,
+                                    CircleShape
+                                )
+                                .clickable(onClick = onAccountClick),
+                            contentAlignment = Alignment.Center,
+                        ) {
+                            Icon(
+                                imageVector = Icons.Default.Person,
+                                contentDescription = stringResource(R.string.myearth),
+                                tint = if (isSignedIn) MosaicColors.Lime else MosaicColors.TextSecondary,
+                                modifier = Modifier.size(16.dp),
+                            )
+                        }
+                    } else {
+                        Row(
+                            modifier = Modifier
+                                .widthIn(max = 106.dp)
+                                .clip(CircleShape)
+                                .background(Color(0xFF17211B))
+                                .border(
+                                    1.dp,
+                                    if (isSignedIn) MosaicColors.BorderLime else MosaicColors.BorderSubtle,
+                                    CircleShape
+                                )
+                                .clickable(onClick = onAccountClick)
+                                .padding(horizontal = 10.dp, vertical = 6.dp),
+                            verticalAlignment = Alignment.CenterVertically,
+                            horizontalArrangement = Arrangement.spacedBy(6.dp),
+                        ) {
+                            Box(
+                                modifier = Modifier
+                                    .size(7.dp)
+                                    .clip(CircleShape)
+                                    .background(if (isSignedIn) MosaicColors.Lime else MosaicColors.TextMuted)
+                            )
+                            Text(
+                                text = accountLabel?.takeIf { it.isNotBlank() } ?: stringResource(R.string.myearth),
+                                color = if (isSignedIn) MosaicColors.TextPrimary else MosaicColors.TextSecondary,
+                                fontSize = 11.5.sp,
+                                fontWeight = FontWeight.Medium,
+                                maxLines = 1,
+                                overflow = TextOverflow.Ellipsis,
+                            )
+                            if (!isSignedIn) {
+                                Icon(
+                                    imageVector = Icons.Default.Person,
+                                    contentDescription = null,
+                                    tint = MosaicColors.Lime,
+                                    modifier = Modifier.size(13.dp),
+                                )
+                            }
+                        }
                     }
                 }
             }
+            HorizontalDivider(thickness = 1.dp, color = Color(0x3899CC00))
         }
-        HorizontalDivider(thickness = 1.dp, color = Color(0x3899CC00))
     }
 }
 

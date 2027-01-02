@@ -1,5 +1,10 @@
 package app.mosaicearth.capture.capture
 
+import androidx.annotation.StringRes
+import androidx.compose.ui.res.stringResource
+import app.mosaicearth.capture.R
+import app.mosaicearth.capture.i18n.Report
+import app.mosaicearth.capture.i18n.reportText
 import android.Manifest
 import android.content.Context
 import android.content.pm.PackageManager
@@ -102,12 +107,12 @@ import java.util.concurrent.atomic.AtomicBoolean
 import java.util.concurrent.atomic.AtomicReference
 import kotlin.math.roundToInt
 
-enum class CaptureDriveMode(val shortLabel: String) {
-    AUTO_OVERLAP("Auto · Solap."),
-    RTK_DISTANCE("Auto · RTK"),
-    MANUAL_FAST("Manual"),
-    INTERVAL("1,5 s"),
-    VIDEO_3DGS("Vídeo"),
+enum class CaptureDriveMode(@StringRes val shortLabel: Int) {
+    AUTO_OVERLAP(R.string.auto_overlap),
+    RTK_DISTANCE(R.string.auto_rtk),
+    MANUAL_FAST(R.string.manual),
+    INTERVAL(R.string.interval),
+    VIDEO_3DGS(R.string.video),
 }
 
 /**
@@ -151,12 +156,12 @@ fun CaptureStudioLauncher(
                 }
                 Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
                     Text(
-                        text = "Càmera Fotogramètrica a Pantalla Completa",
+                        text = stringResource(R.string.camera_title),
                         style = MaterialTheme.typography.titleMedium,
                         color = MosaicColors.TextPrimary,
                     )
                     Text(
-                        text = "Disparador instantani sense pauses, control de solapament en temps real i mode mans lliures automàtic.",
+                        text = stringResource(R.string.camera_hint),
                         style = MaterialTheme.typography.bodySmall,
                         color = MosaicColors.TextSecondary,
                     )
@@ -178,9 +183,9 @@ fun CaptureStudioLauncher(
         ) {
             Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
                 Row(horizontalArrangement = Arrangement.spacedBy(6.dp), verticalAlignment = Alignment.CenterVertically) {
-                    MosaicBadge("PASSADA $pass")
+                    MosaicBadge(stringResource(R.string.pass_number, pass))
                     Text(
-                        text = "$photoCount fotos · $videoCount vídeos",
+                        text = stringResource(R.string.media_count, photoCount, videoCount),
                         style = MaterialTheme.typography.labelMedium,
                         color = MosaicColors.TextSecondary,
                     )
@@ -200,7 +205,7 @@ fun CaptureStudioLauncher(
                 modifier = Modifier.height(32.dp),
                 shape = RoundedCornerShape(8.dp),
             ) {
-                Text("+ Passada", style = MaterialTheme.typography.labelMedium)
+                Text(stringResource(R.string.add_pass), style = MaterialTheme.typography.labelMedium)
             }
         }
 
@@ -220,7 +225,7 @@ fun CaptureStudioLauncher(
             Icon(Icons.Default.PhotoCamera, contentDescription = null, modifier = Modifier.size(20.dp))
             Spacer(Modifier.width(8.dp))
             Text(
-                text = "Obre Càmera Ràpida (Pantalla Completa)",
+                text = stringResource(R.string.open_camera),
                 fontWeight = FontWeight.Bold,
                 fontSize = 14.5.sp,
             )
@@ -240,7 +245,7 @@ fun CaptureStudioLauncher(
             ) {
                 Icon(Icons.Default.TouchApp, contentDescription = null, tint = MosaicColors.Lime, modifier = Modifier.size(15.dp))
                 Spacer(Modifier.width(5.dp))
-                Text("Manual ràpid", style = MaterialTheme.typography.labelMedium, maxLines = 1)
+                Text(stringResource(R.string.manual_fast), style = MaterialTheme.typography.labelMedium, maxLines = 1)
             }
             OutlinedButton(
                 onClick = { onOpenFullScreen(CaptureDriveMode.VIDEO_3DGS) },
@@ -250,7 +255,7 @@ fun CaptureStudioLauncher(
             ) {
                 Icon(Icons.Default.Videocam, contentDescription = null, tint = MosaicColors.Emerald, modifier = Modifier.size(16.dp))
                 Spacer(Modifier.width(5.dp))
-                Text("Vídeo 3DGS", style = MaterialTheme.typography.labelMedium, maxLines = 1)
+                Text(stringResource(R.string.video_gs), style = MaterialTheme.typography.labelMedium, maxLines = 1)
             }
         }
     }
@@ -325,23 +330,23 @@ fun FullScreenCameraScreen(
             contentAlignment = Alignment.Center,
         ) {
             MosaicCard {
-                Text("Cal permís de càmera", style = MaterialTheme.typography.titleLarge)
+                Text(stringResource(R.string.camera_permission), style = MaterialTheme.typography.titleLarge)
                 Spacer(Modifier.height(6.dp))
                 Text(
-                    "Autoritza l’accés a la càmera posterior per utilitzar el visor a pantalla completa i l’assistent de solapament.",
+                    stringResource(R.string.camera_permission_hint),
                     style = MaterialTheme.typography.bodySmall,
                     color = MosaicColors.TextSecondary,
                 )
                 Spacer(Modifier.height(14.dp))
                 Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                     OutlinedButton(onClick = onClose, modifier = Modifier.weight(1f)) {
-                        Text("Torna")
+                        Text(stringResource(R.string.back))
                     }
                     Button(
                         onClick = { permission.launch(Manifest.permission.CAMERA) },
                         modifier = Modifier.weight(1f),
                     ) {
-                        Text("Activa càmera", fontWeight = FontWeight.Bold)
+                        Text(stringResource(R.string.enable_camera), fontWeight = FontWeight.Bold)
                     }
                 }
             }
@@ -470,7 +475,7 @@ fun FullScreenCameraScreen(
                             }
                         } else {
                             temp.delete()
-                            reportError("No s’ha pogut desar la captura.")
+                            reportError(Report.SAVE_CAPTURE_FAILED.wire)
                         }
                     }
                 }.onFailure {
@@ -532,7 +537,7 @@ fun FullScreenCameraScreen(
                 bound = it
                 session = it
             }.onFailure {
-                cameraError = "No s’ha pogut iniciar la càmera posterior."
+                cameraError = Report.CAMERA_FAILED.wire
             }
         }, mainExecutor)
 
@@ -740,12 +745,12 @@ fun FullScreenCameraScreen(
                 ) {
                     Icon(
                         imageVector = Icons.AutoMirrored.Filled.ArrowBack,
-                        contentDescription = "Torna al projecte",
+                        contentDescription = stringResource(R.string.back_project),
                         tint = MosaicColors.TextPrimary,
                         modifier = Modifier.size(16.dp),
                     )
                     Text(
-                        text = "Fet ($displayedCount)",
+                        text = stringResource(R.string.done_count, displayedCount),
                         color = MosaicColors.TextPrimary,
                         fontSize = 12.5.sp,
                         fontWeight = FontWeight.Bold,
@@ -764,9 +769,9 @@ fun FullScreenCameraScreen(
                         val accStr = if (cm < 10.0) String.format(Locale.US, "±%.1fcm", cm)
                         else if (rtkFix.horizontalAccuracyM < 1.0) String.format(Locale.US, "±%.0fcm", cm)
                         else String.format(Locale.US, "±%.1fm", rtkFix.horizontalAccuracyM)
-                        "${rtkFix.fixQuality.shortLabel} $accStr"
+                        "${stringResource(rtkFix.fixQuality.shortLabel)} $accStr"
                     } else {
-                        "RTK Off"
+                        stringResource(R.string.rtk_off)
                     }
                     Row(
                         modifier = Modifier
@@ -834,14 +839,14 @@ fun FullScreenCameraScreen(
                         horizontalArrangement = Arrangement.spacedBy(3.dp),
                     ) {
                         Text(
-                            text = "P$pass",
+                            text = stringResource(R.string.pass_short, pass),
                             color = MosaicColors.Lime,
                             fontSize = 11.sp,
                             fontWeight = FontWeight.ExtraBold,
                         )
                         Icon(
                             imageVector = Icons.Default.Add,
-                            contentDescription = "Nova passada",
+                            contentDescription = stringResource(R.string.new_pass),
                             tint = MosaicColors.Lime,
                             modifier = Modifier.size(12.dp),
                         )
@@ -852,7 +857,7 @@ fun FullScreenCameraScreen(
                         activeColor = MosaicColors.Lime,
                         inactiveColor = MosaicColors.TextSecondary,
                         icon = if (focusLocked) Icons.Default.Lock else Icons.Default.LockOpen,
-                        contentDescription = "Bloqueig enfocament AF",
+                        contentDescription = stringResource(R.string.af_lock),
                         onClick = {
                             val next = !focusLocked
                             focusLocked = next
@@ -866,7 +871,7 @@ fun FullScreenCameraScreen(
                             activeColor = MosaicColors.Emerald,
                             inactiveColor = MosaicColors.Amber,
                             icon = if (gpsGranted) Icons.Default.MyLocation else Icons.Default.LocationOff,
-                            contentDescription = "GPS EXIF",
+                            contentDescription = stringResource(R.string.gps_exif),
                             onClick = {
                                 if (!gpsGranted) {
                                     gpsPermission.launch(
@@ -883,7 +888,7 @@ fun FullScreenCameraScreen(
                             activeColor = MosaicColors.Lime,
                             inactiveColor = MosaicColors.TextSecondary,
                             icon = Icons.Default.FilterNone,
-                            contentDescription = "Fantasma foto anterior",
+                            contentDescription = stringResource(R.string.ghost),
                             onClick = { showGhost = !showGhost },
                         )
                     }
@@ -893,7 +898,7 @@ fun FullScreenCameraScreen(
                         activeColor = MosaicColors.Lime,
                         inactiveColor = MosaicColors.TextSecondary,
                         icon = if (showGrid) Icons.Default.GridOn else Icons.Default.GridOff,
-                        contentDescription = "Graella",
+                        contentDescription = stringResource(R.string.grid),
                         onClick = { showGrid = !showGrid },
                     )
                 }
@@ -932,7 +937,7 @@ fun FullScreenCameraScreen(
                         modifier = Modifier.size(12.dp),
                     )
                     Text(
-                        text = String.format(Locale.US, "REC %02d:%02d · Mou-te suaument", elapsedSec / 60, elapsedSec % 60),
+                        text = stringResource(R.string.recording, elapsedSec / 60, elapsedSec % 60),
                         color = Color.White,
                         fontSize = 12.sp,
                         fontWeight = FontWeight.Bold,
@@ -942,7 +947,7 @@ fun FullScreenCameraScreen(
 
             cameraError?.let { err ->
                 Text(
-                    text = err,
+                    text = reportText(err),
                     color = MosaicColors.Danger,
                     fontSize = 12.sp,
                     modifier = Modifier
@@ -993,7 +998,7 @@ fun FullScreenCameraScreen(
                         contentAlignment = Alignment.Center,
                     ) {
                         Text(
-                            text = item.shortLabel,
+                            text = stringResource(item.shortLabel),
                             color = if (selected) MosaicColors.OnLime else MosaicColors.TextPrimary,
                             fontSize = 10.sp,
                             fontWeight = if (selected) FontWeight.ExtraBold else FontWeight.Medium,
@@ -1030,14 +1035,14 @@ fun FullScreenCameraScreen(
                     if (thumb != null) {
                         Image(
                             bitmap = thumb,
-                            contentDescription = "Revisa les fotos",
+                            contentDescription = stringResource(R.string.review_photos),
                             contentScale = ContentScale.Crop,
                             modifier = Modifier.fillMaxSize(),
                         )
                     } else {
                         Icon(
                             imageVector = Icons.Default.Collections,
-                            contentDescription = "Revisa les fotos",
+                            contentDescription = stringResource(R.string.review_photos),
                             tint = MosaicColors.TextSecondary,
                             modifier = Modifier.size(22.dp),
                         )
@@ -1130,7 +1135,7 @@ fun FullScreenCameraScreen(
                                                 } else {
                                                     temp.delete()
                                                     tempTrack?.delete()
-                                                    reportError("No s’ha pogut desar el vídeo.")
+                                                    reportError(Report.VIDEO_FAILED.wire)
                                                 }
                                             }
                                         }.onFailure {
@@ -1168,7 +1173,7 @@ fun FullScreenCameraScreen(
                                 driveMode == CaptureDriveMode.VIDEO_3DGS -> Icons.Default.Videocam
                                 else -> Icons.Default.CameraAlt
                             },
-                            contentDescription = "Disparador",
+                            contentDescription = stringResource(R.string.shutter),
                             tint = if (driveMode == CaptureDriveMode.VIDEO_3DGS) Color.White else MosaicColors.OnLime,
                             modifier = Modifier.size(if (isContinuousActive) 20.dp else 26.dp),
                         )
@@ -1194,12 +1199,12 @@ fun FullScreenCameraScreen(
                 ) {
                     Icon(
                         imageVector = Icons.Default.Refresh,
-                        contentDescription = "Reinicia referència de solapament",
+                        contentDescription = stringResource(R.string.reset_overlap),
                         tint = MosaicColors.Lime,
                         modifier = Modifier.size(18.dp),
                     )
                     Text(
-                        text = "Ref.",
+                        text = stringResource(R.string.reference),
                         color = MosaicColors.TextSecondary,
                         fontSize = 10.sp,
                         fontWeight = FontWeight.SemiBold,
@@ -1232,13 +1237,13 @@ private fun RtkDistanceHudBanner(
     val stepM = rtkState.settings.distanceStepM
 
     val headline = when {
-        !rtkState.isLive || fix == null -> "Connecta el receptor GNSS RTK (toca «RTK Off»)"
+        !rtkState.isLive || fix == null -> stringResource(R.string.connect_rtk)
         rtkState.settings.requireFixForAuto && !fix.fixQuality.isRtkFixed ->
-            "Esperant RTK FIX (${fix.fixQuality.shortLabel} · ±${(fix.horizontalAccuracyM * 100.0).toInt()} cm)…"
+            stringResource(R.string.wait_fix, stringResource(fix.fixQuality.shortLabel), (fix.horizontalAccuracyM * 100.0).toInt())
         !autoArmed ->
-            String.format(Locale.US, "RTK FIX llest · Prem el botó (cada %.2f m)", stepM)
+            stringResource(R.string.rtk_ready, stepM)
         else ->
-            String.format(Locale.US, "Auto RTK · %.2f / %.2f m", movedM, stepM)
+            stringResource(R.string.rtk_distance, movedM, stepM)
     }
 
     Row(
@@ -1274,7 +1279,7 @@ private fun RtkDistanceHudBanner(
         if (autoArmed) {
             Spacer(Modifier.width(6.dp))
             Text(
-                text = "RTK AUTO",
+                text = stringResource(R.string.rtk_auto),
                 color = MosaicColors.Lime,
                 fontSize = 10.sp,
                 fontWeight = FontWeight.ExtraBold,
@@ -1295,20 +1300,20 @@ private fun OverlapHudBanner(
     val headline = when (reading.zone) {
         OverlapZone.FIRST_SHOT -> when {
             driveMode == CaptureDriveMode.AUTO_OVERLAP && !autoArmed ->
-                "Prem el botó central per iniciar l’Auto-Solapament"
+                stringResource(R.string.start_overlap)
             else ->
-                "Fes la 1a foto per activar la guia de solapament"
+                stringResource(R.string.overlap_first)
         }
-        OverlapZone.BLURRY -> "Mou el mòbil més suaument (imatge moguda)"
-        OverlapZone.LOW_TEXTURE -> "Poca textura visual — enfoca detalls o vores"
-        OverlapZone.TOO_HIGH -> "Continua avançant… · Solapament ${pct ?: 95}%"
+        OverlapZone.BLURRY -> stringResource(R.string.blurry_motion)
+        OverlapZone.LOW_TEXTURE -> stringResource(R.string.low_texture)
+        OverlapZone.TOO_HIGH -> stringResource(R.string.high_overlap, pct ?: 95)
         OverlapZone.OPTIMAL -> if (autoArmed) {
-            "Punt òptim (${pct}%) · Capturant automàticament!"
+            stringResource(R.string.optimal_auto, pct ?: "—")
         } else {
-            "Solapament òptim (${pct}%) · Dispara ara!"
+            stringResource(R.string.optimal_manual, pct ?: "—")
         }
-        OverlapZone.MARGINAL -> "Al límit (${pct}%) · Fes foto abans d’allunyar-te més!"
-        OverlapZone.TOO_LOW -> "Poc solapament (${pct}%)! Torna una mica enrere"
+        OverlapZone.MARGINAL -> stringResource(R.string.marginal_overlap, pct ?: "—")
+        OverlapZone.TOO_LOW -> stringResource(R.string.low_overlap, pct ?: "—")
     }
 
     Column(
@@ -1348,7 +1353,7 @@ private fun OverlapHudBanner(
             if (autoArmed) {
                 Spacer(Modifier.width(6.dp))
                 Text(
-                    text = "AUTO ACTIU",
+                    text = stringResource(R.string.auto_on),
                     color = MosaicColors.Lime,
                     fontSize = 10.sp,
                     fontWeight = FontWeight.ExtraBold,

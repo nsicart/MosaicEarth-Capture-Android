@@ -29,3 +29,7 @@ Open **Models** to view generated `.ply`, `.splat`, `.spz`, `.glb` and `.tif` ou
 - Drag with one finger to orbit; pinch and drag with two fingers to zoom and pan.
 - Use **Center view** and **Flip axis** if an imported model uses a different up-axis convention.
 - Tap **Upload to MyEarth (`€0`)** to synchronize any locally processed model to your private MosaicEarth Cloud workspace (uses your storage quota only, with zero processing charge), or tap **Export / Share** to save a local copy.
+
+## 5. App language
+
+Use the language button in the top bar to pick **System default**, **English**, or **Simplified Chinese**. The change applies immediately without restarting the app and does not interrupt a running processing task. On Android 13 and newer the same setting is also available in system Settings → Apps → MosaicEarth Capture → Language. Traditional Chinese and other languages fall back to English.

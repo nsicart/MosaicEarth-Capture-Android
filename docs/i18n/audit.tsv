@@ -1,0 +1,2329 @@
+file	line	text	scope
+CaptureApp.kt	16	capture.db	Kotlin
+MainActivity.kt	123	Operació incompleta.	Kotlin
+MainActivity.kt	125	L’operació no s’ha pogut completar. Comprova el fitxer, l’espai o la connexió.	Kotlin
+MainActivity.kt	197	No s’ha pogut desar la captura.	Kotlin
+MainActivity.kt	217	Visor 3D & GeoTIFF	Kotlin
+MainActivity.kt	219	Fotogrametria & 3DGS Mòbil	Kotlin
+MainActivity.kt	226	MyEarth	Kotlin
+MainActivity.kt	257	Captura de Camp, Dron i 3DGS	Kotlin
+MainActivity.kt	258	Captura fotos i vídeo o importa targetes SD de dron. Genera fotogrametria 3D, ortofotos GeoTIFF i Gaussian Splatting gratis al mòbil (0 €) o al núvol MosaicEarth.	Kotlin
+MainActivity.kt	259	Nou projecte	Kotlin
+MainActivity.kt	267	Els teus projectes locals	Kotlin
+MainActivity.kt	268	@1 @2	Kotlin
+MainActivity.kt	268	projecte	Kotlin
+MainActivity.kt	268	projectes	Kotlin
+MainActivity.kt	287	Encara no tens cap projecte al dispositiu	Kotlin
+MainActivity.kt	292	Crea un projecte per capturar amb la càmera, importar vídeos o llegir una targeta microSD de dron amb GPS EXIF.	Kotlin
+MainActivity.kt	364	Elimina el projecte	Kotlin
+MainActivity.kt	366	Vols eliminar «@1» i totes les seves captures i models locals del dispositiu? Els actius ja pujats a MyEarth es conservaran al núvol.	Kotlin
+MainActivity.kt	379	Projecte eliminat.	Kotlin
+MainActivity.kt	382	Elimina	Kotlin
+MainActivity.kt	385	Cancel·la	Kotlin
+MainActivity.kt	469	@1 FOTOS · @2 VÍD	Kotlin
+MainActivity.kt	469	@1 FOTOS	Kotlin
+MainActivity.kt	475	RTK @1	Kotlin
+MainActivity.kt	481	GPS @1	Kotlin
+MainActivity.kt	481	WGS84	Kotlin
+MainActivity.kt	488	@1 @2	Kotlin
+MainActivity.kt	488	MODEL	Kotlin
+MainActivity.kt	488	MODELS	Kotlin
+MainActivity.kt	510	Càmera ràpida	Kotlin
+MainActivity.kt	521	Elimina projecte	Kotlin
+MainActivity.kt	577	Important de la galeria (@1/@2)…	Kotlin
+MainActivity.kt	581	@1 fitxers importats al projecte.	Kotlin
+MainActivity.kt	590	Important carpeta / SD dron (@1/@2)…	Kotlin
+MainActivity.kt	593	Importats @1 fotos i @2 vídeos (@3 amb GPS EXIF).	Kotlin
+MainActivity.kt	599	application/octet-stream	Kotlin
+MainActivity.kt	606	Fitxer exportat correctament.	Kotlin
+MainActivity.kt	626	Elimina l’actiu local	Kotlin
+MainActivity.kt	627	Vols eliminar «@1» de l’emmagatzematge local del mòbil?	Kotlin
+MainActivity.kt	638	Actiu eliminat.	Kotlin
+MainActivity.kt	641	Elimina	Kotlin
+MainActivity.kt	644	Cancel·la	Kotlin
+MainActivity.kt	656	[^A-Za-z0-9._ -]	Kotlin
+MainActivity.kt	656	_	Kotlin
+MainActivity.kt	656	model	Kotlin
+MainActivity.kt	657	@1.@2	Kotlin
+MainActivity.kt	660	@1.files	Kotlin
+MainActivity.kt	662	application/octet-stream	Kotlin
+MainActivity.kt	665	Comparteix l’actiu	Kotlin
+MainActivity.kt	667	No hi ha cap aplicació per compartir el fitxer.	Kotlin
+MainActivity.kt	692	%.4f, %.4f	Kotlin
+MainActivity.kt	707	Ubicació	Kotlin
+MainActivity.kt	714	Captura	Kotlin
+MainActivity.kt	715	Revisió (@1)	Kotlin
+MainActivity.kt	716	Processa	Kotlin
+MainActivity.kt	717	Models (@1)	Kotlin
+MainActivity.kt	764	O importa arxius existents	Kotlin
+MainActivity.kt	768	Importa Galeria	Kotlin
+MainActivity.kt	769	Fotos, vídeos, HEIC, WebP	Kotlin
+MainActivity.kt	772	image/*	Kotlin
+MainActivity.kt	772	video/*	Kotlin
+MainActivity.kt	776	Targeta SD / Dron	Kotlin
+MainActivity.kt	777	Carpeta DCIM + GPS EXIF	Kotlin
+MainActivity.kt	795	Al Mòbil · 0 €	Kotlin
+MainActivity.kt	796	MosaicEarth Cloud	Kotlin
+MainActivity.kt	825	*/*	Kotlin
+MainActivity.kt	829	Importa actiu extern (.ply, .glb, .tif, .splat, .spz)	Kotlin
+MainActivity.kt	843	Cap model o ortofoto generat encara	Kotlin
+MainActivity.kt	848	Els núvols de punts (.ply), malles 3D (.glb), ortofotos (.tif), MDS (.tif) i Gaussian Splats apareixeran aquí per inspeccionar-los i pujar-los gratis (0 €) a MyEarth.	Kotlin
+MainActivity.kt	985	A MYEARTH	Kotlin
+MainActivity.kt	999	%.2f MiB	Kotlin
+MainActivity.kt	1001	 · WGS84 %.4f, %.4f	Kotlin
+MainActivity.kt	1002		Kotlin
+MainActivity.kt	1004	@1 · @2@3	Kotlin
+MainActivity.kt	1013	Elimina actiu	Kotlin
+MainActivity.kt	1032	Visualitza	Kotlin
+MainActivity.kt	1044	Actualitza (0 €)	Kotlin
+MainActivity.kt	1044	Puja a MyEarth (0 €)	Kotlin
+MainActivity.kt	1066	Compte MosaicEarth MyEarth	Kotlin
+MainActivity.kt	1070	SESSIÓ ACTIVA	Kotlin
+MainActivity.kt	1077	Servidor: @1\nPots pujar gratuïtament (0,00 €) qualsevol actiu generat al mòbil o llançar treballs al núvol GPU.	Kotlin
+MainActivity.kt	1094	Tanca sessió	Kotlin
+MainActivity.kt	1103	D’acord	Kotlin
+MainActivity.kt	1107		Kotlin
+MainActivity.kt	1108		Kotlin
+MainActivity.kt	1111	Inicia sessió a MosaicEarth	Kotlin
+MainActivity.kt	1115	Connecta el teu compte (@1) per sincronitzar models locals per 0,00 € a MyEarth o processar amb GPU al núvol.	Kotlin
+MainActivity.kt	1124	Correu electrònic	Kotlin
+MainActivity.kt	1132	Contrasenya	Kotlin
+MainActivity.kt	1146		Kotlin
+MainActivity.kt	1154	Inicia sessió	Kotlin
+MainActivity.kt	1156	Cancel·la	Kotlin
+MainActivity.kt	1193	Pujada gratuïta a MyEarth (0,00 €)	Kotlin
+MainActivity.kt	1199	L’actiu processat al mòbil es transferirà per blocs amb verificació SHA-256 i es publicarà com a privat a MyEarth sense cap cost.	Kotlin
+MainActivity.kt	1204	Crea projecte nou: @1	Kotlin
+MainActivity.kt	1206	Crea projecte nou: @1	Kotlin
+MainActivity.kt	1211	Sense MyMosaic opcional	Kotlin
+MainActivity.kt	1213	Sense MyMosaic opcional	Kotlin
+MainActivity.kt	1248	Pujant gratis a MyEarth (@1%)…	Kotlin
+MainActivity.kt	1252	Pujat gratuïtament a MyEarth (0,00 €)!	Kotlin
+MainActivity.kt	1255	Puja ara (0,00 €)	Kotlin
+MainActivity.kt	1257	Cancel·la	Kotlin
+MainActivity.kt	1263	El fitxer no té nom.	Kotlin
+MainActivity.kt	1264		Kotlin
+MainActivity.kt	1265	tiff	Kotlin
+MainActivity.kt	1265	tif	Kotlin
+MainActivity.kt	1267	Tria un fitxer .ply, .glb, .tif, .splat o .spz.	Kotlin
+MainActivity.kt	1269	import-	Kotlin
+MainActivity.kt	1269	.pending	Kotlin
+MainActivity.kt	1301		Kotlin
+MainActivity.kt	1305	Nou projecte de captura	Kotlin
+MainActivity.kt	1314	Nom del projecte	Kotlin
+MainActivity.kt	1318	Tipus d’escena	Kotlin
+MainActivity.kt	1361	Crea projecte	Kotlin
+MainActivity.kt	1363	Cancel·la	Kotlin
+MainActivity.kt	1378	Ubicació recent no disponible. Pots introduir-la manualment o importar fotos amb GPS EXIF.	Kotlin
+MainActivity.kt	1382	Ubicació obtinguda · precisió ±@1 m.	Kotlin
+MainActivity.kt	1390	Ubicació opcional. Pots introduir-la manualment.	Kotlin
+MainActivity.kt	1398	Ubicació WGS84 i detalls	Kotlin
+MainActivity.kt	1407	Descripció	Kotlin
+MainActivity.kt	1412	Coordenades WGS84 (s’emplenen automàticament quan les fotos tenen GPS EXIF de dron o mòbil).	Kotlin
+MainActivity.kt	1419	Latitud	Kotlin
+MainActivity.kt	1426	Longitud	Kotlin
+MainActivity.kt	1443	Usa la ubicació actual del dispositiu	Kotlin
+MainActivity.kt	1447	Visibilitat privada per defecte a MyEarth.	Kotlin
+MainActivity.kt	1462	GPS_APPROXIMATE	Kotlin
+MainActivity.kt	1462	EXIF_GPS	Kotlin
+MainActivity.kt	1462	RTK_GNSS	Kotlin
+MainActivity.kt	1465	LOCAL	Kotlin
+MainActivity.kt	1466	GPS_APPROXIMATE	Kotlin
+MainActivity.kt	1468	MANUALLY_PLACED	Kotlin
+MainActivity.kt	1477	Desa	Kotlin
+MainActivity.kt	1479	Cancel·la	Kotlin
+MainActivity.kt	1497	pointcloud	Kotlin
+MainActivity.kt	1498	mesh	Kotlin
+MainActivity.kt	1499	orthophoto	Kotlin
+MainActivity.kt	1500	dsm	Kotlin
+authentication/Sessions.kt	15	@1|@2	Kotlin
+authentication/Sessions.kt	19	capture-session	Kotlin
+authentication/Sessions.kt	20	mosaicearth-capture-session	Kotlin
+authentication/Sessions.kt	25	AES/GCM/NoPadding	Kotlin
+authentication/Sessions.kt	26	origin	Kotlin
+authentication/Sessions.kt	26	account	Kotlin
+authentication/Sessions.kt	27	display	Kotlin
+authentication/Sessions.kt	27	token	Kotlin
+authentication/Sessions.kt	29	encrypted	Kotlin
+authentication/Sessions.kt	34	encrypted	Kotlin
+authentication/Sessions.kt	37	AES/GCM/NoPadding	Kotlin
+authentication/Sessions.kt	41	origin	Kotlin
+authentication/Sessions.kt	41	account	Kotlin
+authentication/Sessions.kt	41	display	Kotlin
+authentication/Sessions.kt	41	token	Kotlin
+authentication/Sessions.kt	47	encrypted	Kotlin
+authentication/Sessions.kt	51	AndroidKeyStore	Kotlin
+authentication/Sessions.kt	53	AndroidKeyStore	Kotlin
+capture/CameraCapture.kt	106	Auto · Solap.	Kotlin
+capture/CameraCapture.kt	107	Auto · RTK	Kotlin
+capture/CameraCapture.kt	108	Manual	Kotlin
+capture/CameraCapture.kt	109	1,5 s	Kotlin
+capture/CameraCapture.kt	110	Vídeo	Kotlin
+capture/CameraCapture.kt	154	Càmera Fotogramètrica a Pantalla Completa	Kotlin
+capture/CameraCapture.kt	159	Disparador instantani sense pauses, control de solapament en temps real i mode mans lliures automàtic.	Kotlin
+capture/CameraCapture.kt	181	PASSADA @1	Kotlin
+capture/CameraCapture.kt	183	@1 fotos · @2 vídeos	Kotlin
+capture/CameraCapture.kt	203	+ Passada	Kotlin
+capture/CameraCapture.kt	223	Obre Càmera Ràpida (Pantalla Completa)	Kotlin
+capture/CameraCapture.kt	243	Manual ràpid	Kotlin
+capture/CameraCapture.kt	253	Vídeo 3DGS	Kotlin
+capture/CameraCapture.kt	328	Cal permís de càmera	Kotlin
+capture/CameraCapture.kt	331	Autoritza l’accés a la càmera posterior per utilitzar el visor a pantalla completa i l’assistent de solapament.	Kotlin
+capture/CameraCapture.kt	338	Torna	Kotlin
+capture/CameraCapture.kt	344	Activa càmera	Kotlin
+capture/CameraCapture.kt	473	No s’ha pogut desar la captura.	Kotlin
+capture/CameraCapture.kt	535	No s’ha pogut iniciar la càmera posterior.	Kotlin
+capture/CameraCapture.kt	743	Torna al projecte	Kotlin
+capture/CameraCapture.kt	748	Fet (@1)	Kotlin
+capture/CameraCapture.kt	764	±%.1fcm	Kotlin
+capture/CameraCapture.kt	765	±%.0fcm	Kotlin
+capture/CameraCapture.kt	766	±%.1fm	Kotlin
+capture/CameraCapture.kt	767	@1 @2	Kotlin
+capture/CameraCapture.kt	769	RTK Off	Kotlin
+capture/CameraCapture.kt	837	P@1	Kotlin
+capture/CameraCapture.kt	844	Nova passada	Kotlin
+capture/CameraCapture.kt	855	Bloqueig enfocament AF	Kotlin
+capture/CameraCapture.kt	869	GPS EXIF	Kotlin
+capture/CameraCapture.kt	886	Fantasma foto anterior	Kotlin
+capture/CameraCapture.kt	896	Graella	Kotlin
+capture/CameraCapture.kt	935	REC %02d:%02d · Mou-te suaument	Kotlin
+capture/CameraCapture.kt	1033	Revisa les fotos	Kotlin
+capture/CameraCapture.kt	1040	Revisa les fotos	Kotlin
+capture/CameraCapture.kt	1053	@1	Kotlin
+capture/CameraCapture.kt	1133	No s’ha pogut desar el vídeo.	Kotlin
+capture/CameraCapture.kt	1171	Disparador	Kotlin
+capture/CameraCapture.kt	1197	Reinicia referència de solapament	Kotlin
+capture/CameraCapture.kt	1202	Ref.	Kotlin
+capture/CameraCapture.kt	1235	Connecta el receptor GNSS RTK (toca «RTK Off»)	Kotlin
+capture/CameraCapture.kt	1237	Esperant RTK FIX (@1 · ±@2 cm)…	Kotlin
+capture/CameraCapture.kt	1239	RTK FIX llest · Prem el botó (cada %.2f m)	Kotlin
+capture/CameraCapture.kt	1241	Auto RTK · %.2f / %.2f m	Kotlin
+capture/CameraCapture.kt	1277	RTK AUTO	Kotlin
+capture/CameraCapture.kt	1298	Prem el botó central per iniciar l’Auto-Solapament	Kotlin
+capture/CameraCapture.kt	1300	Fes la 1a foto per activar la guia de solapament	Kotlin
+capture/CameraCapture.kt	1302	Mou el mòbil més suaument (imatge moguda)	Kotlin
+capture/CameraCapture.kt	1303	Poca textura visual — enfoca detalls o vores	Kotlin
+capture/CameraCapture.kt	1304	Continua avançant… · Solapament @1%	Kotlin
+capture/CameraCapture.kt	1306	Punt òptim (@1%) · Capturant automàticament!	Kotlin
+capture/CameraCapture.kt	1308	Solapament òptim (@1%) · Dispara ara!	Kotlin
+capture/CameraCapture.kt	1310	Al límit (@1%) · Fes foto abans d’allunyar-te més!	Kotlin
+capture/CameraCapture.kt	1311	Poc solapament (@1%)! Torna una mica enrere	Kotlin
+capture/CameraCapture.kt	1351	AUTO ACTIU	Kotlin
+capture/CameraCapture.kt	1470	@1mm	Kotlin
+cloud_processing/CloudApi.kt	21	application/json	Kotlin
+cloud_processing/CloudApi.kt	22	application/octet-stream	Kotlin
+cloud_processing/CloudApi.kt	26	MosaicEarth ha retornat HTTP @1.	Kotlin
+cloud_processing/CloudApi.kt	33		Kotlin
+cloud_processing/CloudApi.kt	34		Kotlin
+cloud_processing/CloudApi.kt	66	/	Kotlin
+cloud_processing/CloudApi.kt	72	GET	Kotlin
+cloud_processing/CloudApi.kt	72	capabilities	Kotlin
+cloud_processing/CloudApi.kt	73	environment	Kotlin
+cloud_processing/CloudApi.kt	73		Kotlin
+cloud_processing/CloudApi.kt	74	contract	Kotlin
+cloud_processing/CloudApi.kt	74	capture-v1	Kotlin
+cloud_processing/CloudApi.kt	74	production	Kotlin
+cloud_processing/CloudApi.kt	74	sandbox	Kotlin
+cloud_processing/CloudApi.kt	75	El servidor no exposa un contracte MosaicEarth Capture v1 vàlid.	Kotlin
+cloud_processing/CloudApi.kt	77	presets	Kotlin
+cloud_processing/CloudApi.kt	81	id	Kotlin
+cloud_processing/CloudApi.kt	82	label	Kotlin
+cloud_processing/CloudApi.kt	83	engine	Kotlin
+cloud_processing/CloudApi.kt	83		Kotlin
+cloud_processing/CloudApi.kt	84	description	Kotlin
+cloud_processing/CloudApi.kt	84		Kotlin
+cloud_processing/CloudApi.kt	91	POST	Kotlin
+cloud_processing/CloudApi.kt	91	session	Kotlin
+cloud_processing/CloudApi.kt	91	email	Kotlin
+cloud_processing/CloudApi.kt	91	password	Kotlin
+cloud_processing/CloudApi.kt	94	accountId	Kotlin
+cloud_processing/CloudApi.kt	95	displayName	Kotlin
+cloud_processing/CloudApi.kt	96	accessToken	Kotlin
+cloud_processing/CloudApi.kt	101	DELETE	Kotlin
+cloud_processing/CloudApi.kt	101	session	Kotlin
+cloud_processing/CloudApi.kt	104	projects	Kotlin
+cloud_processing/CloudApi.kt	106	mosaics	Kotlin
+cloud_processing/CloudApi.kt	109	GET	Kotlin
+cloud_processing/CloudApi.kt	112	id	Kotlin
+cloud_processing/CloudApi.kt	112	name	Kotlin
+cloud_processing/CloudApi.kt	118	POST	Kotlin
+cloud_processing/CloudApi.kt	119	quotes	Kotlin
+cloud_processing/CloudApi.kt	122	preset	Kotlin
+cloud_processing/CloudApi.kt	123	files	Kotlin
+cloud_processing/CloudApi.kt	124	projectId	Kotlin
+cloud_processing/CloudApi.kt	126	estimatedCredits	Kotlin
+cloud_processing/CloudApi.kt	127	balance	Kotlin
+cloud_processing/CloudApi.kt	128	priceEur	Kotlin
+cloud_processing/CloudApi.kt	128	priceEur	Kotlin
+cloud_processing/CloudApi.kt	129	walletEur	Kotlin
+cloud_processing/CloudApi.kt	129	walletEur	Kotlin
+cloud_processing/CloudApi.kt	130	stripeDueEur	Kotlin
+cloud_processing/CloudApi.kt	131	coveredByPlan	Kotlin
+cloud_processing/CloudApi.kt	132	requiresStripeCheckout	Kotlin
+cloud_processing/CloudApi.kt	134	quoteId	Kotlin
+cloud_processing/CloudApi.kt	135	engine	Kotlin
+cloud_processing/CloudApi.kt	136	preset	Kotlin
+cloud_processing/CloudApi.kt	139	conditions	Kotlin
+cloud_processing/CloudApi.kt	140	expiresAtMillis	Kotlin
+cloud_processing/CloudApi.kt	158		Kotlin
+cloud_processing/CloudApi.kt	166	El fitxer local no existeix o és buit.	Kotlin
+cloud_processing/CloudApi.kt	170	projectId	Kotlin
+cloud_processing/CloudApi.kt	171	mosaicId	Kotlin
+cloud_processing/CloudApi.kt	172	projectTitle	Kotlin
+cloud_processing/CloudApi.kt	172	Mobile Capture	Kotlin
+cloud_processing/CloudApi.kt	173	assetName	Kotlin
+cloud_processing/CloudApi.kt	174	filename	Kotlin
+cloud_processing/CloudApi.kt	174	@1.@2	Kotlin
+cloud_processing/CloudApi.kt	174	[^A-Za-z0-9._-]	Kotlin
+cloud_processing/CloudApi.kt	174	_	Kotlin
+cloud_processing/CloudApi.kt	175	format	Kotlin
+cloud_processing/CloudApi.kt	176	assetRole	Kotlin
+cloud_processing/CloudApi.kt	177	size	Kotlin
+cloud_processing/CloudApi.kt	178	sha256	Kotlin
+cloud_processing/CloudApi.kt	179	latitude	Kotlin
+cloud_processing/CloudApi.kt	180	longitude	Kotlin
+cloud_processing/CloudApi.kt	181	altitude	Kotlin
+cloud_processing/CloudApi.kt	182	description	Kotlin
+cloud_processing/CloudApi.kt	184	POST	Kotlin
+cloud_processing/CloudApi.kt	184	free-uploads	Kotlin
+cloud_processing/CloudApi.kt	185	uploadId	Kotlin
+cloud_processing/CloudApi.kt	186	chunkBytes	Kotlin
+cloud_processing/CloudApi.kt	187	offset	Kotlin
+cloud_processing/CloudApi.kt	190	r	Kotlin
+cloud_processing/CloudApi.kt	197	Content-Range	Kotlin
+cloud_processing/CloudApi.kt	197	bytes @1-@2/@3	Kotlin
+cloud_processing/CloudApi.kt	198	X-Chunk-SHA256	Kotlin
+cloud_processing/CloudApi.kt	200	PUT	Kotlin
+cloud_processing/CloudApi.kt	200	free-uploads/@1/part	Kotlin
+cloud_processing/CloudApi.kt	201	offset	Kotlin
+cloud_processing/CloudApi.kt	206	POST	Kotlin
+cloud_processing/CloudApi.kt	206	free-uploads/@1/complete	Kotlin
+cloud_processing/CloudApi.kt	209	projectId	Kotlin
+cloud_processing/CloudApi.kt	210	taskId	Kotlin
+cloud_processing/CloudApi.kt	210		Kotlin
+cloud_processing/CloudApi.kt	211	assetId	Kotlin
+cloud_processing/CloudApi.kt	212	viewerUrl	Kotlin
+cloud_processing/CloudApi.kt	212		Kotlin
+cloud_processing/CloudApi.kt	217	POST	Kotlin
+cloud_processing/CloudApi.kt	217	jobs	Kotlin
+cloud_processing/CloudApi.kt	217	Idempotency-Key	Kotlin
+cloud_processing/CloudApi.kt	219	GET	Kotlin
+cloud_processing/CloudApi.kt	219	jobs/@1	Kotlin
+cloud_processing/CloudApi.kt	222	GET	Kotlin
+cloud_processing/CloudApi.kt	222	jobs/@1/files/@2	Kotlin
+cloud_processing/CloudApi.kt	222	offset	Kotlin
+cloud_processing/CloudApi.kt	226	Content-Range	Kotlin
+cloud_processing/CloudApi.kt	226	bytes @1-@2/@3	Kotlin
+cloud_processing/CloudApi.kt	227	X-Chunk-SHA256	Kotlin
+cloud_processing/CloudApi.kt	229	PUT	Kotlin
+cloud_processing/CloudApi.kt	229	jobs/@1/files/@2	Kotlin
+cloud_processing/CloudApi.kt	230	offset	Kotlin
+cloud_processing/CloudApi.kt	234	POST	Kotlin
+cloud_processing/CloudApi.kt	235	jobs/@1/submit	Kotlin
+cloud_processing/CloudApi.kt	238	Idempotency-Key	Kotlin
+cloud_processing/CloudApi.kt	238	@1-submit	Kotlin
+cloud_processing/CloudApi.kt	242	POST	Kotlin
+cloud_processing/CloudApi.kt	243	requests/@1/cancel	Kotlin
+cloud_processing/CloudApi.kt	246	Idempotency-Key	Kotlin
+cloud_processing/CloudApi.kt	246	@1-cancel	Kotlin
+cloud_processing/CloudApi.kt	250	GET	Kotlin
+cloud_processing/CloudApi.kt	250	jobs/@1/result	Kotlin
+cloud_processing/CloudApi.kt	250	Accept-Encoding	Kotlin
+cloud_processing/CloudApi.kt	250	identity	Kotlin
+cloud_processing/CloudApi.kt	254	POST	Kotlin
+cloud_processing/CloudApi.kt	255	jobs/@1/publication	Kotlin
+cloud_processing/CloudApi.kt	257	visibility	Kotlin
+cloud_processing/CloudApi.kt	257	private	Kotlin
+cloud_processing/CloudApi.kt	257	mosaicId	Kotlin
+cloud_processing/CloudApi.kt	258	Idempotency-Key	Kotlin
+cloud_processing/CloudApi.kt	260	assetId	Kotlin
+cloud_processing/CloudApi.kt	260	projectId	Kotlin
+cloud_processing/CloudApi.kt	285	Authorization	Kotlin
+cloud_processing/CloudApi.kt	285	Bearer @1	Kotlin
+cloud_processing/CloudApi.kt	296	detail	Kotlin
+cloud_processing/CloudApi.kt	306	api/v2/capture/v1	Kotlin
+cloud_processing/CloudApi.kt	308	[a-zA-Z0-9_-]{1,128}	Kotlin
+cloud_processing/CloudApi.kt	308	Identificador cloud invàlid.	Kotlin
+cloud_processing/CloudApi.kt	326	SHA-256	Kotlin
+cloud_processing/CloudApi.kt	334	SHA-256	Kotlin
+cloud_processing/CloudApi.kt	335		Kotlin
+cloud_processing/CloudApi.kt	335	%02x	Kotlin
+cloud_processing/CloudJobs.kt	13	id	Kotlin
+cloud_processing/CloudJobs.kt	14	projectId	Kotlin
+cloud_processing/CloudJobs.kt	18	projectId	Kotlin
+cloud_processing/CloudJobs.kt	18	owner	Kotlin
+cloud_processing/CloudJobs.kt	28	Confirmat	Kotlin
+cloud_processing/CloudJobs.kt	41	SELECT * FROM CloudJob WHERE id = :id	Kotlin
+cloud_processing/CloudJobs.kt	44	SELECT * FROM CloudJob WHERE projectId = :project AND owner = :owner ORDER BY createdAt DESC	Kotlin
+cloud_processing/CloudJobs.kt	47	UPDATE CloudJob SET remoteId = :remote WHERE id = :id	Kotlin
+cloud_processing/CloudJobs.kt	50	UPDATE CloudJob SET uploaded = :bytes WHERE id = :id	Kotlin
+cloud_processing/CloudJobs.kt	53	UPDATE CloudJob SET status = :status, percent = :percent, finalCredits = :credits, checkoutUrl = :checkoutUrl WHERE id = :id	Kotlin
+cloud_processing/CloudJobs.kt	56	UPDATE CloudJob SET control = :control WHERE id = :id AND control != 'DONE'	Kotlin
+cloud_processing/CloudJobs.kt	59	SELECT * FROM CloudJob WHERE owner = :owner AND control IN ('RUN','CANCEL')	Kotlin
+cloud_processing/CloudPanel.kt	102	id	Kotlin
+cloud_processing/CloudPanel.kt	103	lat	Kotlin
+cloud_processing/CloudPanel.kt	104	lon	Kotlin
+cloud_processing/CloudPanel.kt	105	alt	Kotlin
+cloud_processing/CloudPanel.kt	106	horzAcc	Kotlin
+cloud_processing/CloudPanel.kt	107	vertAcc	Kotlin
+cloud_processing/CloudPanel.kt	108	fixQuality	Kotlin
+cloud_processing/CloudPanel.kt	157	MosaicEarth Cloud GPU	Kotlin
+cloud_processing/CloudPanel.kt	162	Fotogrametria pesada OpenDroneMap i 3DGS d’alta precisió als servidors GPU	Kotlin
+cloud_processing/CloudPanel.kt	168	CLOUD GPU	Kotlin
+cloud_processing/CloudPanel.kt	177	El connector cloud no té cap servidor configurat en aquesta compilació.	Kotlin
+cloud_processing/CloudPanel.kt	185		Kotlin
+cloud_processing/CloudPanel.kt	186		Kotlin
+cloud_processing/CloudPanel.kt	188	Inicia sessió amb el teu compte MosaicEarth (@1) per processar al núvol amb el teu pla o pagament per ús.	Kotlin
+cloud_processing/CloudPanel.kt	197	Correu electrònic MosaicEarth	Kotlin
+cloud_processing/CloudPanel.kt	205	Contrasenya	Kotlin
+cloud_processing/CloudPanel.kt	218		Kotlin
+cloud_processing/CloudPanel.kt	228	Inicia sessió a MosaicEarth	Kotlin
+cloud_processing/CloudPanel.kt	262	Tanca sessió	Kotlin
+cloud_processing/CloudPanel.kt	277	photogrammetry	Kotlin
+cloud_processing/CloudPanel.kt	312	No s’han pogut carregar els perfils i projectes de MosaicEarth Cloud.	Kotlin
+cloud_processing/CloudPanel.kt	316	Torna-ho a provar	Kotlin
+cloud_processing/CloudPanel.kt	328	Fotogrametria Cloud	Kotlin
+cloud_processing/CloudPanel.kt	329	Gaussian Splatting GPU	Kotlin
+cloud_processing/CloudPanel.kt	331	photogrammetry	Kotlin
+cloud_processing/CloudPanel.kt	333	photogrammetry	Kotlin
+cloud_processing/CloudPanel.kt	333	gaussian	Kotlin
+cloud_processing/CloudPanel.kt	342	Perfil de processament	Kotlin
+cloud_processing/CloudPanel.kt	344	Tria el perfil de qualitat	Kotlin
+cloud_processing/CloudPanel.kt	353	photogrammetry	Kotlin
+cloud_processing/CloudPanel.kt	354	Productes fotogramètrics (OpenDroneMap)	Kotlin
+cloud_processing/CloudPanel.kt	356	MDS (.tif)	Kotlin
+cloud_processing/CloudPanel.kt	357	MDT Terreny (.tif)	Kotlin
+cloud_processing/CloudPanel.kt	358	GSD Auto	Kotlin
+cloud_processing/CloudPanel.kt	358	GSD 2 cm	Kotlin
+cloud_processing/CloudPanel.kt	358	GSD 5 cm	Kotlin
+cloud_processing/CloudPanel.kt	364	Destinació a MyEarth	Kotlin
+cloud_processing/CloudPanel.kt	366	Projecte privat nou: @1	Kotlin
+cloud_processing/CloudPanel.kt	368	Projecte privat nou: @1	Kotlin
+cloud_processing/CloudPanel.kt	374	%.1f MiB	Kotlin
+cloud_processing/CloudPanel.kt	383	Imatges	Kotlin
+cloud_processing/CloudPanel.kt	384	@1	Kotlin
+cloud_processing/CloudPanel.kt	389	Mida pujada	Kotlin
+cloud_processing/CloudPanel.kt	395	Nitidesa	Kotlin
+cloud_processing/CloudPanel.kt	396	Òptima	Kotlin
+cloud_processing/CloudPanel.kt	396	@1 baixes	Kotlin
+cloud_processing/CloudPanel.kt	406	RTK FIX · @1/@2 · geo.txt automàtic	Kotlin
+cloud_processing/CloudPanel.kt	408	RTK FIX · @1/@2	Kotlin
+cloud_processing/CloudPanel.kt	416	gaussian	Kotlin
+cloud_processing/CloudPanel.kt	419	Selecciona com a mínim @1 fotografies a Revisió per enviar aquest treball al núvol.	Kotlin
+cloud_processing/CloudPanel.kt	437	photogrammetry	Kotlin
+cloud_processing/CloudPanel.kt	438	dsm	Kotlin
+cloud_processing/CloudPanel.kt	439	dtm	Kotlin
+cloud_processing/CloudPanel.kt	440	orthophotoGsdCm	Kotlin
+cloud_processing/CloudPanel.kt	449	rtkGeo	Kotlin
+cloud_processing/CloudPanel.kt	450	verticalCrs	Kotlin
+cloud_processing/CloudPanel.kt	473	Calcula pressupost i processa al núvol	Kotlin
+cloud_processing/CloudPanel.kt	482	Pressupost MosaicEarth Cloud	Kotlin
+cloud_processing/CloudPanel.kt	489	RTK FIX (@1) · geo.txt inclòs	Kotlin
+cloud_processing/CloudPanel.kt	491	RTK (@1) · geo.txt inclòs	Kotlin
+cloud_processing/CloudPanel.kt	499	S’adjuntaran automàticament les coordenades RTK i sigmes al núvol mitjançant geo.txt (@1).	Kotlin
+cloud_processing/CloudPanel.kt	501	S’adjuntaran automàticament les coordenades RTK i sigmes al núvol mitjançant geo.txt.	Kotlin
+cloud_processing/CloudPanel.kt	508	@1 imatges · @2	Kotlin
+cloud_processing/CloudPanel.kt	508	%.1f MiB	Kotlin
+cloud_processing/CloudPanel.kt	513	Inclòs al teu pla actiu (0,00 €)	Kotlin
+cloud_processing/CloudPanel.kt	520	Import: %.2f € · Cartera: %.2f € · Pagament Stripe: %.2f €	Kotlin
+cloud_processing/CloudPanel.kt	531	Import: %.2f € (es descomptarà de la cartera: %.2f €)	Kotlin
+cloud_processing/CloudPanel.kt	543	Es pujaran primer les imatges amb verificació SHA-256 i tot seguit s’obrirà el pagament segur amb Stripe.	Kotlin
+cloud_processing/CloudPanel.kt	561	El pressupost ha caducat. Demana’n un de nou.	Kotlin
+cloud_processing/CloudPanel.kt	563	mode	Kotlin
+cloud_processing/CloudPanel.kt	564	latitude	Kotlin
+cloud_processing/CloudPanel.kt	565	longitude	Kotlin
+cloud_processing/CloudPanel.kt	566	horizontalAccuracy	Kotlin
+cloud_processing/CloudPanel.kt	567	observedAtMillis	Kotlin
+cloud_processing/CloudPanel.kt	569	quoteId	Kotlin
+cloud_processing/CloudPanel.kt	570	files	Kotlin
+cloud_processing/CloudPanel.kt	571	projectId	Kotlin
+cloud_processing/CloudPanel.kt	572	title	Kotlin
+cloud_processing/CloudPanel.kt	573	description	Kotlin
+cloud_processing/CloudPanel.kt	574	scene	Kotlin
+cloud_processing/CloudPanel.kt	575	visibility	Kotlin
+cloud_processing/CloudPanel.kt	575	private	Kotlin
+cloud_processing/CloudPanel.kt	576	location	Kotlin
+cloud_processing/CloudPanel.kt	577	options	Kotlin
+cloud_processing/CloudPanel.kt	592	Puja i paga amb Stripe	Kotlin
+cloud_processing/CloudPanel.kt	592	Confirma i processa	Kotlin
+cloud_processing/CloudPanel.kt	597	Cancel·la	Kotlin
+cloud_processing/CloudPanel.kt	610	@1%	Kotlin
+cloud_processing/CloudPanel.kt	617	%.1f / %.1f MiB	Kotlin
+cloud_processing/CloudPanel.kt	634	Import final: %.2f €	Kotlin
+cloud_processing/CloudPanel.kt	652	Paga amb Stripe	Kotlin
+cloud_processing/CloudPanel.kt	660	Ja he pagat	Kotlin
+cloud_processing/CloudPanel.kt	668	Pausa	Kotlin
+cloud_processing/CloudPanel.kt	683	Reprèn	Kotlin
+cloud_processing/CloudPanel.kt	690	Cancel·la	Kotlin
+cloud_processing/CloudPanel.kt	692	Resultat aprovat	Kotlin
+cloud_processing/CloudPanel.kt	700	Vincula a MyMosaic	Kotlin
+cloud_processing/CloudPanel.kt	711	Desa a MyEarth / MyMosaic	Kotlin
+cloud_processing/CloudPanel.kt	714	El resultat ja és privat al teu espai MyEarth. Opcionalment pots afegir-lo directament a un MyMosaic:	Kotlin
+cloud_processing/CloudPanel.kt	717	Sense MyMosaic addicional	Kotlin
+cloud_processing/CloudPanel.kt	719	Sense MyMosaic addicional	Kotlin
+cloud_processing/CloudPanel.kt	738	@1-publish-@2	Kotlin
+cloud_processing/CloudPanel.kt	738	private	Kotlin
+cloud_processing/CloudPanel.kt	741	Resultat vinculat a MyEarth.	Kotlin
+cloud_processing/CloudPanel.kt	744	Confirma	Kotlin
+cloud_processing/CloudPanel.kt	746	Tanca	Kotlin
+cloud_processing/CloudWorker.kt	35	job	Kotlin
+cloud_processing/CloudWorker.kt	45	state	Kotlin
+cloud_processing/CloudWorker.kt	47	jobId	Kotlin
+cloud_processing/CloudWorker.kt	49	state	Kotlin
+cloud_processing/CloudWorker.kt	49	UPLOADING	Kotlin
+cloud_processing/CloudWorker.kt	51	files	Kotlin
+cloud_processing/CloudWorker.kt	54	state	Kotlin
+cloud_processing/CloudWorker.kt	54	AWAITING_PAYMENT	Kotlin
+cloud_processing/CloudWorker.kt	59	state	Kotlin
+cloud_processing/CloudWorker.kt	60	AWAITING_PAYMENT	Kotlin
+cloud_processing/CloudWorker.kt	65	READY	Kotlin
+cloud_processing/CloudWorker.kt	71	FAILED	Kotlin
+cloud_processing/CloudWorker.kt	71	CANCELLED	Kotlin
+cloud_processing/CloudWorker.kt	71	REJECTED	Kotlin
+cloud_processing/CloudWorker.kt	81	Sessió caducada o accés denegat. Torna a iniciar sessió.	Kotlin
+cloud_processing/CloudWorker.kt	90	Resposta cloud o dades locals invàlides.	Kotlin
+cloud_processing/CloudWorker.kt	92	Resposta cloud o dades locals invàlides.	Kotlin
+cloud_processing/CloudWorker.kt	94	El servidor no compleix el contracte Capture v1.	Kotlin
+cloud_processing/CloudWorker.kt	109	id	Kotlin
+cloud_processing/CloudWorker.kt	110	size	Kotlin
+cloud_processing/CloudWorker.kt	118	r	Kotlin
+cloud_processing/CloudWorker.kt	142	X-Model-Format	Kotlin
+cloud_processing/CloudWorker.kt	143	X-Content-SHA256	Kotlin
+cloud_processing/CloudWorker.kt	144	[a-f0-9]{64}	Kotlin
+cloud_processing/CloudWorker.kt	148	result-	Kotlin
+cloud_processing/CloudWorker.kt	148	.pending	Kotlin
+cloud_processing/CloudWorker.kt	150	SHA-256	Kotlin
+cloud_processing/CloudWorker.kt	166	result.@1	Kotlin
+cloud_processing/CloudWorker.kt	169	location	Kotlin
+cloud_processing/CloudWorker.kt	170	latitude	Kotlin
+cloud_processing/CloudWorker.kt	170	latitude	Kotlin
+cloud_processing/CloudWorker.kt	171	longitude	Kotlin
+cloud_processing/CloudWorker.kt	171	longitude	Kotlin
+cloud_processing/CloudWorker.kt	172	title	Kotlin
+cloud_processing/CloudWorker.kt	172	MosaicEarth Cloud	Kotlin
+cloud_processing/CloudWorker.kt	176	@1 · Resultat Cloud	Kotlin
+cloud_processing/CloudWorker.kt	194	state	Kotlin
+cloud_processing/CloudWorker.kt	195	Estat desconegut: @1	Kotlin
+cloud_processing/CloudWorker.kt	196	checkoutUrl	Kotlin
+cloud_processing/CloudWorker.kt	196		Kotlin
+cloud_processing/CloudWorker.kt	196	https://	Kotlin
+cloud_processing/CloudWorker.kt	200	progress	Kotlin
+cloud_processing/CloudWorker.kt	201	finalCredits	Kotlin
+cloud_processing/CloudWorker.kt	201	finalCredits	Kotlin
+cloud_processing/CloudWorker.kt	214	Connexió o processament en curs. Actualitzant automàticament…	Kotlin
+cloud_processing/CloudWorker.kt	231	cloud-transfer	Kotlin
+cloud_processing/CloudWorker.kt	231	Transferència MosaicEarth	Kotlin
+cloud_processing/CloudWorker.kt	233	cloud-transfer	Kotlin
+cloud_processing/CloudWorker.kt	235	MosaicEarth Cloud	Kotlin
+cloud_processing/CloudWorker.kt	236	Sincronitzant captures amb MosaicEarth Cloud…	Kotlin
+cloud_processing/CloudWorker.kt	250	READY	Kotlin
+cloud_processing/CloudWorker.kt	250	FAILED	Kotlin
+cloud_processing/CloudWorker.kt	250	CANCELLED	Kotlin
+cloud_processing/CloudWorker.kt	250	REJECTED	Kotlin
+cloud_processing/CloudWorker.kt	252	UPLOADING	Kotlin
+cloud_processing/CloudWorker.kt	252	Pujant captures a MosaicEarth	Kotlin
+cloud_processing/CloudWorker.kt	253	AWAITING_PAYMENT	Kotlin
+cloud_processing/CloudWorker.kt	253	Pendent de pagament Stripe	Kotlin
+cloud_processing/CloudWorker.kt	254	QUEUED	Kotlin
+cloud_processing/CloudWorker.kt	254	En cua al servidor GPU	Kotlin
+cloud_processing/CloudWorker.kt	255	PROCESSING	Kotlin
+cloud_processing/CloudWorker.kt	255	Processant al núvol MosaicEarth	Kotlin
+cloud_processing/CloudWorker.kt	256	QUALITY_GATE	Kotlin
+cloud_processing/CloudWorker.kt	256	Verificant qualitat	Kotlin
+cloud_processing/CloudWorker.kt	257	READY	Kotlin
+cloud_processing/CloudWorker.kt	257	Resultat aprovat i descarregat	Kotlin
+cloud_processing/CloudWorker.kt	258	FAILED	Kotlin
+cloud_processing/CloudWorker.kt	258	El processament ha fallat	Kotlin
+cloud_processing/CloudWorker.kt	259	CANCELLED	Kotlin
+cloud_processing/CloudWorker.kt	259	Cancel·lat	Kotlin
+cloud_processing/CloudWorker.kt	260	REJECTED	Kotlin
+cloud_processing/CloudWorker.kt	260	Quality Gate rebutjat	Kotlin
+cloud_processing/CloudWorker.kt	265	job	Kotlin
+cloud_processing/CloudWorker.kt	269	capture-cloud-@1	Kotlin
+cloud_processing/CloudWorker.kt	280	id	Kotlin
+cloud_processing/CloudWorker.kt	281	size	Kotlin
+cloud_processing/CloudWorker.kt	282	sha256	Kotlin
+cloud_processing/CloudWorker.kt	283	contentType	Kotlin
+cloud_processing/CloudWorker.kt	283	image/jpeg	Kotlin
+local_training/BrushTrainingService.kt	47	project	Kotlin
+local_training/BrushTrainingService.kt	48	run	Kotlin
+local_training/BrushTrainingService.kt	49	cancel	Kotlin
+local_training/BrushTrainingService.kt	51	Cancel·lat	Kotlin
+local_training/BrushTrainingService.kt	60	Ja hi ha un entrenament actiu	Kotlin
+local_training/BrushTrainingService.kt	65	iterations	Kotlin
+local_training/BrushTrainingService.kt	74	dataset.zip	Kotlin
+local_training/BrushTrainingService.kt	76	rw	Kotlin
+local_training/BrushTrainingService.kt	78	Ja hi ha un entrenament actiu.	Kotlin
+local_training/BrushTrainingService.kt	81	Carregant el conjunt	Kotlin
+local_training/BrushTrainingService.kt	90	El motor ha deixat de respondre.	Kotlin
+local_training/BrushTrainingService.kt	93	Carregant el conjunt	Kotlin
+local_training/BrushTrainingService.kt	93	Entrenant	Kotlin
+local_training/BrushTrainingService.kt	103	brush-result.ply	Kotlin
+local_training/BrushTrainingService.kt	104	ply	Kotlin
+local_training/BrushTrainingService.kt	105	latitude	Kotlin
+local_training/BrushTrainingService.kt	105	latitude	Kotlin
+local_training/BrushTrainingService.kt	106	longitude	Kotlin
+local_training/BrushTrainingService.kt	106	longitude	Kotlin
+local_training/BrushTrainingService.kt	107	altitude	Kotlin
+local_training/BrushTrainingService.kt	107	altitude	Kotlin
+local_training/BrushTrainingService.kt	108	Gaussian Splat	Kotlin
+local_training/BrushTrainingService.kt	112	@1 · Brush Vulkan (@2 splats)	Kotlin
+local_training/BrushTrainingService.kt	113	ply	Kotlin
+local_training/BrushTrainingService.kt	116	gaussian	Kotlin
+local_training/BrushTrainingService.kt	121	No s’ha pogut desar el PLY.	Kotlin
+local_training/BrushTrainingService.kt	125	Gaussian Splat desat (@1 iteracions)	Kotlin
+local_training/BrushTrainingService.kt	129	Entrenament interromput	Kotlin
+local_training/BrushTrainingService.kt	131	La biblioteca nativa Brush no es pot carregar.	Kotlin
+local_training/BrushTrainingService.kt	136	iterations	Kotlin
+local_training/BrushTrainingService.kt	137	maxSplats	Kotlin
+local_training/BrushTrainingService.kt	138	maxResolution	Kotlin
+local_training/BrushTrainingService.kt	142	com.splats.brush.BrushEngine	Kotlin
+local_training/BrushTrainingService.kt	143	com.splats.brush.BrushConfig	Kotlin
+local_training/BrushTrainingService.kt	144	com.splats.brush.BrushProgressListener	Kotlin
+local_training/BrushTrainingService.kt	146	setTotalTrainIters	Kotlin
+local_training/BrushTrainingService.kt	147	setMaxSplats	Kotlin
+local_training/BrushTrainingService.kt	148	setMaxResolution	Kotlin
+local_training/BrushTrainingService.kt	149	setShDegree	Kotlin
+local_training/BrushTrainingService.kt	150	setMaxSceneBatchCacheSize	Kotlin
+local_training/BrushTrainingService.kt	150	256MiB	Kotlin
+local_training/BrushTrainingService.kt	151	setExportEvery	Kotlin
+local_training/BrushTrainingService.kt	152	setExportPath	Kotlin
+local_training/BrushTrainingService.kt	153	setExportName	Kotlin
+local_training/BrushTrainingService.kt	153	brush-result.ply	Kotlin
+local_training/BrushTrainingService.kt	156	onProgress	Kotlin
+local_training/BrushTrainingService.kt	160	onTrainingComplete	Kotlin
+local_training/BrushTrainingService.kt	164	setProgressListener	Kotlin
+local_training/BrushTrainingService.kt	165	start	Kotlin
+local_training/BrushTrainingService.kt	171	brush	Kotlin
+local_training/BrushTrainingService.kt	171	Entrenament Brush 3DGS	Kotlin
+local_training/BrushTrainingService.kt	176	cancel	Kotlin
+local_training/BrushTrainingService.kt	176	project	Kotlin
+local_training/BrushTrainingService.kt	176	run	Kotlin
+local_training/BrushTrainingService.kt	179	brush	Kotlin
+local_training/BrushTrainingService.kt	181	3D Gaussian Splatting local (GPU Vulkan)	Kotlin
+local_training/BrushTrainingService.kt	182	@1 / @2 iteracions	Kotlin
+local_training/BrushTrainingService.kt	185	Cancel·la	Kotlin
+local_training/BrushTrainingService.kt	194	dataset.zip	Kotlin
+local_training/LocalRuns.kt	27	Preparat	Kotlin
+local_training/LocalRuns.kt	27	Carregant el conjunt	Kotlin
+local_training/LocalRuns.kt	27	Entrenant	Kotlin
+local_training/LocalRuns.kt	32	latest.json	Kotlin
+local_training/LocalRuns.kt	32	id	Kotlin
+local_training/LocalRuns.kt	37	status.json	Kotlin
+local_training/LocalRuns.kt	38	config.json	Kotlin
+local_training/LocalRuns.kt	39	iterations	Kotlin
+local_training/LocalRuns.kt	40	stage	Kotlin
+local_training/LocalRuns.kt	40	iteration	Kotlin
+local_training/LocalRuns.kt	40	updated	Kotlin
+local_training/LocalRuns.kt	45	stage	Kotlin
+local_training/LocalRuns.kt	46	iteration	Kotlin
+local_training/LocalRuns.kt	47	updated	Kotlin
+local_training/LocalRuns.kt	48	status.json	Kotlin
+local_training/LocalRuns.kt	52	brush-process.lock	Kotlin
+local_training/LocalRuns.kt	64	dataset.zip	Kotlin
+local_training/LocalRuns.kt	69	config.json	Kotlin
+local_training/LocalRuns.kt	71	iterations	Kotlin
+local_training/LocalRuns.kt	72	maxSplats	Kotlin
+local_training/LocalRuns.kt	73	maxResolution	Kotlin
+local_training/LocalRuns.kt	75	Preparat	Kotlin
+local_training/LocalRuns.kt	76	latest.json	Kotlin
+local_training/LocalRuns.kt	76	id	Kotlin
+local_training/LocalRuns.kt	97	dataset.zip	Kotlin
+local_training/LocalRuns.kt	102	iterations	Kotlin
+local_training/LocalRuns.kt	103	maxSplats	Kotlin
+local_training/LocalRuns.kt	104	maxResolution	Kotlin
+local_training/LocalRuns.kt	106	latitude	Kotlin
+local_training/LocalRuns.kt	106	longitude	Kotlin
+local_training/LocalRuns.kt	107	altitude	Kotlin
+local_training/LocalRuns.kt	109	config.json	Kotlin
+local_training/LocalRuns.kt	110	Preparat	Kotlin
+local_training/LocalRuns.kt	111	latest.json	Kotlin
+local_training/LocalRuns.kt	111	id	Kotlin
+local_training/LocalRuns.kt	120	config.json	Kotlin
+local_training/LocalRuns.kt	124	project	Kotlin
+local_training/LocalRuns.kt	124	run	Kotlin
+local_training/LocalRuns.kt	130	cancel	Kotlin
+local_training/LocalRuns.kt	131	project	Kotlin
+local_training/LocalRuns.kt	132	run	Kotlin
+local_training/LocalRuns.kt	136	brush/@1	Kotlin
+local_training/LocalRuns.kt	160	arm64-v8a	Kotlin
+local_training/LocalRuns.kt	170	arm64-v8a	Kotlin
+local_training/LocalRuns.kt	171	Cal un dispositiu Android 12+ ARM64 amb Vulkan per al motor GPU Brush.	Kotlin
+local_training/LocalRuns.kt	173	Memòria RAM disponible insuficient.	Kotlin
+local_training/LocalRuns.kt	174	Espai d’emmagatzematge lliure insuficient.	Kotlin
+local_training/LocalRuns.kt	175	Bateria massa baixa per entrenar.	Kotlin
+local_training/LocalRuns.kt	176	Dispositiu massa calent per entrenar.	Kotlin
+local_training/LocalRuns.kt	180	ZIP fora del pressupost de 256 MiB.	Kotlin
+local_training/LocalRuns.kt	188		Kotlin
+local_training/LocalRuns.kt	188	.	Kotlin
+local_training/LocalRuns.kt	188	..	Kotlin
+local_training/LocalRuns.kt	189	Ruta ZIP invàlida.	Kotlin
+local_training/LocalRuns.kt	191	Índex ZIP invàlid.	Kotlin
+local_training/LocalRuns.kt	193	ZIP descomprimit massa gran.	Kotlin
+local_training/LocalRuns.kt	194	.jpg	Kotlin
+local_training/LocalRuns.kt	194	.jpeg	Kotlin
+local_training/LocalRuns.kt	194	.png	Kotlin
+local_training/LocalRuns.kt	197	transforms.json	Kotlin
+local_training/LocalRuns.kt	197	transforms_train.json	Kotlin
+local_training/LocalRuns.kt	198	bin	Kotlin
+local_training/LocalRuns.kt	198	txt	Kotlin
+local_training/LocalRuns.kt	198	cameras.@1	Kotlin
+local_training/LocalRuns.kt	198	images.@1	Kotlin
+local_training/LocalRuns.kt	199	Cal un ZIP COLMAP o Nerfstudio amb entre 2 i 250 imatges calibrades.	Kotlin
+local_training/LocalTrainingPanel.kt	95	No s’ha pogut iniciar el servei	Kotlin
+local_training/LocalTrainingPanel.kt	112	Motor Local On-Device	Kotlin
+local_training/LocalTrainingPanel.kt	117	100% gratuït al mòbil · Pujada verificada a MyEarth per 0,00 €	Kotlin
+local_training/LocalTrainingPanel.kt	123	0,00 € LOCAL	Kotlin
+local_training/LocalTrainingPanel.kt	135	Seleccionades	Kotlin
+local_training/LocalTrainingPanel.kt	136	@1	Kotlin
+local_training/LocalTrainingPanel.kt	141	GPS EXIF	Kotlin
+local_training/LocalTrainingPanel.kt	142	@1	Kotlin
+local_training/LocalTrainingPanel.kt	147	RAM lliure	Kotlin
+local_training/LocalTrainingPanel.kt	148	@1M	Kotlin
+local_training/LocalTrainingPanel.kt	153	Motor 3D	Kotlin
+local_training/LocalTrainingPanel.kt	154	Vulkan	Kotlin
+local_training/LocalTrainingPanel.kt	154	C++ CPU	Kotlin
+local_training/LocalTrainingPanel.kt	173	Activa avisos de progrés en segon pla	Kotlin
+local_training/LocalTrainingPanel.kt	181	Fotogrametria & Orto	Kotlin
+local_training/LocalTrainingPanel.kt	182	3D Gaussian Splatting	Kotlin
+local_training/LocalTrainingPanel.kt	196	Productes a generar	Kotlin
+local_training/LocalTrainingPanel.kt	196	Tria 1 o més	Kotlin
+local_training/LocalTrainingPanel.kt	199	Núvol PLY	Kotlin
+local_training/LocalTrainingPanel.kt	200	Punts 3D + color	Kotlin
+local_training/LocalTrainingPanel.kt	207	Malla GLB	Kotlin
+local_training/LocalTrainingPanel.kt	208	3D + textura UV	Kotlin
+local_training/LocalTrainingPanel.kt	217	Ortofoto TIF	Kotlin
+local_training/LocalTrainingPanel.kt	218	GeoTIFF WGS84	Kotlin
+local_training/LocalTrainingPanel.kt	228	Elevació MDS	Kotlin
+local_training/LocalTrainingPanel.kt	229	Model superfície	Kotlin
+local_training/LocalTrainingPanel.kt	242	Tipus d’escena i geometria	Kotlin
+local_training/LocalTrainingPanel.kt	245	Aeri / Dron / Terreny	Kotlin
+local_training/LocalTrainingPanel.kt	246	Objecte / Façana 360°	Kotlin
+local_training/LocalTrainingPanel.kt	252	Perfil de qualitat	Kotlin
+local_training/LocalTrainingPanel.kt	280	Paràmetres avançats (resolució, densitat, GSD)	Kotlin
+local_training/LocalTrainingPanel.kt	302	Resolució màxima d’imatge	Kotlin
+local_training/LocalTrainingPanel.kt	302	@1 px	Kotlin
+local_training/LocalTrainingPanel.kt	305	@1 px	Kotlin
+local_training/LocalTrainingPanel.kt	309	Densitat del núvol MVS	Kotlin
+local_training/LocalTrainingPanel.kt	317	Atles de textura (.glb)	Kotlin
+local_training/LocalTrainingPanel.kt	317	@1 px	Kotlin
+local_training/LocalTrainingPanel.kt	320	@1px	Kotlin
+local_training/LocalTrainingPanel.kt	326	Automàtic	Kotlin
+local_training/LocalTrainingPanel.kt	326	@1 cm/px	Kotlin
+local_training/LocalTrainingPanel.kt	327	Resolució GSD Ortofoto / MDS	Kotlin
+local_training/LocalTrainingPanel.kt	329	Auto	Kotlin
+local_training/LocalTrainingPanel.kt	329	2 cm/px	Kotlin
+local_training/LocalTrainingPanel.kt	329	5 cm/px	Kotlin
+local_training/LocalTrainingPanel.kt	329	10 cm/px	Kotlin
+local_training/LocalTrainingPanel.kt	339	Selecciona com a mínim 3 fotografies a Revisió o Captura per iniciar la fotogrametria.	Kotlin
+local_training/LocalTrainingPanel.kt	374	Executa fotogrametria al mòbil (0 €)	Kotlin
+local_training/LocalTrainingPanel.kt	382	Entrenament 3D Gaussian Splatting	Kotlin
+local_training/LocalTrainingPanel.kt	383	GPU Vulkan	Kotlin
+local_training/LocalTrainingPanel.kt	383	Surfel 3DGS	Kotlin
+local_training/LocalTrainingPanel.kt	386	Calibra automàticament les càmeres amb RootSIFT + Bundle Adjustment i genera un model 3D Gaussian Splat (.ply) llest per al visor 3D i el globus de MosaicEarth.	Kotlin
+local_training/LocalTrainingPanel.kt	394	GPU Vulkan (Brush)	Kotlin
+local_training/LocalTrainingPanel.kt	395	Surfel Splat Ràpid	Kotlin
+local_training/LocalTrainingPanel.kt	402	Iteracions d’optimització	Kotlin
+local_training/LocalTrainingPanel.kt	402	@1	Kotlin
+local_training/LocalTrainingPanel.kt	405	@1 iter.	Kotlin
+local_training/LocalTrainingPanel.kt	409	Límit màxim de splats	Kotlin
+local_training/LocalTrainingPanel.kt	409	@1k	Kotlin
+local_training/LocalTrainingPanel.kt	412	@1k splats	Kotlin
+local_training/LocalTrainingPanel.kt	416	Resolució d’entrenament	Kotlin
+local_training/LocalTrainingPanel.kt	416	@1 px	Kotlin
+local_training/LocalTrainingPanel.kt	419	@1 px	Kotlin
+local_training/LocalTrainingPanel.kt	425	Selecciona com a mínim 3 fotografies (o extreu fotogrames d’un vídeo) per generar un Gaussian Splat.	Kotlin
+local_training/LocalTrainingPanel.kt	453	Genera Gaussian Splat al mòbil (0 €)	Kotlin
+local_training/LocalTrainingPanel.kt	461	*/*	Kotlin
+local_training/LocalTrainingPanel.kt	465	Entrena des d’un ZIP COLMAP / Nerfstudio	Kotlin
+local_training/LocalTrainingPanel.kt	482	EN CURS · @1%	Kotlin
+local_training/LocalTrainingPanel.kt	482	COMPLETAT	Kotlin
+local_training/LocalTrainingPanel.kt	482	ESTAT	Kotlin
+local_training/LocalTrainingPanel.kt	488	Cancel·la	Kotlin
+local_training/LocalTrainingPanel.kt	512	Obre Models per visualitzar o pujar gratis (0 €)	Kotlin
+local_training/LocalTrainingPanel.kt	521	desat	Kotlin
+local_training/LocalTrainingPanel.kt	530	BRUSH VULKAN GPU	Kotlin
+local_training/LocalTrainingPanel.kt	530	3DGS DESAT	Kotlin
+local_training/LocalTrainingPanel.kt	530	BRUSH 3DGS	Kotlin
+local_training/LocalTrainingPanel.kt	537	No s’ha pogut enviar la cancel·lació.	Kotlin
+local_training/LocalTrainingPanel.kt	539	Cancel·la	Kotlin
+local_training/LocalTrainingPanel.kt	553	@1 / @2 iteracions GPU	Kotlin
+local_training/LocalTrainingPanel.kt	569	Visualitza el Gaussian Splat generat	Kotlin
+photogrammetry/NativePhotogrammetry.kt	37	opencv_java4	Kotlin
+photogrammetry/NativePhotogrammetry.kt	38	mosaicearth_photogrammetry	Kotlin
+photogrammetry/NativePhotogrammetry.kt	83	ok	Kotlin
+photogrammetry/NativePhotogrammetry.kt	84	message	Kotlin
+photogrammetry/NativePhotogrammetry.kt	84		Kotlin
+photogrammetry/NativePhotogrammetry.kt	85	imagesTotal	Kotlin
+photogrammetry/NativePhotogrammetry.kt	86	imagesRegistered	Kotlin
+photogrammetry/NativePhotogrammetry.kt	87	sparsePoints	Kotlin
+photogrammetry/NativePhotogrammetry.kt	88	densePoints	Kotlin
+photogrammetry/NativePhotogrammetry.kt	89	meshTriangles	Kotlin
+photogrammetry/NativePhotogrammetry.kt	90	orthoWidth	Kotlin
+photogrammetry/NativePhotogrammetry.kt	91	orthoHeight	Kotlin
+photogrammetry/NativePhotogrammetry.kt	92	orthoGsdMetres	Kotlin
+photogrammetry/NativePhotogrammetry.kt	93	meanReprojError	Kotlin
+photogrammetry/NativePhotogrammetry.kt	94	scaleSource	Kotlin
+photogrammetry/NativePhotogrammetry.kt	94	none	Kotlin
+photogrammetry/NativePhotogrammetry.kt	95	georeferenced	Kotlin
+photogrammetry/NativePhotogrammetry.kt	96	refLat	Kotlin
+photogrammetry/NativePhotogrammetry.kt	97	refLon	Kotlin
+photogrammetry/NativePhotogrammetry.kt	98	refAlt	Kotlin
+photogrammetry/NativePhotogrammetry.kt	99	hasPointCloud	Kotlin
+photogrammetry/NativePhotogrammetry.kt	100	hasMeshGlb	Kotlin
+photogrammetry/NativePhotogrammetry.kt	101	hasOrthophoto	Kotlin
+photogrammetry/NativePhotogrammetry.kt	102	hasDsm	Kotlin
+photogrammetry/NativePhotogrammetry.kt	103	hasColmapDataset	Kotlin
+photogrammetry/NativePhotogrammetry.kt	104	hasGaussianSplat	Kotlin
+photogrammetry/PhotogrammetryModels.kt	18	Ràpid (Camp)	Kotlin
+photogrammetry/PhotogrammetryModels.kt	19	Equilibrat	Kotlin
+photogrammetry/PhotogrammetryModels.kt	20	Alta qualitat	Kotlin
+photogrammetry/PhotogrammetryModels.kt	24	Baixa	Kotlin
+photogrammetry/PhotogrammetryModels.kt	25	Mitjana	Kotlin
+photogrammetry/PhotogrammetryModels.kt	26	Alta	Kotlin
+photogrammetry/PhotogrammetryModels.kt	42	exportPointCloud	Kotlin
+photogrammetry/PhotogrammetryModels.kt	43	exportMesh	Kotlin
+photogrammetry/PhotogrammetryModels.kt	44	exportOrthophoto	Kotlin
+photogrammetry/PhotogrammetryModels.kt	45	exportDsm	Kotlin
+photogrammetry/PhotogrammetryModels.kt	46	aerialScene	Kotlin
+photogrammetry/PhotogrammetryModels.kt	47	quality	Kotlin
+photogrammetry/PhotogrammetryModels.kt	48	maxImageSize	Kotlin
+photogrammetry/PhotogrammetryModels.kt	49	pointDensity	Kotlin
+photogrammetry/PhotogrammetryModels.kt	50	meshTextureSize	Kotlin
+photogrammetry/PhotogrammetryModels.kt	51	orthophotoGsdCm	Kotlin
+photogrammetry/PhotogrammetryModels.kt	55	exportPointCloud	Kotlin
+photogrammetry/PhotogrammetryModels.kt	56	exportMesh	Kotlin
+photogrammetry/PhotogrammetryModels.kt	57	exportOrthophoto	Kotlin
+photogrammetry/PhotogrammetryModels.kt	58	exportDsm	Kotlin
+photogrammetry/PhotogrammetryModels.kt	59	aerialScene	Kotlin
+photogrammetry/PhotogrammetryModels.kt	60	quality	Kotlin
+photogrammetry/PhotogrammetryModels.kt	60	BALANCED	Kotlin
+photogrammetry/PhotogrammetryModels.kt	62	maxImageSize	Kotlin
+photogrammetry/PhotogrammetryModels.kt	63	pointDensity	Kotlin
+photogrammetry/PhotogrammetryModels.kt	63	MEDIUM	Kotlin
+photogrammetry/PhotogrammetryModels.kt	65	meshTextureSize	Kotlin
+photogrammetry/PhotogrammetryModels.kt	66	orthophotoGsdCm	Kotlin
+photogrammetry/PhotogrammetryModels.kt	78	iterations	Kotlin
+photogrammetry/PhotogrammetryModels.kt	79	maxSplats	Kotlin
+photogrammetry/PhotogrammetryModels.kt	80	maxResolution	Kotlin
+photogrammetry/PhotogrammetryModels.kt	81	preferVulkanTrainer	Kotlin
+photogrammetry/PhotogrammetryModels.kt	85	iterations	Kotlin
+photogrammetry/PhotogrammetryModels.kt	86	maxSplats	Kotlin
+photogrammetry/PhotogrammetryModels.kt	87	maxResolution	Kotlin
+photogrammetry/PhotogrammetryModels.kt	88	preferVulkanTrainer	Kotlin
+photogrammetry/PhotogrammetryModels.kt	104	photogrammetry/@1	Kotlin
+photogrammetry/PhotogrammetryModels.kt	110	status.json	Kotlin
+photogrammetry/PhotogrammetryModels.kt	112	id	Kotlin
+photogrammetry/PhotogrammetryModels.kt	112		Kotlin
+photogrammetry/PhotogrammetryModels.kt	113	mode	Kotlin
+photogrammetry/PhotogrammetryModels.kt	113	photogrammetry	Kotlin
+photogrammetry/PhotogrammetryModels.kt	114	stage	Kotlin
+photogrammetry/PhotogrammetryModels.kt	114		Kotlin
+photogrammetry/PhotogrammetryModels.kt	115	percent	Kotlin
+photogrammetry/PhotogrammetryModels.kt	116	active	Kotlin
+photogrammetry/PhotogrammetryModels.kt	117	updated	Kotlin
+photogrammetry/PhotogrammetryModels.kt	123	id	Kotlin
+photogrammetry/PhotogrammetryModels.kt	124	mode	Kotlin
+photogrammetry/PhotogrammetryModels.kt	125	stage	Kotlin
+photogrammetry/PhotogrammetryModels.kt	126	percent	Kotlin
+photogrammetry/PhotogrammetryModels.kt	127	active	Kotlin
+photogrammetry/PhotogrammetryModels.kt	128	updated	Kotlin
+photogrammetry/PhotogrammetryModels.kt	129	status.json	Kotlin
+photogrammetry/PhotogrammetryModels.kt	135	options.json	Kotlin
+photogrammetry/PhotogrammetryModels.kt	136	photogrammetry	Kotlin
+photogrammetry/PhotogrammetryModels.kt	136	Iniciant fotogrametria local…	Kotlin
+photogrammetry/PhotogrammetryModels.kt	140	project	Kotlin
+photogrammetry/PhotogrammetryModels.kt	141	run	Kotlin
+photogrammetry/PhotogrammetryModels.kt	142	mode	Kotlin
+photogrammetry/PhotogrammetryModels.kt	142	photogrammetry	Kotlin
+photogrammetry/PhotogrammetryModels.kt	150	gaussian_options.json	Kotlin
+photogrammetry/PhotogrammetryModels.kt	151	gaussian	Kotlin
+photogrammetry/PhotogrammetryModels.kt	151	Calibrant càmeres SfM per a Gaussian Splatting…	Kotlin
+photogrammetry/PhotogrammetryModels.kt	155	project	Kotlin
+photogrammetry/PhotogrammetryModels.kt	156	run	Kotlin
+photogrammetry/PhotogrammetryModels.kt	157	mode	Kotlin
+photogrammetry/PhotogrammetryModels.kt	157	gaussian	Kotlin
+photogrammetry/PhotogrammetryModels.kt	165	cancel	Kotlin
+photogrammetry/PhotogrammetryModels.kt	166	project	Kotlin
+photogrammetry/PhotogrammetryModels.kt	167	run	Kotlin
+photogrammetry/PhotogrammetryModels.kt	172	options.json	Kotlin
+photogrammetry/PhotogrammetryModels.kt	177	gaussian_options.json	Kotlin
+photogrammetry/PhotogrammetryService.kt	33	photogrammetry	Kotlin
+photogrammetry/PhotogrammetryService.kt	44	project	Kotlin
+photogrammetry/PhotogrammetryService.kt	45	run	Kotlin
+photogrammetry/PhotogrammetryService.kt	46	mode	Kotlin
+photogrammetry/PhotogrammetryService.kt	46	photogrammetry	Kotlin
+photogrammetry/PhotogrammetryService.kt	47	cancel	Kotlin
+photogrammetry/PhotogrammetryService.kt	61	Ja hi ha una reconstrucció local en curs.	Kotlin
+photogrammetry/PhotogrammetryService.kt	69	Preparant imatges…	Kotlin
+photogrammetry/PhotogrammetryService.kt	81	El motor natiu C++ OpenCV de fotogrametria no s’ha pogut carregar en aquest dispositiu.	Kotlin
+photogrammetry/PhotogrammetryService.kt	84	Projecte no trobat.	Kotlin
+photogrammetry/PhotogrammetryService.kt	86	Selecciona com a mínim 3 fotografies per iniciar la reconstrucció.	Kotlin
+photogrammetry/PhotogrammetryService.kt	88	gaussian	Kotlin
+photogrammetry/PhotogrammetryService.kt	95	Reconstrucció cancel·lada.	Kotlin
+photogrammetry/PhotogrammetryService.kt	98	Reconstrucció cancel·lada.	Kotlin
+photogrammetry/PhotogrammetryService.kt	99	Error durant la reconstrucció local.	Kotlin
+photogrammetry/PhotogrammetryService.kt	158	photogrammetry	Kotlin
+photogrammetry/PhotogrammetryService.kt	164	Reconstrucció cancel·lada.	Kotlin
+photogrammetry/PhotogrammetryService.kt	166	No s’han pogut orientar les imatges.	Kotlin
+photogrammetry/PhotogrammetryService.kt	176	EXIF_GPS	Kotlin
+photogrammetry/PhotogrammetryService.kt	188	point_cloud.ply	Kotlin
+photogrammetry/PhotogrammetryService.kt	189	ply	Kotlin
+photogrammetry/PhotogrammetryService.kt	189	pointcloud	Kotlin
+photogrammetry/PhotogrammetryService.kt	195	@1 · Núvol de punts (@2 pts)	Kotlin
+photogrammetry/PhotogrammetryService.kt	196	ply	Kotlin
+photogrammetry/PhotogrammetryService.kt	197	pointcloud	Kotlin
+photogrammetry/PhotogrammetryService.kt	203	Núvol PLY	Kotlin
+photogrammetry/PhotogrammetryService.kt	208	textured_mesh.glb	Kotlin
+photogrammetry/PhotogrammetryService.kt	209	glb	Kotlin
+photogrammetry/PhotogrammetryService.kt	209	mesh	Kotlin
+photogrammetry/PhotogrammetryService.kt	215	@1 · Malla 3D (@2 tris)	Kotlin
+photogrammetry/PhotogrammetryService.kt	216	glb	Kotlin
+photogrammetry/PhotogrammetryService.kt	217	mesh	Kotlin
+photogrammetry/PhotogrammetryService.kt	223	Malla 3D GLB	Kotlin
+photogrammetry/PhotogrammetryService.kt	228	orthophoto.tif	Kotlin
+photogrammetry/PhotogrammetryService.kt	229	orthophoto.preview.png	Kotlin
+photogrammetry/PhotogrammetryService.kt	230	tif	Kotlin
+photogrammetry/PhotogrammetryService.kt	230	orthophoto	Kotlin
+photogrammetry/PhotogrammetryService.kt	231	%.1f cm/px	Kotlin
+photogrammetry/PhotogrammetryService.kt	231	GeoTIFF	Kotlin
+photogrammetry/PhotogrammetryService.kt	237	@1 · Ortofoto (@2)	Kotlin
+photogrammetry/PhotogrammetryService.kt	238	tif	Kotlin
+photogrammetry/PhotogrammetryService.kt	239	orthophoto	Kotlin
+photogrammetry/PhotogrammetryService.kt	245	Ortofoto GeoTIFF	Kotlin
+photogrammetry/PhotogrammetryService.kt	250	dsm.tif	Kotlin
+photogrammetry/PhotogrammetryService.kt	251	dsm.preview.png	Kotlin
+photogrammetry/PhotogrammetryService.kt	252	tif	Kotlin
+photogrammetry/PhotogrammetryService.kt	252	dsm	Kotlin
+photogrammetry/PhotogrammetryService.kt	258	@1 · Model d’Elevació MDS	Kotlin
+photogrammetry/PhotogrammetryService.kt	259	tif	Kotlin
+photogrammetry/PhotogrammetryService.kt	260	dsm	Kotlin
+photogrammetry/PhotogrammetryService.kt	266	MDS GeoTIFF	Kotlin
+photogrammetry/PhotogrammetryService.kt	270	La reconstrucció ha finalitzat però no s’ha generat cap producte.	Kotlin
+photogrammetry/PhotogrammetryService.kt	274	photogrammetry	Kotlin
+photogrammetry/PhotogrammetryService.kt	275	Completat (@1/@2 càmeres): @3	Kotlin
+photogrammetry/PhotogrammetryService.kt	275	, 	Kotlin
+photogrammetry/PhotogrammetryService.kt	327	gaussian	Kotlin
+photogrammetry/PhotogrammetryService.kt	333	Reconstrucció cancel·lada.	Kotlin
+photogrammetry/PhotogrammetryService.kt	335	No s’han pogut calibrar les càmeres per a Gaussian Splatting.	Kotlin
+photogrammetry/PhotogrammetryService.kt	342	colmap_undistorted	Kotlin
+photogrammetry/PhotogrammetryService.kt	343	colmap_posed.zip	Kotlin
+photogrammetry/PhotogrammetryService.kt	362	gaussian	Kotlin
+photogrammetry/PhotogrammetryService.kt	363	Poses calibrades (@1/@2). Entrenant 3DGS amb GPU Vulkan…	Kotlin
+photogrammetry/PhotogrammetryService.kt	370	gaussian_splat.ply	Kotlin
+photogrammetry/PhotogrammetryService.kt	371	No s’ha pogut generar el model Gaussian Splat PLY.	Kotlin
+photogrammetry/PhotogrammetryService.kt	372	ply	Kotlin
+photogrammetry/PhotogrammetryService.kt	378	@1 · Gaussian Splat (@2 splats)	Kotlin
+photogrammetry/PhotogrammetryService.kt	379	ply	Kotlin
+photogrammetry/PhotogrammetryService.kt	380	gaussian	Kotlin
+photogrammetry/PhotogrammetryService.kt	389	gaussian	Kotlin
+photogrammetry/PhotogrammetryService.kt	390	Gaussian Splat generat localment (@1 splats).	Kotlin
+photogrammetry/PhotogrammetryService.kt	449		Kotlin
+photogrammetry/PhotogrammetryService.kt	512	photogrammetry	Kotlin
+photogrammetry/PhotogrammetryService.kt	513	Reconstrucció 3D local	Kotlin
+photogrammetry/PhotogrammetryService.kt	521	cancel	Kotlin
+photogrammetry/PhotogrammetryService.kt	522	project	Kotlin
+photogrammetry/PhotogrammetryService.kt	523	run	Kotlin
+photogrammetry/PhotogrammetryService.kt	526	gaussian	Kotlin
+photogrammetry/PhotogrammetryService.kt	526	Gaussian Splatting local	Kotlin
+photogrammetry/PhotogrammetryService.kt	526	Fotogrametria local	Kotlin
+photogrammetry/PhotogrammetryService.kt	527	photogrammetry	Kotlin
+photogrammetry/PhotogrammetryService.kt	530	@1 (@2%)	Kotlin
+photogrammetry/PhotogrammetryService.kt	533	Cancel·la	Kotlin
+projects/CaptureStorage.kt	28	originals	Kotlin
+projects/CaptureStorage.kt	29	frames	Kotlin
+projects/CaptureStorage.kt	30	models	Kotlin
+projects/CaptureStorage.kt	32	@1.pending.@2	Kotlin
+projects/CaptureStorage.kt	34	@1.pending.rtktrack.csv	Kotlin
+projects/CaptureStorage.kt	37	@1.@2	Kotlin
+projects/CaptureStorage.kt	40	@1.rtk.json	Kotlin
+projects/CaptureStorage.kt	43	@1.rtktrack.csv	Kotlin
+projects/CaptureStorage.kt	46	@1.jpg	Kotlin
+projects/CaptureStorage.kt	48	@1.@2	Kotlin
+projects/CaptureStorage.kt	50	@1.preview.png	Kotlin
+projects/CaptureStorage.kt	107	El fitxer de captura és buit.	Kotlin
+projects/CaptureStorage.kt	109	No s’ha pogut desar el fitxer.	Kotlin
+projects/CaptureStorage.kt	136		Kotlin
+projects/CaptureStorage.kt	137	video/	Kotlin
+projects/CaptureStorage.kt	137	mp4	Kotlin
+projects/CaptureStorage.kt	137	mov	Kotlin
+projects/CaptureStorage.kt	137	m4v	Kotlin
+projects/CaptureStorage.kt	137	3gp	Kotlin
+projects/CaptureStorage.kt	137	webm	Kotlin
+projects/CaptureStorage.kt	142	No s’ha pogut llegir el fitxer seleccionat.	Kotlin
+projects/CaptureStorage.kt	162	No s’ha pogut accedir a la carpeta o targeta SD.	Kotlin
+projects/CaptureStorage.kt	168	.	Kotlin
+projects/CaptureStorage.kt	168	trashed	Kotlin
+projects/CaptureStorage.kt	180	No s’han trobat fotografies (JPG/PNG/WEBP/HEIC) ni vídeos (MP4/MOV) a la carpeta seleccionada.	Kotlin
+projects/CaptureStorage.kt	193	No s’ha pogut importar cap fitxer vàlid de la carpeta.	Kotlin
+projects/CaptureStorage.kt	205	MANUALLY_PLACED	Kotlin
+projects/CaptureStorage.kt	205	RTK_GNSS	Kotlin
+projects/CaptureStorage.kt	213	RTK_GNSS	Kotlin
+projects/CaptureStorage.kt	213	EXIF_GPS	Kotlin
+projects/CaptureStorage.kt	233	.lrf	Kotlin
+projects/CaptureStorage.kt	233	.thm	Kotlin
+projects/CaptureStorage.kt	233	.srt	Kotlin
+projects/CaptureStorage.kt	234		Kotlin
+projects/CaptureStorage.kt	235	jpg	Kotlin
+projects/CaptureStorage.kt	235	jpeg	Kotlin
+projects/CaptureStorage.kt	235	png	Kotlin
+projects/CaptureStorage.kt	235	webp	Kotlin
+projects/CaptureStorage.kt	235	heic	Kotlin
+projects/CaptureStorage.kt	235	heif	Kotlin
+projects/CaptureStorage.kt	235	avif	Kotlin
+projects/CaptureStorage.kt	235	mp4	Kotlin
+projects/CaptureStorage.kt	235	mov	Kotlin
+projects/CaptureStorage.kt	235	m4v	Kotlin
+projects/CaptureStorage.kt	237	image/	Kotlin
+projects/CaptureStorage.kt	237	video/	Kotlin
+projects/CaptureStorage.kt	246	Format d’imatge no compatible. Usa JPG, PNG, WEBP o HEIC.	Kotlin
+projects/CaptureStorage.kt	249	conv-	Kotlin
+projects/CaptureStorage.kt	249	.jpg	Kotlin
+projects/CaptureStorage.kt	291	No s’ha pogut llegir la durada.	Kotlin
+projects/CaptureStorage.kt	293	Vídeo sense amplada.	Kotlin
+projects/CaptureStorage.kt	295	Vídeo sense alçada.	Kotlin
+projects/CaptureStorage.kt	298	Tria un interval més llarg per extreure fins a 600 fotogrames.	Kotlin
+projects/CaptureStorage.kt	309	@1:@2:@3	Kotlin
+projects/CaptureStorage.kt	311	@1.jpg	Kotlin
+projects/CaptureStorage.kt	322	frame-	Kotlin
+projects/CaptureStorage.kt	322	.pending	Kotlin
+projects/CaptureStorage.kt	334	@1.rtk.json	Kotlin
+projects/CaptureStorage.kt	340	@1.rtk.json	Kotlin
+projects/CaptureStorage.kt	402	Cal una fotografia JPEG.	Kotlin
+projects/CaptureStorage.kt	446	([+-]\\d+\\.\\d+)([+-]\\d+\\.\\d+)	Kotlin
+projects/Projects.kt	10	Mapeig aeri / Dron (SD)	Kotlin
+projects/Projects.kt	12	Importa les fotos des de la targeta SD o carpeta DCIM del dron amb un solapament del 70–80%.	Kotlin
+projects/Projects.kt	13	Revisa la nitidesa i verifica que les metadades GPS EXIF s’han detectat automàticament.	Kotlin
+projects/Projects.kt	14	Genera núvol de punts, malla 3D, ortofoto GeoTIFF i MDS localment (0 €) o al núvol.	Kotlin
+projects/Projects.kt	18	Terreny / Topografia	Kotlin
+projects/Projects.kt	20	Recorre la parcel·la o talús amb preses solapades mantenint l’horitzó o vista elevada.	Kotlin
+projects/Projects.kt	21	Afegeix una segona passada creuada o obliqua per reforçar la geometria i l’elevació.	Kotlin
+projects/Projects.kt	22	Processa en mode aeri/terreny per obtenir MDS i ortofoto georeferenciats.	Kotlin
+projects/Projects.kt	26	Objecte petit	Kotlin
+projects/Projects.kt	28	Enquadra l’objecte sencer i fes una volta completa.	Kotlin
+projects/Projects.kt	29	Repeteix la volta des d’una altra alçada.	Kotlin
+projects/Projects.kt	30	Fes passades curtes pels detalls i les zones ocultes.	Kotlin
+projects/Projects.kt	34	Escultura	Kotlin
+projects/Projects.kt	36	Fes una volta mantenint la base dins el quadre.	Kotlin
+projects/Projects.kt	37	Canvia d’alçada i inclou la part posterior.	Kotlin
+projects/Projects.kt	38	Afegeix preses obliqües de les cavitats i els volums.	Kotlin
+projects/Projects.kt	42	Monument	Kotlin
+projects/Projects.kt	44	Cobreix cada costat accessible amb preses solapades.	Kotlin
+projects/Projects.kt	45	Combina vistes generals, obliqües i de detall.	Kotlin
+projects/Projects.kt	46	Revisa les parts altes, la base i les zones tapades.	Kotlin
+projects/Projects.kt	50	Façana	Kotlin
+projects/Projects.kt	52	Mou-te lateralment amb solapament entre preses.	Kotlin
+projects/Projects.kt	53	Fes una passada obliqua en cada sentit.	Kotlin
+projects/Projects.kt	54	Alterna la distància i cobreix les parts altes i baixes.	Kotlin
+projects/Projects.kt	58	Edifici	Kotlin
+projects/Projects.kt	60	Cobreix les cares accessibles i travessa les cantonades.	Kotlin
+projects/Projects.kt	61	Repeteix des d’una distància diferent.	Kotlin
+projects/Projects.kt	62	Revisa el coronament i la connexió amb el terra.	Kotlin
+projects/Projects.kt	66	Carrer	Kotlin
+projects/Projects.kt	68	Fes una passada lenta amb vistes laterals solapades.	Kotlin
+projects/Projects.kt	69	Torna en sentit contrari i cobreix l’altre costat.	Kotlin
+projects/Projects.kt	70	Repeteix zones amb vehicles, persones, vidre o oclusions.	Kotlin
+projects/Projects.kt	74	Espai exterior	Kotlin
+projects/Projects.kt	76	Divideix l’espai en trams amb punts comuns.	Kotlin
+projects/Projects.kt	77	Fes passades creuades mantenint punts de referència.	Kotlin
+projects/Projects.kt	78	Revisa les zones amb poca textura o llum variable.	Kotlin
+projects/Projects.kt	82	Escena lliure	Kotlin
+projects/Projects.kt	84	Comença per les vistes generals solapades.	Kotlin
+projects/Projects.kt	85	Canvia de perspectiva mantenint zones comunes.	Kotlin
+projects/Projects.kt	86	Afegeix vistes complementàries dels buits.	Kotlin
+projects/Projects.kt	100		Kotlin
+projects/Projects.kt	101	LOCAL	Kotlin
+projects/Projects.kt	108	jpg	Kotlin
+projects/Projects.kt	108	mp4	Kotlin
+projects/Projects.kt	114	id	Kotlin
+projects/Projects.kt	115	projectId	Kotlin
+projects/Projects.kt	119	projectId	Kotlin
+projects/Projects.kt	151	id	Kotlin
+projects/Projects.kt	152	projectId	Kotlin
+projects/Projects.kt	156	projectId	Kotlin
+projects/Projects.kt	166	gaussian	Kotlin
+projects/Projects.kt	175	pointcloud	Kotlin
+projects/Projects.kt	175	NÚVOL DE PUNTS	Kotlin
+projects/Projects.kt	176	mesh	Kotlin
+projects/Projects.kt	176	MALLA 3D TEXTURITZADA	Kotlin
+projects/Projects.kt	177	orthophoto	Kotlin
+projects/Projects.kt	177	ORTOFOTO GEOTIFF	Kotlin
+projects/Projects.kt	178	dsm	Kotlin
+projects/Projects.kt	178	MDS ELEVACIÓ GEOTIFF	Kotlin
+projects/Projects.kt	179	3D GAUSSIAN SPLAT	Kotlin
+projects/Projects.kt	196	SELECT * FROM Project ORDER BY createdAt DESC	Kotlin
+projects/Projects.kt	200	\n        SELECT p.id AS projectId,\n               (SELECT COUNT(*) FROM CaptureMedia m WHERE m.projectId = p.id AND m.kind = 'PHOTO') AS photoCount,\n               (SELECT COUNT(*) FROM CaptureMedia m WHERE m.projectId = p.id AND m.kind = 'VIDEO') AS videoCount,\n               (SELECT COUNT(*) FROM CaptureMedia m WHERE m.projectId = p.id AND m.kind = 'PHOTO' AND m.gpsLatitude IS NOT NULL AND m.gpsLongitude IS NOT NULL) AS gpsCount,\n               (SELECT COUNT(*) FROM CaptureMedia m WHERE m.projectId = p.id AND m.kind = 'PHOTO' AND m.rtkFixQuality = 4) AS rtkFixCount,\n               (SELECT COUNT(*) FROM Model md WHERE md.projectId = p.id) AS modelCount,\n               (SELECT m2.id FROM CaptureMedia m2 WHERE m2.projectId = p.id AND m2.kind = 'PHOTO' ORDER BY m2.capturedAt ASC LIMIT 1) AS coverMediaId,\n               (SELECT m2.sourceVideoId FROM CaptureMedia m2 WHERE m2.projectId = p.id AND m2.kind = 'PHOTO' ORDER BY m2.capturedAt ASC LIMIT 1) AS coverSourceVideoId\n        FROM Project p\n        	Kotlin
+projects/Projects.kt	214	SELECT * FROM Project WHERE id = :id	Kotlin
+projects/Projects.kt	217	SELECT * FROM CaptureMedia WHERE projectId = :projectId ORDER BY capturedAt, id	Kotlin
+projects/Projects.kt	220	SELECT * FROM CaptureMedia WHERE projectId = :projectId	Kotlin
+projects/Projects.kt	223	SELECT * FROM CaptureMedia WHERE projectId = :projectId AND kind = 'PHOTO' AND selected ORDER BY capturedAt, id	Kotlin
+projects/Projects.kt	226	SELECT * FROM CaptureMedia WHERE id = :id	Kotlin
+projects/Projects.kt	229	SELECT * FROM Model WHERE projectId = :projectId AND (owner IS NULL OR owner = :owner) ORDER BY createdAt DESC	Kotlin
+projects/Projects.kt	232	SELECT * FROM Model WHERE projectId = :projectId	Kotlin
+projects/Projects.kt	247	UPDATE CaptureMedia SET selected = :selected WHERE id = :id AND kind = 'PHOTO'	Kotlin
+projects/Projects.kt	250	DELETE FROM CaptureMedia WHERE id = :id	Kotlin
+projects/Projects.kt	253	DELETE FROM Model WHERE id = :id	Kotlin
+projects/Projects.kt	256	DELETE FROM Project WHERE id = :id	Kotlin
+projects/Projects.kt	259	UPDATE Project SET description = :description, locationMode = :mode, latitude = :latitude, longitude = :longitude, horizontalAccuracy = :accuracy, locationTime = :time WHERE id = :id	Kotlin
+projects/Projects.kt	270	UPDATE Model SET cloudAssetId = :cloudAssetId, cloudProjectId = :cloudProjectId WHERE id = :modelId	Kotlin
+projects/Projects.kt	291	ALTER TABLE CaptureMedia ADD COLUMN gpsLatitude REAL	Kotlin
+projects/Projects.kt	292	ALTER TABLE CaptureMedia ADD COLUMN gpsLongitude REAL	Kotlin
+projects/Projects.kt	293	ALTER TABLE CaptureMedia ADD COLUMN gpsAltitude REAL	Kotlin
+projects/Projects.kt	294	ALTER TABLE CaptureMedia ADD COLUMN focalLength35mm INTEGER	Kotlin
+projects/Projects.kt	296	ALTER TABLE Model ADD COLUMN role TEXT NOT NULL DEFAULT 'gaussian'	Kotlin
+projects/Projects.kt	297	ALTER TABLE Model ADD COLUMN latitude REAL	Kotlin
+projects/Projects.kt	298	ALTER TABLE Model ADD COLUMN longitude REAL	Kotlin
+projects/Projects.kt	299	ALTER TABLE Model ADD COLUMN altitude REAL	Kotlin
+projects/Projects.kt	300	ALTER TABLE Model ADD COLUMN cloudAssetId TEXT	Kotlin
+projects/Projects.kt	301	ALTER TABLE Model ADD COLUMN cloudProjectId TEXT	Kotlin
+projects/Projects.kt	303	ALTER TABLE CloudJob ADD COLUMN checkoutUrl TEXT	Kotlin
+projects/Projects.kt	309	ALTER TABLE CaptureMedia ADD COLUMN gpsHorizontalAccuracy REAL	Kotlin
+projects/Projects.kt	310	ALTER TABLE CaptureMedia ADD COLUMN gpsVerticalAccuracy REAL	Kotlin
+projects/Projects.kt	311	ALTER TABLE CaptureMedia ADD COLUMN rtkFixQuality INTEGER	Kotlin
+quality/ReviewCaptures.kt	77	application/zip	Kotlin
+quality/ReviewCaptures.kt	82	Exportant dataset ODM (fotos + geo.txt + CSV)…	Kotlin
+quality/ReviewCaptures.kt	86	Dataset ODM exportat (@1 fotos + geo.txt + session_raw.csv).	Kotlin
+quality/ReviewCaptures.kt	102	Seleccionades	Kotlin
+quality/ReviewCaptures.kt	103	@1/@2	Kotlin
+quality/ReviewCaptures.kt	108	RTK FIX / GPS	Kotlin
+quality/ReviewCaptures.kt	108	Amb GPS EXIF	Kotlin
+quality/ReviewCaptures.kt	109	@1 / @2	Kotlin
+quality/ReviewCaptures.kt	109	@1	Kotlin
+quality/ReviewCaptures.kt	114	Borroses / Dup.	Kotlin
+quality/ReviewCaptures.kt	115	@1 / @2	Kotlin
+quality/ReviewCaptures.kt	139	Selecciona totes	Kotlin
+quality/ReviewCaptures.kt	153	@1 fotos borroses excloses.	Kotlin
+quality/ReviewCaptures.kt	153	Cap foto borrosa seleccionada.	Kotlin
+quality/ReviewCaptures.kt	160	Exclou borroses	Kotlin
+quality/ReviewCaptures.kt	174	@1 preses duplicades excloses.	Kotlin
+quality/ReviewCaptures.kt	174	Cap presa duplicada activa.	Kotlin
+quality/ReviewCaptures.kt	181	Exclou duplicades	Kotlin
+quality/ReviewCaptures.kt	197	@1 captures sense RTK FIX excloses.	Kotlin
+quality/ReviewCaptures.kt	197	Totes les actives tenen RTK FIX.	Kotlin
+quality/ReviewCaptures.kt	204	Només RTK FIX	Kotlin
+quality/ReviewCaptures.kt	211	[^A-Za-z0-9._ -]	Kotlin
+quality/ReviewCaptures.kt	211	_	Kotlin
+quality/ReviewCaptures.kt	211	captura	Kotlin
+quality/ReviewCaptures.kt	212	@1_ODM_RTK.zip	Kotlin
+quality/ReviewCaptures.kt	218	Exporta ODM (geo.txt)	Kotlin
+quality/ReviewCaptures.kt	227	Encara no hi ha cap captura en aquest projecte. Fes fotos/vídeo a «Captura» o importa una carpeta SD de dron.	Kotlin
+quality/ReviewCaptures.kt	234	Selecciona com a mínim 3 fotografies solapades (o extreu fotogrames d’un vídeo) per reconstruir en 3D.	Kotlin
+quality/ReviewCaptures.kt	267	Fotografia	Kotlin
+quality/ReviewCaptures.kt	267	Fotograma vídeo	Kotlin
+quality/ReviewCaptures.kt	272	P@1	Kotlin
+quality/ReviewCaptures.kt	276	%.1f MB	Kotlin
+quality/ReviewCaptures.kt	278	@1×@2 · @3	Kotlin
+quality/ReviewCaptures.kt	278	?	Kotlin
+quality/ReviewCaptures.kt	278	?	Kotlin
+quality/ReviewCaptures.kt	292	 ±%.1fcm	Kotlin
+quality/ReviewCaptures.kt	293	 ±%.0fcm	Kotlin
+quality/ReviewCaptures.kt	294	 ±%.1fm	Kotlin
+quality/ReviewCaptures.kt	297	@1@2	Kotlin
+quality/ReviewCaptures.kt	304	 %.1fm	Kotlin
+quality/ReviewCaptures.kt	306	%.5f, %.5f%s	Kotlin
+quality/ReviewCaptures.kt	315	Borrosa	Kotlin
+quality/ReviewCaptures.kt	322	Nítida (@1)	Kotlin
+quality/ReviewCaptures.kt	329	Similar	Kotlin
+quality/ReviewCaptures.kt	355	Elimina captura	Kotlin
+quality/ReviewCaptures.kt	378	Vídeo capturat / importat	Kotlin
+quality/ReviewCaptures.kt	380	%.1f MB	Kotlin
+quality/ReviewCaptures.kt	382	@1s · @2×@3 · @4	Kotlin
+quality/ReviewCaptures.kt	382	?	Kotlin
+quality/ReviewCaptures.kt	382	?	Kotlin
+quality/ReviewCaptures.kt	395	Extreu	Kotlin
+quality/ReviewCaptures.kt	408	Elimina vídeo	Kotlin
+quality/ReviewCaptures.kt	423	Extraient fotogrames nítids del vídeo…	Kotlin
+quality/ReviewCaptures.kt	425	@1 fotogrames extrets i seleccionats per al processament.	Kotlin
+quality/ReviewCaptures.kt	442	Previsualització de la captura	Kotlin
+quality/ReviewCaptures.kt	457	0.5 s (2 fps)	Kotlin
+quality/ReviewCaptures.kt	458	1.0 s	Kotlin
+quality/ReviewCaptures.kt	459	1.5 s	Kotlin
+quality/ReviewCaptures.kt	460	2.0 s	Kotlin
+quality/ReviewCaptures.kt	461	3.0 s	Kotlin
+quality/ReviewCaptures.kt	462	5.0 s	Kotlin
+quality/ReviewCaptures.kt	466	Extreu fotogrames per a 3D / 3DGS	Kotlin
+quality/ReviewCaptures.kt	470	Tria cada quant de temps extreure fotogrames (0.5 s–1.0 s recomanat per a òrbites ràpides o dron):	Kotlin
+quality/ReviewCaptures.kt	483	Resolució màxima del fotograma:	Kotlin
+quality/ReviewCaptures.kt	489	@1 px	Kotlin
+quality/ReviewCaptures.kt	497	Extreu fotogrames	Kotlin
+quality/ReviewCaptures.kt	500	Cancel·la	Kotlin
+rtk/BleRtkTransport.kt	34	00002902-0000-1000-8000-00805f9b34fb	Kotlin
+rtk/BleRtkTransport.kt	46	Nordic UART	Kotlin
+rtk/BleRtkTransport.kt	47	6e400001-b5a3-f393-e0a9-e50e24dcca9e	Kotlin
+rtk/BleRtkTransport.kt	48	6e400003-b5a3-f393-e0a9-e50e24dcca9e	Kotlin
+rtk/BleRtkTransport.kt	49	6e400002-b5a3-f393-e0a9-e50e24dcca9e	Kotlin
+rtk/BleRtkTransport.kt	53	u-blox SPS	Kotlin
+rtk/BleRtkTransport.kt	54	2456e1b9-26e2-8f83-e744-f34f01e9d701	Kotlin
+rtk/BleRtkTransport.kt	55	2456e1b9-26e2-8f83-e744-f34f01e9d703	Kotlin
+rtk/BleRtkTransport.kt	56	2456e1b9-26e2-8f83-e744-f34f01e9d703	Kotlin
+rtk/BleRtkTransport.kt	60	Microchip UART	Kotlin
+rtk/BleRtkTransport.kt	61	49535343-fe7d-4ae5-8fa9-9fafd205e455	Kotlin
+rtk/BleRtkTransport.kt	62	49535343-1e4d-4bd9-ba61-23c647249616	Kotlin
+rtk/BleRtkTransport.kt	63	49535343-8841-43f4-a8d4-ecbe34729bb3	Kotlin
+rtk/BleRtkTransport.kt	67	TI / HM-10 UART	Kotlin
+rtk/BleRtkTransport.kt	68	0000ffe0-0000-1000-8000-00805f9b34fb	Kotlin
+rtk/BleRtkTransport.kt	69	0000ffe1-0000-1000-8000-00805f9b34fb	Kotlin
+rtk/BleRtkTransport.kt	70	0000ffe1-0000-1000-8000-00805f9b34fb	Kotlin
+rtk/BleRtkTransport.kt	82	00001800	Kotlin
+rtk/BleRtkTransport.kt	82	00001801	Kotlin
+rtk/BleRtkTransport.kt	82	0000180a	Kotlin
+rtk/BleRtkTransport.kt	82	0000180f	Kotlin
+rtk/BleRtkTransport.kt	121	MissingPermission	Kotlin
+rtk/BleRtkTransport.kt	175	MissingPermission	Kotlin
+rtk/BleRtkTransport.kt	188	MissingPermission	Kotlin
+rtk/BleRtkTransport.kt	195	Cal permís Bluetooth per connectar el receptor BLE.	Kotlin
+rtk/BleRtkTransport.kt	198	Escaneja i selecciona un receptor GNSS BLE.	Kotlin
+rtk/BleRtkTransport.kt	200	Aquest dispositiu no té Bluetooth.	Kotlin
+rtk/BleRtkTransport.kt	201	Activa el Bluetooth del mòbil.	Kotlin
+rtk/BleRtkTransport.kt	205	Adreça BLE invàlida.	Kotlin
+rtk/BleRtkTransport.kt	224	Connexió BLE tancada (status=@1).	Kotlin
+rtk/BleRtkTransport.kt	239	No s'han pogut descobrir els serveis BLE (@1).	Kotlin
+rtk/BleRtkTransport.kt	244	El dispositiu no exposa cap servei sèrie UART BLE compatible.	Kotlin
+rtk/BleRtkTransport.kt	284	Deprecated in API 33	Kotlin
+rtk/BleRtkTransport.kt	285	DEPRECATION	Kotlin
+rtk/BleRtkTransport.kt	309	No s'ha pogut iniciar la connexió BLE.	Kotlin
+rtk/BleRtkTransport.kt	320	MissingPermission	Kotlin
+rtk/BleRtkTransport.kt	325	UNUSED_PARAMETER	Kotlin
+rtk/BleRtkTransport.kt	330	BLE · @1	Kotlin
+rtk/BleRtkTransport.kt	333	MissingPermission	Kotlin
+rtk/BleRtkTransport.kt	342	DEPRECATION	Kotlin
+rtk/BleRtkTransport.kt	344	DEPRECATION	Kotlin
+rtk/BleRtkTransport.kt	349	MissingPermission	Kotlin
+rtk/BleRtkTransport.kt	379	DEPRECATION	Kotlin
+rtk/BleRtkTransport.kt	381	DEPRECATION	Kotlin
+rtk/BleRtkTransport.kt	383	DEPRECATION	Kotlin
+rtk/BleRtkTransport.kt	408	DEPRECATION	Kotlin
+rtk/MockLocationRtkTransport.kt	72		Kotlin
+rtk/MockLocationRtkTransport.kt	85	MissingPermission	Kotlin
+rtk/MockLocationRtkTransport.kt	92	Cal permís d'ubicació precisa per llegir Mock Location / GPS extern.	Kotlin
+rtk/MockLocationRtkTransport.kt	94	Servei d'ubicació no disponible.	Kotlin
+rtk/MockLocationRtkTransport.kt	96	Activa la ubicació (GPS) al sistema Android.	Kotlin
+rtk/MockLocationRtkTransport.kt	121	Mock Location actiu	Kotlin
+rtk/MockLocationRtkTransport.kt	122	GPS intern (activa Mock Location a l'app del receptor)	Kotlin
+rtk/MockLocationRtkTransport.kt	126	satellites	Kotlin
+rtk/MockLocationRtkTransport.kt	126	satCount	Kotlin
+rtk/MockLocationRtkTransport.kt	126	sats	Kotlin
+rtk/MockLocationRtkTransport.kt	127	geoidSeparation	Kotlin
+rtk/MockLocationRtkTransport.kt	127	geoidHeight	Kotlin
+rtk/MockLocationRtkTransport.kt	127	undulation	Kotlin
+rtk/MockLocationRtkTransport.kt	128	orthometricAltitude	Kotlin
+rtk/MockLocationRtkTransport.kt	128	mslAltitude	Kotlin
+rtk/MockLocationRtkTransport.kt	129	verticalAccuracy	Kotlin
+rtk/MockLocationRtkTransport.kt	129	rms_v	Kotlin
+rtk/MockLocationRtkTransport.kt	151	Proveïdor d'ubicació desactivat.	Kotlin
+rtk/MockLocationRtkTransport.kt	155	Deprecated in API 29	Kotlin
+rtk/MockLocationRtkTransport.kt	165	DEPRECATION	Kotlin
+rtk/MockLocationRtkTransport.kt	168	Mock Location / Sistema Android	Kotlin
+rtk/MockLocationRtkTransport.kt	190	DEPRECATION	Kotlin
+rtk/MockLocationRtkTransport.kt	197	fixType	Kotlin
+rtk/MockLocationRtkTransport.kt	197	fixQuality	Kotlin
+rtk/MockLocationRtkTransport.kt	197	rtkStatus	Kotlin
+rtk/MockLocationRtkTransport.kt	197	gpsQuality	Kotlin
+rtk/MockLocationRtkTransport.kt	200	DEPRECATION	Kotlin
+rtk/MockLocationRtkTransport.kt	213	DEPRECATION	Kotlin
+rtk/MockLocationRtkTransport.kt	227	DEPRECATION	Kotlin
+rtk/NmeaParser.kt	46	GGA	Kotlin
+rtk/NmeaParser.kt	78	GST	Kotlin
+rtk/NmeaParser.kt	99	\\s+	Kotlin
+rtk/NmeaParser.kt	101	\\d{4}/\\d{2}/\\d{2}	Kotlin
+rtk/NmeaParser.kt	102	\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?	Kotlin
+rtk/NmeaParser.kt	130	:	Kotlin
+rtk/NmeaParser.kt	130		Kotlin
+rtk/NmeaParser.kt	147	N	Kotlin
+rtk/NmeaParser.kt	147	E	Kotlin
+rtk/NmeaParser.kt	148	S	Kotlin
+rtk/NmeaParser.kt	148	W	Kotlin
+rtk/NtripClient.kt	36	ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/	Kotlin
+rtk/NtripClient.kt	39		Kotlin
+rtk/NtripClient.kt	59	GET / HTTP/1.0\r\n	Kotlin
+rtk/NtripClient.kt	60	Host: 	Kotlin
+rtk/NtripClient.kt	60	\r\n	Kotlin
+rtk/NtripClient.kt	61	User-Agent: NTRIP MosaicEarthCapture/1.0\r\n	Kotlin
+rtk/NtripClient.kt	62	Accept: */*\r\n	Kotlin
+rtk/NtripClient.kt	63	Connection: close\r\n\r\n	Kotlin
+rtk/NtripClient.kt	75	GET /	Kotlin
+rtk/NtripClient.kt	75	 HTTP/1.0\r\n	Kotlin
+rtk/NtripClient.kt	76	Host: 	Kotlin
+rtk/NtripClient.kt	76	\r\n	Kotlin
+rtk/NtripClient.kt	77	User-Agent: NTRIP MosaicEarthCapture/1.0\r\n	Kotlin
+rtk/NtripClient.kt	78	Accept: */*\r\n	Kotlin
+rtk/NtripClient.kt	80	@1:@2	Kotlin
+rtk/NtripClient.kt	81	Authorization: Basic 	Kotlin
+rtk/NtripClient.kt	81	\r\n	Kotlin
+rtk/NtripClient.kt	83	\r\n	Kotlin
+rtk/NtripClient.kt	90	ICY 200	Kotlin
+rtk/NtripClient.kt	91	SOURCETABLE 200	Kotlin
+rtk/NtripClient.kt	92	HTTP/	Kotlin
+rtk/NtripClient.kt	92	 200	Kotlin
+rtk/NtripClient.kt	93	 401	Kotlin
+rtk/NtripClient.kt	93	UNAUTHORIZED	Kotlin
+rtk/NtripClient.kt	94	 404	Kotlin
+rtk/NtripClient.kt	94	NOT FOUND	Kotlin
+rtk/NtripClient.kt	107	STR;	Kotlin
+rtk/NtripClient.kt	117	0	Kotlin
+rtk/NtripClient.kt	118	1	Kotlin
+rtk/NtripClient.kt	118	true	Kotlin
+rtk/NtripClient.kt	153	HHmmss.SS	Kotlin
+rtk/NtripClient.kt	154	UTC	Kotlin
+rtk/NtripClient.kt	158	S	Kotlin
+rtk/NtripClient.kt	158	N	Kotlin
+rtk/NtripClient.kt	160	W	Kotlin
+rtk/NtripClient.kt	160	E	Kotlin
+rtk/NtripClient.kt	164	GPGGA,%s,%s,%s,%s,%s,1,12,0.8,%.3f,M,%.3f,M,,	Kotlin
+rtk/NtripClient.kt	176	$@1*@2\r\n	Kotlin
+rtk/NtripClient.kt	182	%02d%09.6f	Kotlin
+rtk/NtripClient.kt	182	%03d%09.6f	Kotlin
+rtk/NtripClient.kt	206	Introdueix l'adreça del servidor NTRIP.	Kotlin
+rtk/NtripClient.kt	221	ENDSOURCETABLE	Kotlin
+rtk/NtripClient.kt	238	Configura el servidor i mountpoint NTRIP.	Kotlin
+rtk/NtripClient.kt	245	Connectant NTRIP a @1:@2/@3…	Kotlin
+rtk/NtripClient.kt	260	NTRIP: usuari o contrasenya incorrectes (401).	Kotlin
+rtk/NtripClient.kt	261	NTRIP: mountpoint «@1» no trobat (404).	Kotlin
+rtk/NtripClient.kt	262	NTRIP: el servidor ha retornat Sourcetable (revisa el mountpoint).	Kotlin
+rtk/NtripClient.kt	263	NTRIP error: @1	Kotlin
+rtk/NtripClient.kt	276	Actiu · /@1 (0.0 KB RTCM3)	Kotlin
+rtk/NtripClient.kt	310	Actiu · /@1 (%.1f KB RTCM3)	Kotlin
+rtk/NtripClient.kt	334	Error NTRIP	Kotlin
+rtk/NtripClient.kt	334	Error NTRIP	Kotlin
+rtk/NtripClient.kt	335	@1 · Reintentant…	Kotlin
+rtk/NtripClient.kt	372	ICY 200	Kotlin
+rtk/NtripClient.kt	391	transfer-encoding	Kotlin
+rtk/NtripClient.kt	391	chunked	Kotlin
+rtk/OdmDatasetExporter.kt	30	EPSG:4326\n	Kotlin
+rtk/OdmDatasetExporter.kt	35	%s %.9f %.9f %.4f 0 0 0 %.4f %.4f\n	Kotlin
+rtk/OdmDatasetExporter.kt	48	filename,ant_lat,ant_lon,ant_h_ellip,ant_h_ortho,cam_lat,cam_lon,cam_alt,alt_mode,fix_quality,sigma_h_m,sigma_v_m,sats,qw,qx,qy,qz,yaw_deg,pitch_deg,roll_deg,lever_up_mm,lever_right_mm,lever_fwd_mm,captured_elapsed_ms,captured_wall_ms,focal_mm,focal_35mm\n	Kotlin
+rtk/OdmDatasetExporter.kt	54	%s,%.9f,%.9f,%.4f,%.4f,%.9f,%.9f,%.4f,%s,%d,%.4f,%.4f,%d,%.6f,%.6f,%.6f,%.6f,%.3f,%.3f,%.3f,%.1f,%.1f,%.1f,%d,%d,%s,%s\n	Kotlin
+rtk/OdmDatasetExporter.kt	80	%.3f	Kotlin
+rtk/OdmDatasetExporter.kt	80		Kotlin
+rtk/OdmDatasetExporter.kt	81		Kotlin
+rtk/OdmDatasetExporter.kt	98	No hi ha fotografies seleccionades per exportar.	Kotlin
+rtk/OdmDatasetExporter.kt	105	IMG_%04d.jpg	Kotlin
+rtk/OdmDatasetExporter.kt	144	geo.txt	Kotlin
+rtk/OdmDatasetExporter.kt	149	session_raw.csv	Kotlin
+rtk/OdmDatasetExporter.kt	153	mosaic_project.json	Kotlin
+rtk/OdmDatasetExporter.kt	155	title	Kotlin
+rtk/OdmDatasetExporter.kt	156	scene	Kotlin
+rtk/OdmDatasetExporter.kt	157	photos	Kotlin
+rtk/OdmDatasetExporter.kt	158	georeferenced	Kotlin
+rtk/OdmDatasetExporter.kt	159	rtkSamples	Kotlin
+rtk/RtkConfigDialog.kt	62	±%.1f cm H · ±%.1f cm V · %d sat · %.1f Hz	Kotlin
+rtk/RtkConfigDialog.kt	69	@1 · NTRIP @2	Kotlin
+rtk/RtkConfigDialog.kt	75	Configura un receptor GNSS RTK	Kotlin
+rtk/RtkConfigDialog.kt	76	Bluetooth SPP	Kotlin
+rtk/RtkConfigDialog.kt	77	Bluetooth BLE	Kotlin
+rtk/RtkConfigDialog.kt	78	USB-C OTG @ @1	Kotlin
+rtk/RtkConfigDialog.kt	79	Wi-Fi / TCP	Kotlin
+rtk/RtkConfigDialog.kt	80	Mock Location	Kotlin
+rtk/RtkConfigDialog.kt	82	@1 · @2	Kotlin
+rtk/RtkConfigDialog.kt	117	Receptor GNSS RTK	Kotlin
+rtk/RtkConfigDialog.kt	144	Configura	Kotlin
+rtk/RtkConfigDialog.kt	207		Kotlin
+rtk/RtkConfigDialog.kt	209	%.2f	Kotlin
+rtk/RtkConfigDialog.kt	279	Receptor GNSS RTK extern	Kotlin
+rtk/RtkConfigDialog.kt	289	Tanca	Kotlin
+rtk/RtkConfigDialog.kt	302	Estat Fix	Kotlin
+rtk/RtkConfigDialog.kt	308	Precisió H / V	Kotlin
+rtk/RtkConfigDialog.kt	310	%.1f / %.1f cm	Kotlin
+rtk/RtkConfigDialog.kt	311	—	Kotlin
+rtk/RtkConfigDialog.kt	319	 · @1 sat · @2	Kotlin
+rtk/RtkConfigDialog.kt	319	%.1f Hz	Kotlin
+rtk/RtkConfigDialog.kt	320		Kotlin
+rtk/RtkConfigDialog.kt	327	Connexió	Kotlin
+rtk/RtkConfigDialog.kt	328	NTRIP	Kotlin
+rtk/RtkConfigDialog.kt	329	Lever Arm	Kotlin
+rtk/RtkConfigDialog.kt	337	Tipus de connexió	Kotlin
+rtk/RtkConfigDialog.kt	377	Autoritza permís Bluetooth	Kotlin
+rtk/RtkConfigDialog.kt	385	Dispositius Bluetooth aparellats	Kotlin
+rtk/RtkConfigDialog.kt	392	Actualitza	Kotlin
+rtk/RtkConfigDialog.kt	397	No hi ha dispositius Bluetooth aparellats. Aparella el receptor GNSS als ajustos Bluetooth d’Android.	Kotlin
+rtk/RtkConfigDialog.kt	433	Autoritza escaneig Bluetooth LE	Kotlin
+rtk/RtkConfigDialog.kt	442	Escanejant BLE… (toca per aturar)	Kotlin
+rtk/RtkConfigDialog.kt	442	Escaneja receptors BLE propers	Kotlin
+rtk/RtkConfigDialog.kt	447	Seleccionat: @1 (@2)	Kotlin
+rtk/RtkConfigDialog.kt	449	Compatible amb Nordic UART, u-blox SPS, Reach RX i ponts BLE sèrie.	Kotlin
+rtk/RtkConfigDialog.kt	459	@1 · @2 dBm	Kotlin
+rtk/RtkConfigDialog.kt	477	Receptors USB-C OTG	Kotlin
+rtk/RtkConfigDialog.kt	484	Detecta USB-C	Kotlin
+rtk/RtkConfigDialog.kt	489	Connecta un receptor GNSS per cable USB-C OTG (CDC-ACM, u-blox ZED-F9P, CP210x, FTDI o CH340).	Kotlin
+rtk/RtkConfigDialog.kt	500	@1 · VID @2 PID @3	Kotlin
+rtk/RtkConfigDialog.kt	500	%04X	Kotlin
+rtk/RtkConfigDialog.kt	500	%04X	Kotlin
+rtk/RtkConfigDialog.kt	509	Autoritza accés USB a @1	Kotlin
+rtk/RtkConfigDialog.kt	515	Velocitat sèrie (Baud rate)	Kotlin
+rtk/RtkConfigDialog.kt	521	@1	Kotlin
+rtk/RtkConfigDialog.kt	532	IP o Host (NMEA / LLH)	Kotlin
+rtk/RtkConfigDialog.kt	533	192.168.4.1	Kotlin
+rtk/RtkConfigDialog.kt	540	Port	Kotlin
+rtk/RtkConfigDialog.kt	555	Autoritza ubicació precisa	Kotlin
+rtk/RtkConfigDialog.kt	559	Rep la posició RTK i frases NMEA d’apps externes via Mock Location d’Android (Trimble Mobile Manager, Leica Zeno Connect, Emlid Flow, SW Maps…).	Kotlin
+rtk/RtkConfigDialog.kt	582	Desconnecta receptor	Kotlin
+rtk/RtkConfigDialog.kt	582	Connecta receptor ara	Kotlin
+rtk/RtkConfigDialog.kt	590	Correccions diferencials RTCM3 directament al receptor (ideal per plaques u-blox ZED-F9P, LC29H o receptors per USB-C / Bluetooth sense client NTRIP intern).	Kotlin
+rtk/RtkConfigDialog.kt	600	Client NTRIP integrat	Kotlin
+rtk/RtkConfigDialog.kt	625	Servidor / Caster	Kotlin
+rtk/RtkConfigDialog.kt	626	ntrip.icgc.cat	Kotlin
+rtk/RtkConfigDialog.kt	633	Port	Kotlin
+rtk/RtkConfigDialog.kt	654	Cap mountpoint trobat al Sourcetable.	Kotlin
+rtk/RtkConfigDialog.kt	656	No s'ha pogut carregar el Sourcetable.	Kotlin
+rtk/RtkConfigDialog.kt	665	Carregant…	Kotlin
+rtk/RtkConfigDialog.kt	665	Cerca mountpoints	Kotlin
+rtk/RtkConfigDialog.kt	668	TLS	Kotlin
+rtk/RtkConfigDialog.kt	690	 · %.1f km	Kotlin
+rtk/RtkConfigDialog.kt	691	 · VRS	Kotlin
+rtk/RtkConfigDialog.kt	691		Kotlin
+rtk/RtkConfigDialog.kt	694	@1 · @2@3@4	Kotlin
+rtk/RtkConfigDialog.kt	694	RTCM	Kotlin
+rtk/RtkConfigDialog.kt	708	Mountpoint	Kotlin
+rtk/RtkConfigDialog.kt	716	Usuari	Kotlin
+rtk/RtkConfigDialog.kt	723	Contrasenya	Kotlin
+rtk/RtkConfigDialog.kt	734	Envia NMEA GGA periòdic (VRS)	Kotlin
+rtk/RtkConfigDialog.kt	740	Perfil de Lever Arm (antena ↔ lent càmera)	Kotlin
+rtk/RtkConfigDialog.kt	769	Elimina perfil	Kotlin
+rtk/RtkConfigDialog.kt	783	Alçada mm	Kotlin
+rtk/RtkConfigDialog.kt	790	Lat. mm	Kotlin
+rtk/RtkConfigDialog.kt	797	Prof. mm	Kotlin
+rtk/RtkConfigDialog.kt	807	Latència (ms)	Kotlin
+rtk/RtkConfigDialog.kt	814	Nom nou perfil	Kotlin
+rtk/RtkConfigDialog.kt	815	El meu mòbil	Kotlin
+rtk/RtkConfigDialog.kt	825	Perfil @1/@2 mm	Kotlin
+rtk/RtkConfigDialog.kt	828	custom_@1	Kotlin
+rtk/RtkConfigDialog.kt	836		Kotlin
+rtk/RtkConfigDialog.kt	839	Desa perfil	Kotlin
+rtk/RtkConfigDialog.kt	843	Cota vertical i disparador RTK	Kotlin
+rtk/RtkConfigDialog.kt	860	Pas auto (m)	Kotlin
+rtk/RtkConfigDialog.kt	869	Només amb FIX	Kotlin
+rtk/RtkConfigDialog.kt	891	Desa i tanca	Kotlin
+rtk/RtkLineSplitter.kt	19	$	Kotlin
+rtk/RtkLineSplitter.kt	52	rtk	Kotlin
+rtk/RtkLineSplitter.kt	52	gnss	Kotlin
+rtk/RtkLineSplitter.kt	52	gps	Kotlin
+rtk/RtkLineSplitter.kt	52	hax	Kotlin
+rtk/RtkLineSplitter.kt	52	kick	Kotlin
+rtk/RtkLineSplitter.kt	52	reach	Kotlin
+rtk/RtkLineSplitter.kt	52	emlid	Kotlin
+rtk/RtkLineSplitter.kt	52	trimble	Kotlin
+rtk/RtkLineSplitter.kt	53	leica	Kotlin
+rtk/RtkLineSplitter.kt	53	stonex	Kotlin
+rtk/RtkLineSplitter.kt	53	chc	Kotlin
+rtk/RtkLineSplitter.kt	53	south	Kotlin
+rtk/RtkLineSplitter.kt	53	hi-target	Kotlin
+rtk/RtkLineSplitter.kt	53	ardusimple	Kotlin
+rtk/RtkLineSplitter.kt	53	sparkfun	Kotlin
+rtk/RtkLineSplitter.kt	54	ublox	Kotlin
+rtk/RtkLineSplitter.kt	54	u-blox	Kotlin
+rtk/RtkLineSplitter.kt	54	geode	Kotlin
+rtk/RtkLineSplitter.kt	54	bad elf	Kotlin
+rtk/RtkLineSplitter.kt	54	arrow	Kotlin
+rtk/RtkLineSplitter.kt	54	eos	Kotlin
+rtk/RtkLineSplitter.kt	54	septentrio	Kotlin
+rtk/RtkLineSplitter.kt	55	comnav	Kotlin
+rtk/RtkLineSplitter.kt	55	tersus	Kotlin
+rtk/RtkLineSplitter.kt	55	singular	Kotlin
+rtk/RtkLineSplitter.kt	55	quectel	Kotlin
+rtk/RtkLineSplitter.kt	55	lc29h	Kotlin
+rtk/RtkLineSplitter.kt	55	f9p	Kotlin
+rtk/RtkLineSplitter.kt	55	nav	Kotlin
+rtk/RtkManager.kt	51	rtk_settings	Kotlin
+rtk/RtkManager.kt	106	MissingPermission	Kotlin
+rtk/RtkManager.kt	167	Perfil personalitzat	Kotlin
+rtk/RtkManager.kt	168	custom_	Kotlin
+rtk/RtkManager.kt	169	custom_@1	Kotlin
+rtk/RtkManager.kt	200	Connectant per Bluetooth a @1…	Kotlin
+rtk/RtkManager.kt	200	receptor aparellat	Kotlin
+rtk/RtkManager.kt	202	Connectant BLE a @1…	Kotlin
+rtk/RtkManager.kt	202	receptor BLE	Kotlin
+rtk/RtkManager.kt	203	Connectant per USB-C OTG…	Kotlin
+rtk/RtkManager.kt	205	Introdueix IP o host TCP	Kotlin
+rtk/RtkManager.kt	205	Connectant a @1:@2…	Kotlin
+rtk/RtkManager.kt	206	Escoltant Mock Location / GPS extern…	Kotlin
+rtk/RtkManager.kt	207	Desactivat	Kotlin
+rtk/RtkManager.kt	228	Error de connexió	Kotlin
+rtk/RtkManager.kt	228	Error de connexió	Kotlin
+rtk/RtkManager.kt	232	@1 · Reintentant…	Kotlin
+rtk/RtkManager.kt	242	Reconnectant al receptor GNSS…	Kotlin
+rtk/RtkManager.kt	260	Desconnectat	Kotlin
+rtk/RtkManager.kt	266	Desactivat	Kotlin
+rtk/RtkManager.kt	272	MissingPermission	Kotlin
+rtk/RtkManager.kt	275	Cal permís de Bluetooth per connectar el receptor GNSS.	Kotlin
+rtk/RtkManager.kt	277	Aquest dispositiu no té Bluetooth.	Kotlin
+rtk/RtkManager.kt	278	Activa el Bluetooth del mòbil.	Kotlin
+rtk/RtkManager.kt	281	Cap receptor Bluetooth seleccionat o aparellat.	Kotlin
+rtk/RtkManager.kt	301	BT SPP · @1	Kotlin
+rtk/RtkManager.kt	366	Introdueix la IP o host del receptor TCP.	Kotlin
+rtk/RtkManager.kt	386	TCP · @1:@2	Kotlin
+rtk/RtkManager.kt	435	Completa servidor i mountpoint NTRIP	Kotlin
+rtk/RtkManager.kt	435	Desactivat	Kotlin
+rtk/RtkManager.kt	486	MissingPermission	Kotlin
+rtk/RtkManager.kt	496	MissingPermission	Kotlin
+rtk/RtkManager.kt	503		Kotlin
+rtk/RtkManager.kt	507	MissingPermission	Kotlin
+rtk/RtkManager.kt	628	video_time_ms,elapsed_ms,wall_ms,ant_lat,ant_lon,ant_h_ellip,ant_h_ortho,geoid_sep,fix_quality,sats,hdop,sigma_h,sigma_v,qw,qx,qy,qz\n	Kotlin
+rtk/RtkManager.kt	655	%d,%d,%d,%.9f,%.9f,%.4f,%.4f,%.4f,%d,%d,%.2f,%.4f,%.4f,%.6f,%.6f,%.6f,%.6f\n	Kotlin
+rtk/RtkManager.kt	681	DEPRECATION	Kotlin
+rtk/RtkManager.kt	689	profile_id	Kotlin
+rtk/RtkManager.kt	695	profile_name	Kotlin
+rtk/RtkManager.kt	696	lever_up_mm	Kotlin
+rtk/RtkManager.kt	697	lever_right_mm	Kotlin
+rtk/RtkManager.kt	698	lever_fwd_mm	Kotlin
+rtk/RtkManager.kt	699	latency_ms	Kotlin
+rtk/RtkManager.kt	702	transport	Kotlin
+rtk/RtkManager.kt	705	alt_mode	Kotlin
+rtk/RtkManager.kt	708	ntrip_enabled	Kotlin
+rtk/RtkManager.kt	709	ntrip_host	Kotlin
+rtk/RtkManager.kt	709		Kotlin
+rtk/RtkManager.kt	709		Kotlin
+rtk/RtkManager.kt	710	ntrip_port	Kotlin
+rtk/RtkManager.kt	711	ntrip_mount	Kotlin
+rtk/RtkManager.kt	711		Kotlin
+rtk/RtkManager.kt	711		Kotlin
+rtk/RtkManager.kt	712	ntrip_user	Kotlin
+rtk/RtkManager.kt	712		Kotlin
+rtk/RtkManager.kt	712		Kotlin
+rtk/RtkManager.kt	713	ntrip_pass	Kotlin
+rtk/RtkManager.kt	713		Kotlin
+rtk/RtkManager.kt	713		Kotlin
+rtk/RtkManager.kt	714	ntrip_tls	Kotlin
+rtk/RtkManager.kt	715	ntrip_send_gga	Kotlin
+rtk/RtkManager.kt	719	bt_addr	Kotlin
+rtk/RtkManager.kt	719		Kotlin
+rtk/RtkManager.kt	719		Kotlin
+rtk/RtkManager.kt	720	bt_name	Kotlin
+rtk/RtkManager.kt	720		Kotlin
+rtk/RtkManager.kt	720		Kotlin
+rtk/RtkManager.kt	721	ble_addr	Kotlin
+rtk/RtkManager.kt	721		Kotlin
+rtk/RtkManager.kt	721		Kotlin
+rtk/RtkManager.kt	722	ble_name	Kotlin
+rtk/RtkManager.kt	722		Kotlin
+rtk/RtkManager.kt	722		Kotlin
+rtk/RtkManager.kt	723	usb_dev	Kotlin
+rtk/RtkManager.kt	723		Kotlin
+rtk/RtkManager.kt	723		Kotlin
+rtk/RtkManager.kt	724	usb_baud	Kotlin
+rtk/RtkManager.kt	725	tcp_host	Kotlin
+rtk/RtkManager.kt	725		Kotlin
+rtk/RtkManager.kt	725		Kotlin
+rtk/RtkManager.kt	726	tcp_port	Kotlin
+rtk/RtkManager.kt	730	dist_step_m	Kotlin
+rtk/RtkManager.kt	731	require_fix_auto	Kotlin
+rtk/RtkManager.kt	740	transport	Kotlin
+rtk/RtkManager.kt	741	bt_addr	Kotlin
+rtk/RtkManager.kt	742	bt_name	Kotlin
+rtk/RtkManager.kt	743	ble_addr	Kotlin
+rtk/RtkManager.kt	744	ble_name	Kotlin
+rtk/RtkManager.kt	745	usb_dev	Kotlin
+rtk/RtkManager.kt	746	usb_baud	Kotlin
+rtk/RtkManager.kt	747	tcp_host	Kotlin
+rtk/RtkManager.kt	748	tcp_port	Kotlin
+rtk/RtkManager.kt	749	profile_id	Kotlin
+rtk/RtkManager.kt	750	profile_name	Kotlin
+rtk/RtkManager.kt	751	lever_up_mm	Kotlin
+rtk/RtkManager.kt	752	lever_right_mm	Kotlin
+rtk/RtkManager.kt	753	lever_fwd_mm	Kotlin
+rtk/RtkManager.kt	754	latency_ms	Kotlin
+rtk/RtkManager.kt	755	saved_profiles_json	Kotlin
+rtk/RtkManager.kt	756	alt_mode	Kotlin
+rtk/RtkManager.kt	757	dist_step_m	Kotlin
+rtk/RtkManager.kt	758	require_fix_auto	Kotlin
+rtk/RtkManager.kt	759	ntrip_enabled	Kotlin
+rtk/RtkManager.kt	760	ntrip_host	Kotlin
+rtk/RtkManager.kt	761	ntrip_port	Kotlin
+rtk/RtkManager.kt	762	ntrip_mount	Kotlin
+rtk/RtkManager.kt	763	ntrip_user	Kotlin
+rtk/RtkManager.kt	764	ntrip_pass	Kotlin
+rtk/RtkManager.kt	765	ntrip_tls	Kotlin
+rtk/RtkManager.kt	766	ntrip_send_gga	Kotlin
+rtk/RtkManager.kt	771	saved_profiles_json	Kotlin
+rtk/RtkManager.kt	783	00001101-0000-1000-8000-00805F9B34FB	Kotlin
+rtk/RtkManager.kt	790	video_time_ms	Kotlin
+rtk/RtkManager.kt	827		Kotlin
+rtk/RtkMetadataWriter.kt	15	http://ns.adobe.com/xap/1.0/\u0000	Kotlin
+rtk/RtkMetadataWriter.kt	16	Exif\u0000\u0000	Kotlin
+rtk/RtkMetadataWriter.kt	20	N	Kotlin
+rtk/RtkMetadataWriter.kt	20	S	Kotlin
+rtk/RtkMetadataWriter.kt	21	E	Kotlin
+rtk/RtkMetadataWriter.kt	21	W	Kotlin
+rtk/RtkMetadataWriter.kt	28	@1/1000	Kotlin
+rtk/RtkMetadataWriter.kt	29	1	Kotlin
+rtk/RtkMetadataWriter.kt	29	0	Kotlin
+rtk/RtkMetadataWriter.kt	32	@1/1000	Kotlin
+rtk/RtkMetadataWriter.kt	35	@1/100	Kotlin
+rtk/RtkMetadataWriter.kt	38	yyyy:MM:dd	Kotlin
+rtk/RtkMetadataWriter.kt	38	UTC	Kotlin
+rtk/RtkMetadataWriter.kt	39	HH:mm:ss	Kotlin
+rtk/RtkMetadataWriter.kt	39	UTC	Kotlin
+rtk/RtkMetadataWriter.kt	46	@1.xmp.tmp	Kotlin
+rtk/RtkMetadataWriter.kt	52	No s'ha pogut actualitzar el paquet XMP de la fotografia.	Kotlin
+rtk/RtkMetadataWriter.kt	73	@1/1,@2/1,@3/100000	Kotlin
+rtk/RtkMetadataWriter.kt	84	%.9f	Kotlin
+rtk/RtkMetadataWriter.kt	85	%.9f	Kotlin
+rtk/RtkMetadataWriter.kt	86	%.4f	Kotlin
+rtk/RtkMetadataWriter.kt	87	%.4f	Kotlin
+rtk/RtkMetadataWriter.kt	88	%.4f	Kotlin
+rtk/RtkMetadataWriter.kt	89	%.4f	Kotlin
+rtk/RtkMetadataWriter.kt	90	%.2f	Kotlin
+rtk/RtkMetadataWriter.kt	91	%.2f	Kotlin
+rtk/RtkMetadataWriter.kt	92	%.2f	Kotlin
+rtk/RtkMetadataWriter.kt	95	"<?xpacket begin="""" id=""W5M0MpCehiHzreSzNTczkc9d""?>"	Kotlin
+rtk/RtkMetadataWriter.kt	96	"<x:xmpmeta xmlns:x=""adobe:ns:meta/"">"	Kotlin
+rtk/RtkMetadataWriter.kt	97	"<rdf:RDF xmlns:rdf=""http://www.w3.org/1999/02/22-rdf-syntax-ns#"">"	Kotlin
+rtk/RtkMetadataWriter.kt	98	"<rdf:Description rdf:about="""" "	Kotlin
+rtk/RtkMetadataWriter.kt	99	"xmlns:Camera=""http://pix4d.com/camera/1.0/"" "	Kotlin
+rtk/RtkMetadataWriter.kt	100	"xmlns:drone-dji=""http://www.dji.com/drone-dji/1.0/"" "	Kotlin
+rtk/RtkMetadataWriter.kt	101	"xmlns:mosaicearth=""https://mosaicearth.app/ns/rtk/1.0/"" "	Kotlin
+rtk/RtkMetadataWriter.kt	102	"Camera:GPSXYAccuracy=""$h@1"	Kotlin
+rtk/RtkMetadataWriter.kt	103	"Camera:GPSZAccuracy=""$v@1"	Kotlin
+rtk/RtkMetadataWriter.kt	104	"drone-dji:GpsLatitude=""$l@1"	Kotlin
+rtk/RtkMetadataWriter.kt	105	"drone-dji:GpsLongitude=""$l@1"	Kotlin
+rtk/RtkMetadataWriter.kt	106	"drone-dji:AbsoluteAltitude=""$a@1"	Kotlin
+rtk/RtkMetadataWriter.kt	107	"drone-dji:RtkFlag=""$r@1"	Kotlin
+rtk/RtkMetadataWriter.kt	108	"drone-dji:RtkStdLat=""$s@1"	Kotlin
+rtk/RtkMetadataWriter.kt	109	"drone-dji:RtkStdLon=""$s@1"	Kotlin
+rtk/RtkMetadataWriter.kt	110	"drone-dji:RtkStdHgt=""$v@1"	Kotlin
+rtk/RtkMetadataWriter.kt	111	"drone-dji:GimbalYawDegree=""$y@1"	Kotlin
+rtk/RtkMetadataWriter.kt	112	"drone-dji:GimbalPitchDegree=""$p@1"	Kotlin
+rtk/RtkMetadataWriter.kt	113	"drone-dji:GimbalRollDegree=""$r@1"	Kotlin
+rtk/RtkMetadataWriter.kt	114	"mosaicearth:FixQuality=""${@1"	Kotlin
+rtk/RtkMetadataWriter.kt	115	"mosaicearth:VerticalCrs=""${@1"	Kotlin
+rtk/RtkMetadataWriter.kt	116	"mosaicearth:LeverArmApplied=""${@1>"	Kotlin
+rtk/RtkMetadataWriter.kt	117	"</rdf:RDF></x:xmpmeta><?xpacket end=""w""?>"	Kotlin
+rtk/RtkMetadataWriter.kt	123	Not a valid JPEG buffer	Kotlin
+rtk/RtkMetadataWriter.kt	127	XMP payload exceeds APP1 segment limit	Kotlin
+rtk/RtkModels.kt	7	Sense fix GNSS	Kotlin
+rtk/RtkModels.kt	7	NO FIX	Kotlin
+rtk/RtkModels.kt	8	Autònom (SINGLE)	Kotlin
+rtk/RtkModels.kt	8	SINGLE	Kotlin
+rtk/RtkModels.kt	9	Diferencial (DGPS)	Kotlin
+rtk/RtkModels.kt	9	DGPS	Kotlin
+rtk/RtkModels.kt	10	PPS	Kotlin
+rtk/RtkModels.kt	10	PPS	Kotlin
+rtk/RtkModels.kt	11	RTK FIX (centimètric)	Kotlin
+rtk/RtkModels.kt	11	RTK FIX	Kotlin
+rtk/RtkModels.kt	12	RTK FLOAT	Kotlin
+rtk/RtkModels.kt	12	FLOAT	Kotlin
+rtk/RtkModels.kt	13	Estimat (DR)	Kotlin
+rtk/RtkModels.kt	13	ESTIMAT	Kotlin
+rtk/RtkModels.kt	34	El·lipsoidal (WGS84/ETRS89)	Kotlin
+rtk/RtkModels.kt	34	EPSG:4979	Kotlin
+rtk/RtkModels.kt	35	Ortomètrica (Geoide MSL)	Kotlin
+rtk/RtkModels.kt	35	UNKNOWN_MSL	Kotlin
+rtk/RtkModels.kt	39	Desactivat	Kotlin
+rtk/RtkModels.kt	39	Off	Kotlin
+rtk/RtkModels.kt	40	Bluetooth SPP	Kotlin
+rtk/RtkModels.kt	40	BT SPP	Kotlin
+rtk/RtkModels.kt	41	Bluetooth BLE	Kotlin
+rtk/RtkModels.kt	41	BT BLE	Kotlin
+rtk/RtkModels.kt	42	USB-C Serial	Kotlin
+rtk/RtkModels.kt	42	USB-C	Kotlin
+rtk/RtkModels.kt	43	Wi-Fi / TCP	Kotlin
+rtk/RtkModels.kt	43	TCP	Kotlin
+rtk/RtkModels.kt	44	Mock Location	Kotlin
+rtk/RtkModels.kt	44	Mock Loc	Kotlin
+rtk/RtkModels.kt	48	Desconnectat	Kotlin
+rtk/RtkModels.kt	49	Connectant…	Kotlin
+rtk/RtkModels.kt	50	Connectat	Kotlin
+rtk/RtkModels.kt	51	Error de connexió	Kotlin
+rtk/RtkModels.kt	55	Desactivat	Kotlin
+rtk/RtkModels.kt	56	Connectant…	Kotlin
+rtk/RtkModels.kt	57	Actiu	Kotlin
+rtk/RtkModels.kt	58	Error	Kotlin
+rtk/RtkModels.kt	63		Kotlin
+rtk/RtkModels.kt	65		Kotlin
+rtk/RtkModels.kt	66		Kotlin
+rtk/RtkModels.kt	67		Kotlin
+rtk/RtkModels.kt	122	id	Kotlin
+rtk/RtkModels.kt	123	name	Kotlin
+rtk/RtkModels.kt	124	antennaAboveLensMm	Kotlin
+rtk/RtkModels.kt	125	lensRightOfAntennaMm	Kotlin
+rtk/RtkModels.kt	126	lensForwardOfAntennaMm	Kotlin
+rtk/RtkModels.kt	127	latencyCompensationMs	Kotlin
+rtk/RtkModels.kt	132	compact_top_mount	Kotlin
+rtk/RtkModels.kt	133	Suport superior (135 / 35 mm)	Kotlin
+rtk/RtkModels.kt	140	survey_pole	Kotlin
+rtk/RtkModels.kt	141	Bastó topogràfic (350 / 40 mm)	Kotlin
+rtk/RtkModels.kt	148	antenna_only	Kotlin
+rtk/RtkModels.kt	149	Sense offset (0, 0, 0)	Kotlin
+rtk/RtkModels.kt	156	hax1_z60u_18mm	Kotlin
+rtk/RtkModels.kt	157	HaX 1 · Z60U (18 mm)	Kotlin
+rtk/RtkModels.kt	166	id	Kotlin
+rtk/RtkModels.kt	167	name	Kotlin
+rtk/RtkModels.kt	168	antennaAboveLensMm	Kotlin
+rtk/RtkModels.kt	169	lensRightOfAntennaMm	Kotlin
+rtk/RtkModels.kt	170	lensForwardOfAntennaMm	Kotlin
+rtk/RtkModels.kt	171	latencyCompensationMs	Kotlin
+rtk/RtkModels.kt	235	±%.1f cm	Kotlin
+rtk/RtkModels.kt	237	±%.0f cm	Kotlin
+rtk/RtkModels.kt	239	±%.2f m	Kotlin
+rtk/RtkModels.kt	241	@1 · @2	Kotlin
+rtk/RtkModels.kt	245	cameraLatitude	Kotlin
+rtk/RtkModels.kt	246	cameraLongitude	Kotlin
+rtk/RtkModels.kt	247	cameraAltitudeM	Kotlin
+rtk/RtkModels.kt	248	antennaLatitude	Kotlin
+rtk/RtkModels.kt	249	antennaLongitude	Kotlin
+rtk/RtkModels.kt	250	antennaEllipsoidalAltM	Kotlin
+rtk/RtkModels.kt	251	antennaOrthometricAltM	Kotlin
+rtk/RtkModels.kt	252	fixQuality	Kotlin
+rtk/RtkModels.kt	253	horzAccuracyM	Kotlin
+rtk/RtkModels.kt	254	vertAccuracyM	Kotlin
+rtk/RtkModels.kt	255	satellites	Kotlin
+rtk/RtkModels.kt	256	quatW	Kotlin
+rtk/RtkModels.kt	257	quatX	Kotlin
+rtk/RtkModels.kt	258	quatY	Kotlin
+rtk/RtkModels.kt	259	quatZ	Kotlin
+rtk/RtkModels.kt	260	yawDeg	Kotlin
+rtk/RtkModels.kt	261	pitchDeg	Kotlin
+rtk/RtkModels.kt	262	rollDeg	Kotlin
+rtk/RtkModels.kt	263	leverArmApplied	Kotlin
+rtk/RtkModels.kt	264	profileName	Kotlin
+rtk/RtkModels.kt	265	leverUpMm	Kotlin
+rtk/RtkModels.kt	266	leverRightMm	Kotlin
+rtk/RtkModels.kt	267	leverFwdMm	Kotlin
+rtk/RtkModels.kt	268	altitudeMode	Kotlin
+rtk/RtkModels.kt	269	capturedElapsedMs	Kotlin
+rtk/RtkModels.kt	270	capturedWallMs	Kotlin
+rtk/RtkModels.kt	275	cameraLatitude	Kotlin
+rtk/RtkModels.kt	276	cameraLongitude	Kotlin
+rtk/RtkModels.kt	277	cameraAltitudeM	Kotlin
+rtk/RtkModels.kt	278	antennaLatitude	Kotlin
+rtk/RtkModels.kt	279	antennaLongitude	Kotlin
+rtk/RtkModels.kt	280	antennaEllipsoidalAltM	Kotlin
+rtk/RtkModels.kt	281	antennaOrthometricAltM	Kotlin
+rtk/RtkModels.kt	282	fixQuality	Kotlin
+rtk/RtkModels.kt	283	horzAccuracyM	Kotlin
+rtk/RtkModels.kt	284	vertAccuracyM	Kotlin
+rtk/RtkModels.kt	285	satellites	Kotlin
+rtk/RtkModels.kt	286	quatW	Kotlin
+rtk/RtkModels.kt	287	quatX	Kotlin
+rtk/RtkModels.kt	288	quatY	Kotlin
+rtk/RtkModels.kt	289	quatZ	Kotlin
+rtk/RtkModels.kt	290	yawDeg	Kotlin
+rtk/RtkModels.kt	291	pitchDeg	Kotlin
+rtk/RtkModels.kt	292	rollDeg	Kotlin
+rtk/RtkModels.kt	293	leverArmApplied	Kotlin
+rtk/RtkModels.kt	294	profileName	Kotlin
+rtk/RtkModels.kt	294		Kotlin
+rtk/RtkModels.kt	295	leverUpMm	Kotlin
+rtk/RtkModels.kt	296	leverRightMm	Kotlin
+rtk/RtkModels.kt	297	leverFwdMm	Kotlin
+rtk/RtkModels.kt	299	altitudeMode	Kotlin
+rtk/RtkModels.kt	301	capturedElapsedMs	Kotlin
+rtk/RtkModels.kt	302	capturedWallMs	Kotlin
+rtk/RtkModels.kt	310		Kotlin
+rtk/RtkModels.kt	311		Kotlin
+rtk/RtkModels.kt	312		Kotlin
+rtk/RtkModels.kt	313		Kotlin
+rtk/RtkModels.kt	314		Kotlin
+rtk/RtkModels.kt	316		Kotlin
+rtk/RtkModels.kt	329	Desconnectat	Kotlin
+rtk/RtkModels.kt	335	Desactivat	Kotlin
+rtk/UsbSerialRtkTransport.kt	23	CDC-ACM	Kotlin
+rtk/UsbSerialRtkTransport.kt	24	CP210x	Kotlin
+rtk/UsbSerialRtkTransport.kt	25	FTDI	Kotlin
+rtk/UsbSerialRtkTransport.kt	26	CH340	Kotlin
+rtk/UsbSerialRtkTransport.kt	27	USB Serial	Kotlin
+rtk/UsbSerialRtkTransport.kt	137	 	Kotlin
+rtk/UsbSerialRtkTransport.kt	138	USB @1	Kotlin
+rtk/UsbSerialRtkTransport.kt	138	%04X:%04X	Kotlin
+rtk/UsbSerialRtkTransport.kt	169	@1.USB_RTK_PERMISSION.@2	Kotlin
+rtk/UsbSerialRtkTransport.kt	199	Aquest dispositiu no suporta USB Host OTG.	Kotlin
+rtk/UsbSerialRtkTransport.kt	205	Cap receptor GNSS USB-C OTG detectat.	Kotlin
+rtk/UsbSerialRtkTransport.kt	208	El dispositiu USB s'ha desconnectat.	Kotlin
+rtk/UsbSerialRtkTransport.kt	210	Cal autoritzar l'accés USB a «@1».	Kotlin
+rtk/UsbSerialRtkTransport.kt	214	No s'ha pogut obrir el port USB (@1).	Kotlin
+rtk/UsbSerialRtkTransport.kt	250	No s'han trobat endpoints sèrie USB (Bulk IN/OUT).	Kotlin
+rtk/UsbSerialRtkTransport.kt	252	No s'ha pogut reclamar la interfície USB sèrie.	Kotlin
+rtk/UsbSerialRtkTransport.kt	276	USB-C · @1 (@2 @ @3)	Kotlin
+rtk/UsbSerialRtkTransport.kt	300	Receptor USB-C desconnectat.	Kotlin
+ui/MosaicTheme.kt	191	Enrere	Kotlin
+ui/MosaicTheme.kt	210	M	Kotlin
+ui/MosaicTheme.kt	213	E	Kotlin
+ui/MosaicTheme.kt	224	MosaicEarth	Kotlin
+ui/MosaicTheme.kt	240	CAPTURE	Kotlin
+ui/MosaicTheme.kt	287	MyEarth	Kotlin
+viewer/ModelFiles.kt	15	ply	Kotlin
+viewer/ModelFiles.kt	15	splat	Kotlin
+viewer/ModelFiles.kt	15	spz	Kotlin
+viewer/ModelFiles.kt	16	ply	Kotlin
+viewer/ModelFiles.kt	16	splat	Kotlin
+viewer/ModelFiles.kt	16	spz	Kotlin
+viewer/ModelFiles.kt	16	glb	Kotlin
+viewer/ModelFiles.kt	16	tif	Kotlin
+viewer/ModelFiles.kt	16	tiff	Kotlin
+viewer/ModelFiles.kt	19	El fitxer supera el límit del visor o és buit.	Kotlin
+viewer/ModelFiles.kt	21	splat	Kotlin
+viewer/ModelFiles.kt	22	SPLAT truncat.	Kotlin
+viewer/ModelFiles.kt	25	ply	Kotlin
+viewer/ModelFiles.kt	26	spz	Kotlin
+viewer/ModelFiles.kt	29	Format Gaussian incompatible.	Kotlin
+viewer/ModelFiles.kt	31	El visor admet fins a @1 splats.	Kotlin
+viewer/ModelFiles.kt	38	El fitxer supera el límit de 512 MiB o és buit.	Kotlin
+viewer/ModelFiles.kt	41	splat	Kotlin
+viewer/ModelFiles.kt	41	spz	Kotlin
+viewer/ModelFiles.kt	41	ply	Kotlin
+viewer/ModelFiles.kt	41	gaussian	Kotlin
+viewer/ModelFiles.kt	43	ply	Kotlin
+viewer/ModelFiles.kt	45	glb	Kotlin
+viewer/ModelFiles.kt	47	tif	Kotlin
+viewer/ModelFiles.kt	47	tiff	Kotlin
+viewer/ModelFiles.kt	49	Format d’actiu no compatible: @1	Kotlin
+viewer/ModelFiles.kt	55	splat	Kotlin
+viewer/ModelFiles.kt	55	spz	Kotlin
+viewer/ModelFiles.kt	55	gaussian	Kotlin
+viewer/ModelFiles.kt	56	glb	Kotlin
+viewer/ModelFiles.kt	56	mesh	Kotlin
+viewer/ModelFiles.kt	57	tif	Kotlin
+viewer/ModelFiles.kt	57	tiff	Kotlin
+viewer/ModelFiles.kt	59	dsm	Kotlin
+viewer/ModelFiles.kt	59	mds	Kotlin
+viewer/ModelFiles.kt	59	dem	Kotlin
+viewer/ModelFiles.kt	59	elev	Kotlin
+viewer/ModelFiles.kt	59	dsm	Kotlin
+viewer/ModelFiles.kt	60	orthophoto	Kotlin
+viewer/ModelFiles.kt	62	ply	Kotlin
+viewer/ModelFiles.kt	63	ply	Kotlin
+viewer/ModelFiles.kt	64	gaussian	Kotlin
+viewer/ModelFiles.kt	64	pointcloud	Kotlin
+viewer/ModelFiles.kt	66	gaussian	Kotlin
+viewer/ModelFiles.kt	74	ply	Kotlin
+viewer/ModelFiles.kt	74	end_header	Kotlin
+viewer/ModelFiles.kt	75	format binary_little_endian 1.0	Kotlin
+viewer/ModelFiles.kt	76	Cal un PLY Gaussian binari little-endian.	Kotlin
+viewer/ModelFiles.kt	77	element vertex 	Kotlin
+viewer/ModelFiles.kt	78	element 	Kotlin
+viewer/ModelFiles.kt	79	El PLY ha de començar amb l’element vertex.	Kotlin
+viewer/ModelFiles.kt	81	element 	Kotlin
+viewer/ModelFiles.kt	81	end_header	Kotlin
+viewer/ModelFiles.kt	82	property 	Kotlin
+viewer/ModelFiles.kt	86	x	Kotlin
+viewer/ModelFiles.kt	86	y	Kotlin
+viewer/ModelFiles.kt	86	z	Kotlin
+viewer/ModelFiles.kt	86	opacity	Kotlin
+viewer/ModelFiles.kt	86	scale_0	Kotlin
+viewer/ModelFiles.kt	86	scale_1	Kotlin
+viewer/ModelFiles.kt	86	scale_2	Kotlin
+viewer/ModelFiles.kt	87	rot_0	Kotlin
+viewer/ModelFiles.kt	87	rot_1	Kotlin
+viewer/ModelFiles.kt	87	rot_2	Kotlin
+viewer/ModelFiles.kt	87	rot_3	Kotlin
+viewer/ModelFiles.kt	87	f_dc_0	Kotlin
+viewer/ModelFiles.kt	87	f_dc_1	Kotlin
+viewer/ModelFiles.kt	87	f_dc_2	Kotlin
+viewer/ModelFiles.kt	89	property float @1	Kotlin
+viewer/ModelFiles.kt	89	property float32 @1	Kotlin
+viewer/ModelFiles.kt	90	El PLY no conté els atributs Gaussian.	Kotlin
+viewer/ModelFiles.kt	92	element vertex 	Kotlin
+viewer/ModelFiles.kt	94	Dades PLY truncades o fora dels límits del visor.	Kotlin
+viewer/ModelFiles.kt	102	ply	Kotlin
+viewer/ModelFiles.kt	102	end_header	Kotlin
+viewer/ModelFiles.kt	102	Capçalera PLY invàlida.	Kotlin
+viewer/ModelFiles.kt	103	format binary_little_endian 1.0	Kotlin
+viewer/ModelFiles.kt	104	format ascii 1.0	Kotlin
+viewer/ModelFiles.kt	105	Format PLY no admès.	Kotlin
+viewer/ModelFiles.kt	106	element vertex 	Kotlin
+viewer/ModelFiles.kt	107	El PLY no conté cap element vertex.	Kotlin
+viewer/ModelFiles.kt	108	element 	Kotlin
+viewer/ModelFiles.kt	108	end_header	Kotlin
+viewer/ModelFiles.kt	109	property 	Kotlin
+viewer/ModelFiles.kt	110	\\s+	Kotlin
+viewer/ModelFiles.kt	111	x	Kotlin
+viewer/ModelFiles.kt	111	y	Kotlin
+viewer/ModelFiles.kt	111	z	Kotlin
+viewer/ModelFiles.kt	111	El PLY no conté coordenades x/y/z.	Kotlin
+viewer/ModelFiles.kt	112	element vertex 	Kotlin
+viewer/ModelFiles.kt	113	Nombre de punts PLY fora dels límits.	Kotlin
+viewer/ModelFiles.kt	116	Dades PLY binàries truncades.	Kotlin
+viewer/ModelFiles.kt	125	Capçalera PLY invàlida.	Kotlin
+viewer/ModelFiles.kt	127	\nend_header\n	Kotlin
+viewer/ModelFiles.kt	127	\nend_header\r\n	Kotlin
+viewer/ModelFiles.kt	134	float	Kotlin
+viewer/ModelFiles.kt	134	float32	Kotlin
+viewer/ModelFiles.kt	134	double	Kotlin
+viewer/ModelFiles.kt	134	float64	Kotlin
+viewer/ModelFiles.kt	135	char	Kotlin
+viewer/ModelFiles.kt	135	uchar	Kotlin
+viewer/ModelFiles.kt	135	int8	Kotlin
+viewer/ModelFiles.kt	135	uint8	Kotlin
+viewer/ModelFiles.kt	135	short	Kotlin
+viewer/ModelFiles.kt	135	ushort	Kotlin
+viewer/ModelFiles.kt	136	int16	Kotlin
+viewer/ModelFiles.kt	136	uint16	Kotlin
+viewer/ModelFiles.kt	136	int	Kotlin
+viewer/ModelFiles.kt	136	uint	Kotlin
+viewer/ModelFiles.kt	136	int32	Kotlin
+viewer/ModelFiles.kt	136	uint32	Kotlin
+viewer/ModelFiles.kt	139	\\s+	Kotlin
+viewer/ModelFiles.kt	140	Propietat PLY incompatible.	Kotlin
+viewer/ModelFiles.kt	146	Fitxer GLB massa curt.	Kotlin
+viewer/ModelFiles.kt	151	GLB truncat.	Kotlin
+viewer/ModelFiles.kt	158	Cal una malla glTF 2.0 binària (.glb).	Kotlin
+viewer/ModelFiles.kt	159	Longitud GLB invàlida o truncada.	Kotlin
+viewer/ModelFiles.kt	164	Fitxer GeoTIFF massa curt.	Kotlin
+viewer/ModelFiles.kt	169	GeoTIFF truncat.	Kotlin
+viewer/ModelFiles.kt	178	Capçalera GeoTIFF / TIFF invàlida.	Kotlin
+viewer/ModelFiles.kt	187	SPZ truncat.	Kotlin
+viewer/ModelFiles.kt	191	Cal un SPZ v2 (gzip).	Kotlin
+viewer/ModelFiles.kt	194	SPZ fora dels límits del visor.	Kotlin
+viewer/ModelFiles.kt	200	SPZ truncat.	Kotlin
+viewer/ModelFiles.kt	203	Dades SPZ més llargues del que indica la capçalera.	Kotlin
+viewer/ModelFiles.kt	215	S’ha superat el límit del fitxer.	Kotlin
+viewer/ModelViewer.kt	42	appassets.androidplatform.net	Kotlin
+viewer/ModelViewer.kt	85	Models	Kotlin
+viewer/ModelViewer.kt	91	A MYEARTH	Kotlin
+viewer/ModelViewer.kt	105	%.2f MiB	Kotlin
+viewer/ModelViewer.kt	107	 · WGS84 %.5f, %.5f	Kotlin
+viewer/ModelViewer.kt	108		Kotlin
+viewer/ModelViewer.kt	110	@1 · @2@3	Kotlin
+viewer/ModelViewer.kt	120	No s’ha trobat el fitxer local de l’actiu a l’emmagatzematge del dispositiu.	Kotlin
+viewer/ModelViewer.kt	128	El procés gràfic del visor s’ha aturat per límit de memòria. Pots exportar el fitxer o pujar-lo gratuïtament a MosaicEarth MyEarth.	Kotlin
+viewer/ModelViewer.kt	149	glb	Kotlin
+viewer/ModelViewer.kt	149	model/gltf-binary	Kotlin
+viewer/ModelViewer.kt	150	tif	Kotlin
+viewer/ModelViewer.kt	150	tiff	Kotlin
+viewer/ModelViewer.kt	150	image/tiff	Kotlin
+viewer/ModelViewer.kt	151	application/octet-stream	Kotlin
+viewer/ModelViewer.kt	154	/assets/	Kotlin
+viewer/ModelViewer.kt	155	/model/	Kotlin
+viewer/ModelViewer.kt	157	scene.@1	Kotlin
+viewer/ModelViewer.kt	162	OK	Kotlin
+viewer/ModelViewer.kt	164	Content-Length	Kotlin
+viewer/ModelViewer.kt	165	Cache-Control	Kotlin
+viewer/ModelViewer.kt	165	no-store	Kotlin
+viewer/ModelViewer.kt	166	Access-Control-Allow-Origin	Kotlin
+viewer/ModelViewer.kt	166	https://@1	Kotlin
+viewer/ModelViewer.kt	170	preview.png	Kotlin
+viewer/ModelViewer.kt	172	image/png	Kotlin
+viewer/ModelViewer.kt	175	OK	Kotlin
+viewer/ModelViewer.kt	177	Content-Length	Kotlin
+viewer/ModelViewer.kt	178	Cache-Control	Kotlin
+viewer/ModelViewer.kt	178	no-store	Kotlin
+viewer/ModelViewer.kt	179	Access-Control-Allow-Origin	Kotlin
+viewer/ModelViewer.kt	179	https://@1	Kotlin
+viewer/ModelViewer.kt	188	https://@1/assets/viewer/index.html	Kotlin
+viewer/ModelViewer.kt	189	?format=@1&role=@2	Kotlin
+viewer/ModelViewer.kt	196	#090F0B	Kotlin
+viewer/ModelViewer.kt	209	MosaicViewer	Kotlin
+viewer/ModelViewer.kt	209	@1 @ @2:@3	Kotlin
+viewer/ModelViewer.kt	223	blob	Kotlin
+viewer/ModelViewer.kt	223	data	Kotlin
+viewer/ModelViewer.kt	227	/assets/viewer/index.html	Kotlin
+viewer/ModelViewer.kt	228	/assets/viewer/bundle.js	Kotlin
+viewer/ModelViewer.kt	229	/model/scene.@1	Kotlin
+viewer/ModelViewer.kt	230	/model/preview.png	Kotlin
+viewer/ModelViewer.kt	232	https	Kotlin
+viewer/ModelViewer.kt	235	text/plain	Kotlin
+viewer/ModelViewer.kt	235	UTF-8	Kotlin
+viewer/ModelViewer.kt	235	Not Found	Kotlin
+viewer/ModelViewer.kt	264	about:blank	Kotlin
+viewer/ModelViewer.kt	289	Actualitza MyEarth	Kotlin
+viewer/ModelViewer.kt	289	Puja a MyEarth (0 €)	Kotlin
+viewer/ModelViewer.kt	302	Exporta	Kotlin
+viewer/ModelViewer.kt	310	Comparteix	Kotlin
+viewer/ModelViewer.kt	316	SetJavaScriptEnabled	Kotlin
+app/src/main/cpp/core/ba.cpp	16	"""internal.hpp"""	JNI/C++
+app/src/main/cpp/core/ba.cpp	346	"""PARALLAX_DEBUG"""	JNI/C++
+app/src/main/cpp/core/ba.cpp	347	"""BA poses=%d intr=%zu points=%d obs=%zu cost %.4g -> %.4g accepted=%d lambda=%.2g\n"""	JNI/C++
+app/src/main/cpp/core/core.hpp	77	"""none"""	JNI/C++
+app/src/main/cpp/core/dense.cpp	20	"""internal.hpp"""	JNI/C++
+app/src/main/cpp/core/dense.cpp	90	"""PARALLAX_DEBUG"""	JNI/C++
+app/src/main/cpp/core/dense.cpp	91	"""pair %d-%d %s%s B=%.4f f=%.1f minD=%d numD=%d d2=%.1f d98=%.1f\n"""	JNI/C++
+app/src/main/cpp/core/dense.cpp	92	"""V"""	JNI/C++
+app/src/main/cpp/core/dense.cpp	92	"""H"""	JNI/C++
+app/src/main/cpp/core/dense.cpp	92	""" flip"""	JNI/C++
+app/src/main/cpp/core/dense.cpp	92	""""""	JNI/C++
+app/src/main/cpp/core/dense.cpp	155	"""PARALLAX_DEBUG"""	JNI/C++
+app/src/main/cpp/core/dense.cpp	165	"""  check %d-%d %s%s n=%zu medRel=%.4f\n"""	JNI/C++
+app/src/main/cpp/core/dense.cpp	165	"""V"""	JNI/C++
+app/src/main/cpp/core/dense.cpp	165	"""H"""	JNI/C++
+app/src/main/cpp/core/dense.cpp	165	""" flip"""	JNI/C++
+app/src/main/cpp/core/dense.cpp	165	""""""	JNI/C++
+app/src/main/cpp/core/dense.cpp	210	"""Dense matching"""	JNI/C++
+app/src/main/cpp/core/dense.cpp	267	"""PARALLAX_DEBUG"""	JNI/C++
+app/src/main/cpp/core/dense.cpp	275	"""  xcheck ref %d: both=%d rel p10=%.4f p50=%.4f p90=%.4f\n"""	JNI/C++
+app/src/main/cpp/core/dense.cpp	289	"""PARALLAX_DEBUG"""	JNI/C++
+app/src/main/cpp/core/dense.cpp	290	"""ref %d: maps %zu valid %d/%d final %d\n"""	JNI/C++
+app/src/main/cpp/core/features.cpp	14	"""internal.hpp"""	JNI/C++
+app/src/main/cpp/core/geomatics.cpp	21	"""internal.hpp"""	JNI/C++
+app/src/main/cpp/core/geomatics.cpp	279	"""gps origin from """	JNI/C++
+app/src/main/cpp/core/geomatics.cpp	279	""" images (insufficient for 3D Umeyama)\n"""	JNI/C++
+app/src/main/cpp/core/geomatics.cpp	301	"""gps baseline below 1.2 m; keeping GPS origin with visual/gravity frame\n"""	JNI/C++
+app/src/main/cpp/core/geomatics.cpp	391	"""gps Umeyama ENU aligned ("""	JNI/C++
+app/src/main/cpp/core/geomatics.cpp	391	""" cameras, scale="""	JNI/C++
+app/src/main/cpp/core/geomatics.cpp	391	""", RMSE="""	JNI/C++
+app/src/main/cpp/core/geomatics.cpp	391	""" m)\n"""	JNI/C++
+app/src/main/cpp/core/geomatics.cpp	453	"""Generating DSM elevation model"""	JNI/C++
+app/src/main/cpp/core/geomatics.cpp	571	"""-9999"""	JNI/C++
+app/src/main/cpp/core/geomatics.cpp	574	"""/dsm.tif"""	JNI/C++
+app/src/main/cpp/core/geomatics.cpp	619	"""/dsm.preview.png"""	JNI/C++
+app/src/main/cpp/core/geomatics.cpp	624	"""Projecting true orthophoto"""	JNI/C++
+app/src/main/cpp/core/geomatics.cpp	753	"""/orthophoto.tif"""	JNI/C++
+app/src/main/cpp/core/geomatics.cpp	764	"""/orthophoto.preview.png"""	JNI/C++
+app/src/main/cpp/core/geomatics.cpp	767	"""GeoTIFF products complete"""	JNI/C++
+app/src/main/cpp/core/geomatics.cpp	779	"""/images"""	JNI/C++
+app/src/main/cpp/core/geomatics.cpp	780	"""/sparse/0"""	JNI/C++
+app/src/main/cpp/core/geomatics.cpp	790	"""/cameras.txt"""	JNI/C++
+app/src/main/cpp/core/geomatics.cpp	791	"""# Camera list with one line of data per camera:\n"""	JNI/C++
+app/src/main/cpp/core/geomatics.cpp	792	"""#   CAMERA_ID, MODEL, WIDTH, HEIGHT, PARAMS[]\n"""	JNI/C++
+app/src/main/cpp/core/geomatics.cpp	807	"""%zu PINHOLE %d %d %.10g %.10g %.10g %.10g\n"""	JNI/C++
+app/src/main/cpp/core/geomatics.cpp	817	"""/images.txt"""	JNI/C++
+app/src/main/cpp/core/geomatics.cpp	818	"""# Image list with two lines of data per image:\n"""	JNI/C++
+app/src/main/cpp/core/geomatics.cpp	819	"""#   IMAGE_ID, QW, QX, QY, QZ, TX, TY, TZ, CAMERA_ID, NAME\n"""	JNI/C++
+app/src/main/cpp/core/geomatics.cpp	820	"""#   POINTS2D[] as (X, Y, POINT3D_ID)\n"""	JNI/C++
+app/src/main/cpp/core/geomatics.cpp	828	"""Preparing calibrated COLMAP dataset"""	JNI/C++
+app/src/main/cpp/core/geomatics.cpp	847	"""frame_%04zu.jpg"""	JNI/C++
+app/src/main/cpp/core/geomatics.cpp	848	"""/"""	JNI/C++
+app/src/main/cpp/core/geomatics.cpp	853	"""%zu %.12g %.12g %.12g %.12g %.12g %.12g %.12g %d %s\n"""	JNI/C++
+app/src/main/cpp/core/geomatics.cpp	867	"""%s%.3f %.3f %d"""	JNI/C++
+app/src/main/cpp/core/geomatics.cpp	867	""" """	JNI/C++
+app/src/main/cpp/core/geomatics.cpp	867	""""""	JNI/C++
+app/src/main/cpp/core/geomatics.cpp	871	"""\n"""	JNI/C++
+app/src/main/cpp/core/geomatics.cpp	875	"""/points3D.txt"""	JNI/C++
+app/src/main/cpp/core/geomatics.cpp	876	"""# 3D point list with one line of data per point:\n"""	JNI/C++
+app/src/main/cpp/core/geomatics.cpp	877	"""#   POINT3D_ID, X, Y, Z, R, G, B, ERROR, TRACK[] as (IMAGE_ID, POINT2D_IDX)\n"""	JNI/C++
+app/src/main/cpp/core/geomatics.cpp	885	"""%d %.9g %.9g %.9g %d %d %d %.4f"""	JNI/C++
+app/src/main/cpp/core/geomatics.cpp	891	""" """	JNI/C++
+app/src/main/cpp/core/geomatics.cpp	891	""" """	JNI/C++
+app/src/main/cpp/core/geomatics.cpp	894	"""\n"""	JNI/C++
+app/src/main/cpp/core/geomatics.cpp	963	"""ply\nformat binary_little_endian 1.0\n"""	JNI/C++
+app/src/main/cpp/core/geomatics.cpp	964	"""element vertex """	JNI/C++
+app/src/main/cpp/core/geomatics.cpp	964	"""\n"""	JNI/C++
+app/src/main/cpp/core/geomatics.cpp	965	"""property float x\nproperty float y\nproperty float z\n"""	JNI/C++
+app/src/main/cpp/core/geomatics.cpp	966	"""property float opacity\n"""	JNI/C++
+app/src/main/cpp/core/geomatics.cpp	967	"""property float scale_0\nproperty float scale_1\nproperty float scale_2\n"""	JNI/C++
+app/src/main/cpp/core/geomatics.cpp	968	"""property float rot_0\nproperty float rot_1\nproperty float rot_2\nproperty float rot_3\n"""	JNI/C++
+app/src/main/cpp/core/geomatics.cpp	969	"""property float f_dc_0\nproperty float f_dc_1\nproperty float f_dc_2\n"""	JNI/C++
+app/src/main/cpp/core/geomatics.cpp	970	"""end_header\n"""	JNI/C++
+app/src/main/cpp/core/geomatics.cpp	980	"""Packed SplatRow"""	JNI/C++
+app/src/main/cpp/core/geometry.cpp	5	"""internal.hpp"""	JNI/C++
+app/src/main/cpp/core/internal.hpp	16	"""core.hpp"""	JNI/C++
+app/src/main/cpp/core/io.cpp	10	"""internal.hpp"""	JNI/C++
+app/src/main/cpp/core/io.cpp	24	"""ply\nformat binary_little_endian 1.0\ncomment Parallax SfM scanner\n"""	JNI/C++
+app/src/main/cpp/core/io.cpp	25	"""element vertex """	JNI/C++
+app/src/main/cpp/core/io.cpp	25	"""\n"""	JNI/C++
+app/src/main/cpp/core/io.cpp	26	"""property float x\nproperty float y\nproperty float z\n"""	JNI/C++
+app/src/main/cpp/core/io.cpp	27	"""property float nx\nproperty float ny\nproperty float nz\n"""	JNI/C++
+app/src/main/cpp/core/io.cpp	28	"""property uchar red\nproperty uchar green\nproperty uchar blue\nend_header\n"""	JNI/C++
+app/src/main/cpp/core/io.cpp	68	"""/cameras.txt"""	JNI/C++
+app/src/main/cpp/core/io.cpp	69	"""# Camera list with one line of data per camera:\n"""	JNI/C++
+app/src/main/cpp/core/io.cpp	70	"""#   CAMERA_ID, MODEL, WIDTH, HEIGHT, PARAMS[]\n"""	JNI/C++
+app/src/main/cpp/core/io.cpp	73	"""%zu OPENCV %d %d %.10g %.10g %.10g %.10g %.10g %.10g %.10g %.10g\n"""	JNI/C++
+app/src/main/cpp/core/io.cpp	84	"""/images.txt"""	JNI/C++
+app/src/main/cpp/core/io.cpp	85	"""# Image list with two lines of data per image:\n"""	JNI/C++
+app/src/main/cpp/core/io.cpp	86	"""#   IMAGE_ID, QW, QX, QY, QZ, TX, TY, TZ, CAMERA_ID, NAME\n"""	JNI/C++
+app/src/main/cpp/core/io.cpp	87	"""#   POINTS2D[] as (X, Y, POINT3D_ID)\n"""	JNI/C++
+app/src/main/cpp/core/io.cpp	105	"""%zu %.12g %.12g %.12g %.12g %.12g %.12g %.12g %d """	JNI/C++
+app/src/main/cpp/core/io.cpp	107	"""\n"""	JNI/C++
+app/src/main/cpp/core/io.cpp	111	"""%s%.3f %.3f %d"""	JNI/C++
+app/src/main/cpp/core/io.cpp	111	""" """	JNI/C++
+app/src/main/cpp/core/io.cpp	111	""""""	JNI/C++
+app/src/main/cpp/core/io.cpp	115	"""\n"""	JNI/C++
+app/src/main/cpp/core/io.cpp	118	"""/points3D.txt"""	JNI/C++
+app/src/main/cpp/core/io.cpp	119	"""# 3D point list with one line of data per point:\n"""	JNI/C++
+app/src/main/cpp/core/io.cpp	120	"""#   POINT3D_ID, X, Y, Z, R, G, B, ERROR, TRACK[] as (IMAGE_ID, POINT2D_IDX)\n"""	JNI/C++
+app/src/main/cpp/core/io.cpp	127	"""%d %.9g %.9g %.9g %d %d %d %.4f"""	JNI/C++
+app/src/main/cpp/core/io.cpp	130	""" """	JNI/C++
+app/src/main/cpp/core/io.cpp	130	""" """	JNI/C++
+app/src/main/cpp/core/io.cpp	131	"""\n"""	JNI/C++
+app/src/main/cpp/core/meshing.cpp	19	"""internal.hpp"""	JNI/C++
+app/src/main/cpp/core/meshing.cpp	169	""".jpg"""	JNI/C++
+app/src/main/cpp/core/meshing.cpp	191	"""{"""	JNI/C++
+app/src/main/cpp/core/meshing.cpp	192	"""\""asset\"":{\""version\"":\""2.0\"",\""generator\"":\""MosaicEarth Capture Android\""},"""	JNI/C++
+app/src/main/cpp/core/meshing.cpp	193	"""\""scene\"":0,\""scenes\"":[{\""nodes\"":[0]}],"""	JNI/C++
+app/src/main/cpp/core/meshing.cpp	194	"""\""nodes\"":[{\""mesh\"":0,\""name\"":\""MosaicEarthMesh\""}],"""	JNI/C++
+app/src/main/cpp/core/meshing.cpp	195	"""\""meshes\"":[{\""primitives\"":[{\""attributes\"":{\""POSITION\"":0,\""NORMAL\"":1,\""TEXCOORD_0\"":2},\""indices\"":3,\""material\"":0}]}],"""	JNI/C++
+app/src/main/cpp/core/meshing.cpp	196	"""\""materials\"":[{\""pbrMetallicRoughness\"":{\""baseColorTexture\"":{\""index\"":0},\""metallicFactor\"":0.0,\""roughnessFactor\"":0.95},\""doubleSided\"":true}],"""	JNI/C++
+app/src/main/cpp/core/meshing.cpp	197	"""\""textures\"":[{\""sampler\"":0,\""source\"":0}],"""	JNI/C++
+app/src/main/cpp/core/meshing.cpp	198	"""\""samplers\"":[{\""magFilter\"":9729,\""minFilter\"":9987,\""wrapS\"":33071,\""wrapT\"":33071}],"""	JNI/C++
+app/src/main/cpp/core/meshing.cpp	199	"""\""images\"":[{\""bufferView\"":4,\""mimeType\"":\""image/jpeg\""}],"""	JNI/C++
+app/src/main/cpp/core/meshing.cpp	200	"""\""bufferViews\"":["""	JNI/C++
+app/src/main/cpp/core/meshing.cpp	201	"""{\""buffer\"":0,\""byteOffset\"":"""	JNI/C++
+app/src/main/cpp/core/meshing.cpp	201	""",\""byteLength\"":"""	JNI/C++
+app/src/main/cpp/core/meshing.cpp	201	""",\""target\"":34962},"""	JNI/C++
+app/src/main/cpp/core/meshing.cpp	202	"""{\""buffer\"":0,\""byteOffset\"":"""	JNI/C++
+app/src/main/cpp/core/meshing.cpp	202	""",\""byteLength\"":"""	JNI/C++
+app/src/main/cpp/core/meshing.cpp	202	""",\""target\"":34962},"""	JNI/C++
+app/src/main/cpp/core/meshing.cpp	203	"""{\""buffer\"":0,\""byteOffset\"":"""	JNI/C++
+app/src/main/cpp/core/meshing.cpp	203	""",\""byteLength\"":"""	JNI/C++
+app/src/main/cpp/core/meshing.cpp	203	""",\""target\"":34962},"""	JNI/C++
+app/src/main/cpp/core/meshing.cpp	204	"""{\""buffer\"":0,\""byteOffset\"":"""	JNI/C++
+app/src/main/cpp/core/meshing.cpp	204	""",\""byteLength\"":"""	JNI/C++
+app/src/main/cpp/core/meshing.cpp	204	""",\""target\"":34963},"""	JNI/C++
+app/src/main/cpp/core/meshing.cpp	205	"""{\""buffer\"":0,\""byteOffset\"":"""	JNI/C++
+app/src/main/cpp/core/meshing.cpp	205	""",\""byteLength\"":"""	JNI/C++
+app/src/main/cpp/core/meshing.cpp	205	"""}"""	JNI/C++
+app/src/main/cpp/core/meshing.cpp	206	"""],"""	JNI/C++
+app/src/main/cpp/core/meshing.cpp	207	"""\""accessors\"":["""	JNI/C++
+app/src/main/cpp/core/meshing.cpp	208	"""{\""bufferView\"":0,\""componentType\"":5126,\""count\"":"""	JNI/C++
+app/src/main/cpp/core/meshing.cpp	208	""",\""type\"":\""VEC3\"","""	JNI/C++
+app/src/main/cpp/core/meshing.cpp	209	"""\""min\"":["""	JNI/C++
+app/src/main/cpp/core/meshing.cpp	209	""","""	JNI/C++
+app/src/main/cpp/core/meshing.cpp	209	""","""	JNI/C++
+app/src/main/cpp/core/meshing.cpp	209	"""],"""	JNI/C++
+app/src/main/cpp/core/meshing.cpp	210	"""\""max\"":["""	JNI/C++
+app/src/main/cpp/core/meshing.cpp	210	""","""	JNI/C++
+app/src/main/cpp/core/meshing.cpp	210	""","""	JNI/C++
+app/src/main/cpp/core/meshing.cpp	210	"""]},"""	JNI/C++
+app/src/main/cpp/core/meshing.cpp	211	"""{\""bufferView\"":1,\""componentType\"":5126,\""count\"":"""	JNI/C++
+app/src/main/cpp/core/meshing.cpp	211	""",\""type\"":\""VEC3\""},"""	JNI/C++
+app/src/main/cpp/core/meshing.cpp	212	"""{\""bufferView\"":2,\""componentType\"":5126,\""count\"":"""	JNI/C++
+app/src/main/cpp/core/meshing.cpp	212	""",\""type\"":\""VEC2\""},"""	JNI/C++
+app/src/main/cpp/core/meshing.cpp	213	"""{\""bufferView\"":3,\""componentType\"":5125,\""count\"":"""	JNI/C++
+app/src/main/cpp/core/meshing.cpp	213	""",\""type\"":\""SCALAR\""}"""	JNI/C++
+app/src/main/cpp/core/meshing.cpp	214	"""],"""	JNI/C++
+app/src/main/cpp/core/meshing.cpp	215	"""\""buffers\"":[{\""byteLength\"":"""	JNI/C++
+app/src/main/cpp/core/meshing.cpp	215	"""}]"""	JNI/C++
+app/src/main/cpp/core/meshing.cpp	216	"""}"""	JNI/C++
+app/src/main/cpp/core/meshing.cpp	346	"""Triangulating 2.5D terrain mesh"""	JNI/C++
+app/src/main/cpp/core/meshing.cpp	400	"""Baking multi-view UV texture atlas"""	JNI/C++
+app/src/main/cpp/core/meshing.cpp	503	"""Extracting 3D surface mesh"""	JNI/C++
+app/src/main/cpp/core/meshing.cpp	662	"""Baking 360° camera texture atlas"""	JNI/C++
+app/src/main/cpp/core/sfm.cpp	23	"""internal.hpp"""	JNI/C++
+app/src/main/cpp/core/sfm.cpp	47	"""Detectant punts clau (RootSIFT)"""	JNI/C++
+app/src/main/cpp/core/sfm.cpp	52	"""cannot read """	JNI/C++
+app/src/main/cpp/core/sfm.cpp	52	"""\n"""	JNI/C++
+app/src/main/cpp/core/sfm.cpp	158	"""Emparellant imatges (RANSAC)"""	JNI/C++
+app/src/main/cpp/core/sfm.cpp	163	"""verified pairs: """	JNI/C++
+app/src/main/cpp/core/sfm.cpp	163	""" of """	JNI/C++
+app/src/main/cpp/core/sfm.cpp	163	"""\n"""	JNI/C++
+app/src/main/cpp/core/sfm.cpp	216	"""no initial pair with enough parallax\n"""	JNI/C++
+app/src/main/cpp/core/sfm.cpp	246	"""Registrant càmeres (SfM)"""	JNI/C++
+app/src/main/cpp/core/sfm.cpp	300	"""rolling shutter modelled for """	JNI/C++
+app/src/main/cpp/core/sfm.cpp	300	""" images\n"""	JNI/C++
+app/src/main/cpp/core/sfm.cpp	301	"""rolling shutter"""	JNI/C++
+app/src/main/cpp/core/sfm.cpp	376	"""initial pair """	JNI/C++
+app/src/main/cpp/core/sfm.cpp	376	"""-"""	JNI/C++
+app/src/main/cpp/core/sfm.cpp	376	""": """	JNI/C++
+app/src/main/cpp/core/sfm.cpp	376	""" points\n"""	JNI/C++
+app/src/main/cpp/core/sfm.cpp	547	"""rig captures used for scale: """	JNI/C++
+app/src/main/cpp/core/sfm.cpp	547	"""\n"""	JNI/C++
+app/src/main/cpp/core/sfm.cpp	639	"""markers used for scale: """	JNI/C++
+app/src/main/cpp/core/sfm.cpp	639	"""\n"""	JNI/C++
+app/src/main/cpp/core/sfm.cpp	661	"""image refers to an unknown camera"""	JNI/C++
+app/src/main/cpp/core/sfm.cpp	668	"""Calen com a mínim 3 imatges per reconstruir l'escena."""	JNI/C++
+app/src/main/cpp/core/sfm.cpp	673	"""No s'han pogut llegir suficients imatges vàlides."""	JNI/C++
+app/src/main/cpp/core/sfm.cpp	676	"""Registrant càmeres (SfM)"""	JNI/C++
+app/src/main/cpp/core/sfm.cpp	678	"""No s'ha trobat prou paral·laxi o solapament entre les imatges: """	JNI/C++
+app/src/main/cpp/core/sfm.cpp	714	"""gps"""	JNI/C++
+app/src/main/cpp/core/sfm.cpp	720	"""marker"""	JNI/C++
+app/src/main/cpp/core/sfm.cpp	720	"""rig"""	JNI/C++
+app/src/main/cpp/core/sfm.cpp	720	"""none"""	JNI/C++
+app/src/main/cpp/core/sfm.cpp	787	"""/sparse.ply"""	JNI/C++
+app/src/main/cpp/core/sfm.cpp	788	"""/sparse/0"""	JNI/C++
+app/src/main/cpp/core/sfm.cpp	792	"""Preparant dataset COLMAP (PINHOLE)"""	JNI/C++
+app/src/main/cpp/core/sfm.cpp	793	"""/colmap_undistorted"""	JNI/C++
+app/src/main/cpp/core/sfm.cpp	804	"""Reconstrucció densa MVS (SGM)"""	JNI/C++
+app/src/main/cpp/core/sfm.cpp	815	"""Exportant núvol de punts (.ply)"""	JNI/C++
+app/src/main/cpp/core/sfm.cpp	816	"""/point_cloud.ply"""	JNI/C++
+app/src/main/cpp/core/sfm.cpp	821	"""Generant malla 3D texturitzada (.glb)"""	JNI/C++
+app/src/main/cpp/core/sfm.cpp	823	"""/textured_mesh.glb"""	JNI/C++
+app/src/main/cpp/core/sfm.cpp	832	"""Generant Ortofoto i MDS GeoTIFF (.tif)"""	JNI/C++
+app/src/main/cpp/core/sfm.cpp	858	"""Generant 3D Gaussian Splat (.ply)"""	JNI/C++
+app/src/main/cpp/core/sfm.cpp	859	"""/gaussian_splat.ply"""	JNI/C++
+app/src/main/cpp/core/sfm.cpp	862	"""cancelled"""	JNI/C++
+app/src/main/cpp/core/sfm.cpp	865	"""OpenCV error: """	JNI/C++
+app/src/main/cpp/core/sfm.cpp	868	"""Native error: """	JNI/C++
+app/src/main/cpp/core/sfm.cpp	882	"""/report.json"""	JNI/C++
+app/src/main/cpp/core/sfm.cpp	883	"""Completat"""	JNI/C++
+app/src/main/cpp/core/sfm.cpp	891	"""\\n"""	JNI/C++
+app/src/main/cpp/core/sfm.cpp	901	"""{\""ok\"":"""	JNI/C++
+app/src/main/cpp/core/sfm.cpp	901	"""true"""	JNI/C++
+app/src/main/cpp/core/sfm.cpp	901	"""false"""	JNI/C++
+app/src/main/cpp/core/sfm.cpp	902	""",\""message\"":\"""""	JNI/C++
+app/src/main/cpp/core/sfm.cpp	902	"""\"""""	JNI/C++
+app/src/main/cpp/core/sfm.cpp	903	""",\""imagesTotal\"":"""	JNI/C++
+app/src/main/cpp/core/sfm.cpp	904	""",\""imagesRegistered\"":"""	JNI/C++
+app/src/main/cpp/core/sfm.cpp	905	""",\""sparsePoints\"":"""	JNI/C++
+app/src/main/cpp/core/sfm.cpp	906	""",\""densePoints\"":"""	JNI/C++
+app/src/main/cpp/core/sfm.cpp	907	""",\""meshTriangles\"":"""	JNI/C++
+app/src/main/cpp/core/sfm.cpp	908	""",\""orthoWidth\"":"""	JNI/C++
+app/src/main/cpp/core/sfm.cpp	909	""",\""orthoHeight\"":"""	JNI/C++
+app/src/main/cpp/core/sfm.cpp	910	""",\""orthoGsdMetres\"":"""	JNI/C++
+app/src/main/cpp/core/sfm.cpp	911	""",\""meanReprojError\"":"""	JNI/C++
+app/src/main/cpp/core/sfm.cpp	912	""",\""metresPerUnit\"":"""	JNI/C++
+app/src/main/cpp/core/sfm.cpp	913	""",\""scaleSource\"":\"""""	JNI/C++
+app/src/main/cpp/core/sfm.cpp	913	"""\"""""	JNI/C++
+app/src/main/cpp/core/sfm.cpp	914	""",\""gravityAligned\"":"""	JNI/C++
+app/src/main/cpp/core/sfm.cpp	914	"""true"""	JNI/C++
+app/src/main/cpp/core/sfm.cpp	914	"""false"""	JNI/C++
+app/src/main/cpp/core/sfm.cpp	915	""",\""georeferenced\"":"""	JNI/C++
+app/src/main/cpp/core/sfm.cpp	915	"""true"""	JNI/C++
+app/src/main/cpp/core/sfm.cpp	915	"""false"""	JNI/C++
+app/src/main/cpp/core/sfm.cpp	916	""",\""refLat\"":"""	JNI/C++
+app/src/main/cpp/core/sfm.cpp	917	""",\""refLon\"":"""	JNI/C++
+app/src/main/cpp/core/sfm.cpp	918	""",\""refAlt\"":"""	JNI/C++
+app/src/main/cpp/core/sfm.cpp	919	""",\""hasPointCloud\"":"""	JNI/C++
+app/src/main/cpp/core/sfm.cpp	919	"""true"""	JNI/C++
+app/src/main/cpp/core/sfm.cpp	919	"""false"""	JNI/C++
+app/src/main/cpp/core/sfm.cpp	920	""",\""hasMeshGlb\"":"""	JNI/C++
+app/src/main/cpp/core/sfm.cpp	920	"""true"""	JNI/C++
+app/src/main/cpp/core/sfm.cpp	920	"""false"""	JNI/C++
+app/src/main/cpp/core/sfm.cpp	921	""",\""hasOrthophoto\"":"""	JNI/C++
+app/src/main/cpp/core/sfm.cpp	921	"""true"""	JNI/C++
+app/src/main/cpp/core/sfm.cpp	921	"""false"""	JNI/C++
+app/src/main/cpp/core/sfm.cpp	922	""",\""hasDsm\"":"""	JNI/C++
+app/src/main/cpp/core/sfm.cpp	922	"""true"""	JNI/C++
+app/src/main/cpp/core/sfm.cpp	922	"""false"""	JNI/C++
+app/src/main/cpp/core/sfm.cpp	923	""",\""hasColmapDataset\"":"""	JNI/C++
+app/src/main/cpp/core/sfm.cpp	923	"""true"""	JNI/C++
+app/src/main/cpp/core/sfm.cpp	923	"""false"""	JNI/C++
+app/src/main/cpp/core/sfm.cpp	924	""",\""hasGaussianSplat\"":"""	JNI/C++
+app/src/main/cpp/core/sfm.cpp	924	"""true"""	JNI/C++
+app/src/main/cpp/core/sfm.cpp	924	"""false"""	JNI/C++
+app/src/main/cpp/core/sfm.cpp	925	""",\""cameraCentres\"":["""	JNI/C++
+app/src/main/cpp/core/sfm.cpp	926	""","""	JNI/C++
+app/src/main/cpp/core/sfm.cpp	926	""""""	JNI/C++
+app/src/main/cpp/core/sfm.cpp	927	"""]}"""	JNI/C++
+app/src/main/cpp/jni_photogrammetry.cpp	11	"""core/core.hpp"""	JNI/C++
+app/src/main/cpp/jni_photogrammetry.cpp	30	"""C"""	JNI/C++
+app/src/main/cpp/jni_photogrammetry.cpp	34	"""MosaicEarth-SfM-MVS C++17 + OpenCV """	JNI/C++
+app/src/main/cpp/jni_photogrammetry.cpp	38	"""C"""	JNI/C++
+app/src/main/cpp/jni_photogrammetry.cpp	80	"""Calen com a mínim 3 imatges."""	JNI/C++
+app/src/main/cpp/jni_photogrammetry.cpp	174	"""onProgress"""	JNI/C++
+app/src/main/cpp/jni_photogrammetry.cpp	174	"""(Ljava/lang/String;F)Z"""	JNI/C++
+app/src/main/cpp/jni_photogrammetry.cpp	179	"""Starting native photogrammetry on %d images -> %s"""	JNI/C++
+app/src/main/cpp/jni_photogrammetry.cpp	197	"""Finished native photogrammetry ok=%d reg=%d/%d dense=%d tris=%d"""	JNI/C++
+viewer-web/viewer.js	18	"""three"""	Viewer
+viewer-web/viewer.js	19	"""three/examples/jsm/controls/OrbitControls.js"""	Viewer
+viewer-web/viewer.js	20	"""three/examples/jsm/loaders/GLTFLoader.js"""	Viewer
+viewer-web/viewer.js	21	"""three/examples/jsm/loaders/PLYLoader.js"""	Viewer
+viewer-web/viewer.js	22	"""@mkkellogg/gaussian-splats-3d"""	Viewer
+viewer-web/viewer.js	26	"""undefined"""	Viewer
+viewer-web/viewer.js	26	"""function"""	Viewer
+viewer-web/viewer.js	39	"""undefined"""	Viewer
+viewer-web/viewer.js	39	"""function"""	Viewer
+viewer-web/viewer.js	42	"""string"""	Viewer
+viewer-web/viewer.js	42	""""""	Viewer
+viewer-web/viewer.js	43	"""blob:"""	Viewer
+viewer-web/viewer.js	47	"""Content-Type"""	Viewer
+viewer-web/viewer.js	47	"""application/octet-stream"""	Viewer
+viewer-web/viewer.js	54	"""main"""	Viewer
+viewer-web/viewer.js	55	"""#status"""	Viewer
+viewer-web/viewer.js	56	"""#reset"""	Viewer
+viewer-web/viewer.js	57	"""#controls"""	Viewer
+viewer-web/viewer.js	58	"""#stats"""	Viewer
+viewer-web/viewer.js	60	"""format"""	Viewer
+viewer-web/viewer.js	60	""""""	Viewer
+viewer-web/viewer.js	60	""""""	Viewer
+viewer-web/viewer.js	61	"""role"""	Viewer
+viewer-web/viewer.js	61	"""gaussian"""	Viewer
+viewer-web/viewer.js	83	"""undefined"""	Viewer
+viewer-web/viewer.js	103	""""""	Viewer
+viewer-web/viewer.js	104	"""strong"""	Viewer
+viewer-web/viewer.js	108	""" · """	Viewer
+viewer-web/viewer.js	114	"""button"""	Viewer
+viewer-web/viewer.js	115	"""button"""	Viewer
+viewer-web/viewer.js	117	"""click"""	Viewer
+viewer-web/viewer.js	123	"""M"""	Viewer
+viewer-web/viewer.js	124	"""k"""	Viewer
+viewer-web/viewer.js	129	"""L’actiu no es pot renderitzar al visor mòbil. Pots exportar-lo o pujar-lo a MosaicEarth."""	Viewer
+viewer-web/viewer.js	132	"""error"""	Viewer
+viewer-web/viewer.js	151	"""position"""	Viewer
+viewer-web/viewer.js	204	"""webglcontextlost"""	Viewer
+viewer-web/viewer.js	206	"""Context WebGL perdut per límit de memòria gràfica."""	Viewer
+viewer-web/viewer.js	208	""""""	Viewer
+viewer-web/viewer.js	240	"""resize"""	Viewer
+viewer-web/viewer.js	242	"""undefined"""	Viewer
+viewer-web/viewer.js	261	"""Graella"""	Viewer
+viewer-web/viewer.js	264	"""active"""	Viewer
+viewer-web/viewer.js	267	"""active"""	Viewer
+viewer-web/viewer.js	284	"""ready"""	Viewer
+viewer-web/viewer.js	299	"""Carregant malla 3D texturitzada (.glb)…"""	Viewer
+viewer-web/viewer.js	301	"""/model/scene."""	Viewer
+viewer-web/viewer.js	302	"""No s'ha pogut llegir el fitxer GLB ("""	Viewer
+viewer-web/viewer.js	302	""")"""	Viewer
+viewer-web/viewer.js	306	""""""	Viewer
+viewer-web/viewer.js	307	"""Fitxer GLB buit"""	Viewer
+viewer-web/viewer.js	314	"""position"""	Viewer
+viewer-web/viewer.js	329	"""Filferro"""	Viewer
+viewer-web/viewer.js	332	"""active"""	Viewer
+viewer-web/viewer.js	334	"""MALLA 3D"""	Viewer
+viewer-web/viewer.js	334	`${formatCount(triangles)} tris · ${formatCount(vertices)} vèrtexs`	Viewer
+viewer-web/viewer.js	338	"""Carregant núvol de punts 3D (.ply)…"""	Viewer
+viewer-web/viewer.js	340	"""/model/scene."""	Viewer
+viewer-web/viewer.js	341	"""No s'ha pogut llegir el núvol PLY ("""	Viewer
+viewer-web/viewer.js	341	""")"""	Viewer
+viewer-web/viewer.js	346	"""position"""	Viewer
+viewer-web/viewer.js	347	"""Núvol PLY buit"""	Viewer
+viewer-web/viewer.js	352	"""color"""	Viewer
+viewer-web/viewer.js	368	"""Punts −"""	Viewer
+viewer-web/viewer.js	372	"""Punts +"""	Viewer
+viewer-web/viewer.js	376	"""NÚVOL PLY"""	Viewer
+viewer-web/viewer.js	376	`${formatCount(posAttr.count)} punts`	Viewer
+viewer-web/viewer.js	450	"""Carregant capa ràster GeoTIFF…"""	Viewer
+viewer-web/viewer.js	453	"""/model/preview.png"""	Viewer
+viewer-web/viewer.js	461	"""/model/scene."""	Viewer
+viewer-web/viewer.js	462	"""Missing raster"""	Viewer
+viewer-web/viewer.js	465	"""Unsupported TIFF compression"""	Viewer
+viewer-web/viewer.js	469	"""canvas"""	Viewer
+viewer-web/viewer.js	470	"""raster-view"""	Viewer
+viewer-web/viewer.js	471	""""""	Viewer
+viewer-web/viewer.js	473	"""2d"""	Viewer
+viewer-web/viewer.js	494	"""#090f0b"""	Viewer
+viewer-web/viewer.js	498	"""rgba(153, 204, 0, 0.08)"""	Viewer
+viewer-web/viewer.js	512	"""rgba(153, 204, 0, 0.5)"""	Viewer
+viewer-web/viewer.js	519	"""pointerdown"""	Viewer
+viewer-web/viewer.js	523	"""pointermove"""	Viewer
+viewer-web/viewer.js	553	"""pointerup"""	Viewer
+viewer-web/viewer.js	554	"""pointercancel"""	Viewer
+viewer-web/viewer.js	555	"""wheel"""	Viewer
+viewer-web/viewer.js	568	"""Zoom +"""	Viewer
+viewer-web/viewer.js	569	"""Zoom −"""	Viewer
+viewer-web/viewer.js	571	"""resize"""	Viewer
+viewer-web/viewer.js	576	"""ready"""	Viewer
+viewer-web/viewer.js	577	"""dsm"""	Viewer
+viewer-web/viewer.js	577	"""MDS GEOTIFF"""	Viewer
+viewer-web/viewer.js	577	"""ORTOFOTO GEOTIFF"""	Viewer
+viewer-web/viewer.js	578	`${bitmapSource.width} × ${bitmapSource.height} px`	Viewer
+viewer-web/viewer.js	583	"""/model/scene."""	Viewer
+viewer-web/viewer.js	584	"""No s'ha pogut llegir el fitxer Gaussian"""	Viewer
+viewer-web/viewer.js	594	"""splat"""	Viewer
+viewer-web/viewer.js	613	"""ply"""	Viewer
+viewer-web/viewer.js	616	"""end_header\n"""	Viewer
+viewer-web/viewer.js	617	"""ascii"""	Viewer
+viewer-web/viewer.js	619	"""end_header\r\n"""	Viewer
+viewer-web/viewer.js	622	"""Invalid Gaussian PLY header"""	Viewer
+viewer-web/viewer.js	625	"""element vertex """	Viewer
+viewer-web/viewer.js	627	"""Empty Gaussian PLY"""	Viewer
+viewer-web/viewer.js	634	"""element vertex """	Viewer
+viewer-web/viewer.js	635	"""element """	Viewer
+viewer-web/viewer.js	635	"""end_header"""	Viewer
+viewer-web/viewer.js	636	"""property """	Viewer
+viewer-web/viewer.js	671	"""Unsupported fallback format"""	Viewer
+viewer-web/viewer.js	676	"""position"""	Viewer
+viewer-web/viewer.js	677	"""splatColor"""	Viewer
+viewer-web/viewer.js	678	"""splatScale"""	Viewer
+viewer-web/viewer.js	689	[shader or data] `\n            attribute vec4 splatColor;\n  	Viewer
+viewer-web/viewer.js	703	`\n            varying vec4 vColor;\n            void main() {\n                vec2 c = gl_PointCoord * 2.0 - 1.0;\n                float r2 = dot(c, c);\n                if (r2 > 1.0) discard;\n                float gauss = exp(-2.2 * r2);\n                float a = vColor.a * gauss;\n                if (a < 0.08) discard;\n                gl_FragColor = vec4(vColor.rgb, a);\n            }\n        `	Viewer
+viewer-web/viewer.js	721	"""3D GAUSSIAN SPLAT"""	Viewer
+viewer-web/viewer.js	721	`${formatCount(count)} splats`	Viewer
+viewer-web/viewer.js	725	"""Format"""	Viewer
+viewer-web/viewer.js	727	"""Carregant el model 3D Gaussian Splat…"""	Viewer
+viewer-web/viewer.js	728	""""""	Viewer
+viewer-web/viewer.js	754	"""undefined"""	Viewer
+viewer-web/viewer.js	767	"""webglcontextlost"""	Viewer
+viewer-web/viewer.js	769	"""Context WebGL perdut per límit de memòria gràfica."""	Viewer
+viewer-web/viewer.js	772	"""/model/scene."""	Viewer
+viewer-web/viewer.js	779	"""Empty model"""	Viewer
+viewer-web/viewer.js	792	"""Invalid bounds"""	Viewer
+viewer-web/viewer.js	831	"""Gira eix"""	Viewer
+viewer-web/viewer.js	851	"""ready"""	Viewer
+viewer-web/viewer.js	853	"""3D GAUSSIAN SPLAT"""	Viewer
+viewer-web/viewer.js	853	`${formatCount(count)} splats`	Viewer
+viewer-web/viewer.js	855	"""Primary Gaussian viewer fallback triggered:"""	Viewer
+viewer-web/viewer.js	859	""""""	Viewer
+viewer-web/viewer.js	865	"""glb"""	Viewer
+viewer-web/viewer.js	865	"""mesh"""	Viewer
+viewer-web/viewer.js	867	"""tif"""	Viewer
+viewer-web/viewer.js	867	"""tiff"""	Viewer
+viewer-web/viewer.js	867	"""orthophoto"""	Viewer
+viewer-web/viewer.js	867	"""dsm"""	Viewer
+viewer-web/viewer.js	869	"""ply"""	Viewer
+viewer-web/viewer.js	869	"""pointcloud"""	Viewer
+viewer-web/viewer.js	878	` (${error.message})`	Viewer
+viewer-web/viewer.js	878	""""""	Viewer
+viewer-web/viewer.js	879	`L’actiu no s’ha pogut mostrar al visor mòbil${detail}.`	Viewer
+app/src/main/AndroidManifest.xml	17	"<application android:name="".CaptureApp"" android:label=""MosaicEarth Capture"""	markup
+app/src/main/assets/viewer/index.html	2	"<html lang=""ca"">"	markup
+app/src/main/assets/viewer/index.html	7	<title>Visor 3D &amp; Geoespacial · MosaicEarth Capture</title>	markup
+app/src/main/assets/viewer/index.html	91	"<main aria-label=""Visor 3D i Geoespacial""></main>"	markup
+app/src/main/assets/viewer/index.html	94	"<button id=""reset"" class=""primary"" disabled>Centra vista</button>"	markup
+app/src/main/assets/viewer/index.html	98	"<div id=""status"" role=""status"">Carregant l’actiu 3D / geoespacial…</div>"	markup

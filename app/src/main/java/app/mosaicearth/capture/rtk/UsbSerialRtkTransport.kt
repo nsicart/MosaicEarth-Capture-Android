@@ -1,5 +1,6 @@
 package app.mosaicearth.capture.rtk
 
+import app.mosaicearth.capture.i18n.Report
 import android.app.PendingIntent
 import android.content.BroadcastReceiver
 import android.content.Context
@@ -24,7 +25,7 @@ enum class UsbChipDriver(val label: String) {
     CP210X("CP210x"),
     FTDI("FTDI"),
     CH340("CH340"),
-    GENERIC("USB Serial"),
+    GENERIC(Report.USB_DRIVER.wire),
 }
 
 object UsbSerialProtocol {
@@ -196,22 +197,22 @@ class UsbSerialRtkTransport(private val context: Context) {
         onConnected: (String, (ByteArray) -> Boolean) -> Unit,
         onLine: (String) -> Unit,
     ) {
-        val mgr = usbManager ?: throw IllegalStateException("Aquest dispositiu no suporta USB Host OTG.")
+        val mgr = usbManager ?: throw IllegalStateException(Report.OTG_UNAVAILABLE.wire)
         val available = listDevices()
         val targetInfo = if (deviceName.isNotBlank()) {
             available.firstOrNull { it.deviceName == deviceName } ?: available.firstOrNull()
         } else {
             available.firstOrNull()
-        } ?: throw IllegalStateException("Cap receptor GNSS USB-C OTG detectat.")
+        } ?: throw IllegalStateException(Report.OTG_MISSING.wire)
 
         val device = mgr.deviceList[targetInfo.deviceName]
-            ?: throw IllegalStateException("El dispositiu USB s'ha desconnectat.")
+            ?: throw IllegalStateException(Report.USB_DISCONNECTED.wire)
         if (!mgr.hasPermission(device)) {
-            throw IllegalStateException("Cal autoritzar l'accés USB a «${targetInfo.displayName}».")
+            throw IllegalStateException(Report.USB_ACCESS.encode(targetInfo.displayName))
         }
 
         val connection = mgr.openDevice(device)
-            ?: throw IllegalStateException("No s'ha pogut obrir el port USB (${targetInfo.displayName}).")
+            ?: throw IllegalStateException(Report.USB_OPEN.encode(targetInfo.displayName))
 
         val classes = (0 until device.interfaceCount).map { device.getInterface(it).interfaceClass }
         val driver = UsbSerialProtocol.detectDriver(device.vendorId, classes)
@@ -247,9 +248,9 @@ class UsbSerialRtkTransport(private val context: Context) {
             if (commIface != null && commIface != dataIface && connection.claimInterface(commIface, true)) {
                 claimedInterfaces += commIface
             }
-            val chosenIface = dataIface ?: throw IllegalStateException("No s'han trobat endpoints sèrie USB (Bulk IN/OUT).")
+            val chosenIface = dataIface ?: throw IllegalStateException(Report.USB_ENDPOINTS.wire)
             if (!connection.claimInterface(chosenIface, true)) {
-                throw IllegalStateException("No s'ha pogut reclamar la interfície USB sèrie.")
+                throw IllegalStateException(Report.USB_CLAIM.wire)
             }
             claimedInterfaces += chosenIface
 
@@ -297,7 +298,7 @@ class UsbSerialRtkTransport(private val context: Context) {
                 } else {
                     // Timeout or temporary empty buffer: verify device is still attached
                     if (!mgr.deviceList.containsKey(device.deviceName)) {
-                        throw IllegalStateException("Receptor USB-C desconnectat.")
+                        throw IllegalStateException(Report.USB_RECEIVER_LOST.wire)
                     }
                     delay(15L)
                 }

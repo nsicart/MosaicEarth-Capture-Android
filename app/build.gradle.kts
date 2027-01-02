@@ -56,8 +56,8 @@ android {
         minSdk = if (brushAar == null) 27 else 31
         ndk { abiFilters += "arm64-v8a" }
         targetSdk = 35
-        versionCode = 6
-        versionName = "0.4.2"
+        versionCode = 13
+        versionName = "0.4.9"
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
         buildConfigField("String", "CAPTURE_ORIGIN", "\"$captureOrigin\"")
         buildConfigField("boolean", "BRUSH_ENABLED", (brushAar != null).toString())
@@ -127,6 +127,13 @@ android {
         targetCompatibility = JavaVersion.VERSION_17
     }
 
+    // In-app switching must also work offline when distributed as an app bundle.
+    bundle { language { enableSplit = false } }
+
+    testOptions {
+        unitTests.isIncludeAndroidResources = true
+    }
+
     lint {
         abortOnError = true
         checkReleaseBuilds = false
@@ -138,7 +145,7 @@ ksp { arg("room.schemaLocation", "$projectDir/schemas") }
 
 dependencies {
     if (brushAar != null) implementation(files(brushAar))
-    implementation("org.opencv:opencv:4.10.0")
+    implementation("org.opencv:opencv:4.12.0")
     implementation("androidx.documentfile:documentfile:1.0.1")
     implementation(platform("androidx.compose:compose-bom:2024.12.01"))
     implementation("androidx.activity:activity-compose:1.10.1")
@@ -157,5 +164,7 @@ dependencies {
     implementation("androidx.work:work-runtime-ktx:2.10.0")
     implementation("com.squareup.okhttp3:okhttp:4.12.0")
     testImplementation("junit:junit:4.13.2")
+    testImplementation("org.robolectric:robolectric:4.18.1")
+    testImplementation("androidx.compose.ui:ui-test-junit4")
     testImplementation("org.json:json:20240303")
 }

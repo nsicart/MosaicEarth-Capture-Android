@@ -30,6 +30,7 @@ struct Image {
     std::shared_ptr<cv::flann::Index> index;
     std::vector<int> track;
     std::vector<cv::Vec3b> colors;
+    std::vector<float> thumb;  // 8x8 contrast-normalised grey thumbnail for appearance retrieval
     std::map<int, std::array<cv::Point2f, 4>> markers;
     bool registered = false;
     cv::Matx33d R = cv::Matx33d::eye();
@@ -159,6 +160,7 @@ bool writeUndistortedColmapDataset(
     float p1);
 
 bool writeGaussianSplatPly(const std::string& path, const std::vector<DensePoint>& pts);
+bool writeGaussianSplatSet(const std::string& plyPath, const std::string& splatPath, const std::vector<DensePoint>& pts);
 
 // meshing.cpp
 int buildTexturedMeshGlb(

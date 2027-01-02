@@ -1,16 +1,19 @@
 package app.mosaicearth.capture.rtk
 
+import androidx.annotation.StringRes
+import app.mosaicearth.capture.R
+import app.mosaicearth.capture.i18n.Report
 import org.json.JSONObject
 import java.util.Locale
 
-enum class RtkFixQuality(val nmeaCode: Int, val label: String, val shortLabel: String) {
-    NO_FIX(0, "Sense fix GNSS", "NO FIX"),
-    SINGLE(1, "Autònom (SINGLE)", "SINGLE"),
-    DGPS(2, "Diferencial (DGPS)", "DGPS"),
-    PPS(3, "PPS", "PPS"),
-    RTK_FIX(4, "RTK FIX (centimètric)", "RTK FIX"),
-    RTK_FLOAT(5, "RTK FLOAT", "FLOAT"),
-    ESTIMATED(6, "Estimat (DR)", "ESTIMAT");
+enum class RtkFixQuality(val nmeaCode: Int, @StringRes val label: Int, @StringRes val shortLabel: Int) {
+    NO_FIX(0, R.string.gnss_no_fix, R.string.no_fix),
+    SINGLE(1, R.string.single, R.string.single_short),
+    DGPS(2, R.string.dgps, R.string.dgps_short),
+    PPS(3, R.string.pps, R.string.pps),
+    RTK_FIX(4, R.string.rtk_fix, R.string.fix_short),
+    RTK_FLOAT(5, R.string.rtk_float, R.string.float_short),
+    ESTIMATED(6, R.string.estimated, R.string.estimated_short);
 
     val isRtkFixed: Boolean get() = this == RTK_FIX
     val isRtkFloatOrFixed: Boolean get() = this == RTK_FIX || this == RTK_FLOAT
@@ -30,32 +33,32 @@ enum class RtkFixQuality(val nmeaCode: Int, val label: String, val shortLabel: S
     }
 }
 
-enum class RtkAltitudeMode(val label: String, val crsTag: String) {
-    ELLIPSOIDAL("El·lipsoidal (WGS84/ETRS89)", "EPSG:4979"),
-    ORTHOMETRIC("Ortomètrica (Geoide MSL)", "UNKNOWN_MSL"),
+enum class RtkAltitudeMode(@StringRes val label: Int, val crsTag: String) {
+    ELLIPSOIDAL(R.string.ellipsoid, "EPSG:4979"),
+    ORTHOMETRIC(R.string.orthometric, "UNKNOWN_MSL"),
 }
 
-enum class RtkTransportMode(val label: String, val shortLabel: String) {
-    OFF("Desactivat", "Off"),
-    BLUETOOTH_SPP("Bluetooth SPP", "BT SPP"),
-    BLUETOOTH_BLE("Bluetooth BLE", "BT BLE"),
-    USB_SERIAL("USB-C Serial", "USB-C"),
-    TCP_LAN("Wi-Fi / TCP", "TCP"),
-    MOCK_LOCATION("Mock Location", "Mock Loc"),
+enum class RtkTransportMode(@StringRes val label: Int, @StringRes val shortLabel: Int) {
+    OFF(R.string.disabled, R.string.off),
+    BLUETOOTH_SPP(R.string.spp, R.string.bt_spp),
+    BLUETOOTH_BLE(R.string.ble, R.string.bt_ble),
+    USB_SERIAL(R.string.usb_serial, R.string.usbc),
+    TCP_LAN(R.string.tcp, R.string.tcp_short),
+    MOCK_LOCATION(R.string.mock, R.string.mock_short),
 }
 
-enum class RtkConnectionState(val label: String) {
-    DISCONNECTED("Desconnectat"),
-    CONNECTING("Connectant…"),
-    CONNECTED("Connectat"),
-    ERROR("Error de connexió"),
+enum class RtkConnectionState(@StringRes val label: Int) {
+    DISCONNECTED(R.string.disconnected),
+    CONNECTING(R.string.connecting),
+    CONNECTED(R.string.connected),
+    ERROR(R.string.connection_error),
 }
 
-enum class NtripConnectionState(val label: String) {
-    OFF("Desactivat"),
-    CONNECTING("Connectant…"),
-    CONNECTED("Actiu"),
-    ERROR("Error"),
+enum class NtripConnectionState(@StringRes val label: Int) {
+    OFF(R.string.disabled),
+    CONNECTING(R.string.connecting),
+    CONNECTED(R.string.active),
+    ERROR(R.string.error),
 }
 
 data class NtripSettings(
@@ -130,7 +133,7 @@ data class LeverArmProfile(
         val PRESETS = listOf(
             LeverArmProfile(
                 id = "compact_top_mount",
-                name = "Suport superior (135 / 35 mm)",
+                name = Report.MOUNT_TOP.wire,
                 antennaAboveLensMm = 135.0,
                 lensRightOfAntennaMm = 0.0,
                 lensForwardOfAntennaMm = 35.0,
@@ -138,7 +141,7 @@ data class LeverArmProfile(
             ),
             LeverArmProfile(
                 id = "survey_pole",
-                name = "Bastó topogràfic (350 / 40 mm)",
+                name = Report.POLE.wire,
                 antennaAboveLensMm = 350.0,
                 lensRightOfAntennaMm = 0.0,
                 lensForwardOfAntennaMm = 40.0,
@@ -146,7 +149,7 @@ data class LeverArmProfile(
             ),
             LeverArmProfile(
                 id = "antenna_only",
-                name = "Sense offset (0, 0, 0)",
+                name = Report.NO_OFFSET.wire,
                 antennaAboveLensMm = 0.0,
                 lensRightOfAntennaMm = 0.0,
                 lensForwardOfAntennaMm = 0.0,
@@ -229,7 +232,7 @@ data class RtkCameraPose(
     val capturedElapsedMs: Long,
     val capturedWallMs: Long,
 ) {
-    fun formatAccuracyBadge(): String {
+    fun formatAccuracyBadge(resources: android.content.res.Resources): String {
         val cm = horzAccuracyM * 100.0
         val errStr = if (cm < 10.0) {
             String.format(Locale.US, "±%.1f cm", cm)
@@ -238,7 +241,7 @@ data class RtkCameraPose(
         } else {
             String.format(Locale.US, "±%.2f m", horzAccuracyM)
         }
-        return "${fixQuality.shortLabel} · $errStr"
+        return "${resources.getString(fixQuality.shortLabel)} · $errStr"
     }
 
     fun toJson(): JSONObject = JSONObject()
@@ -326,13 +329,13 @@ data class RtkSettings(
 data class RtkUiState(
     val settings: RtkSettings = RtkSettings(),
     val connectionState: RtkConnectionState = RtkConnectionState.DISCONNECTED,
-    val statusMessage: String = "Desconnectat",
+    val statusMessage: String = Report.DISCONNECTED.wire,
     val latestFix: RtkFix? = null,
     val updateRateHz: Double = 0.0,
     val packetsReceived: Long = 0L,
     val hasRecentGst: Boolean = false,
     val ntripState: NtripConnectionState = NtripConnectionState.OFF,
-    val ntripStatus: String = "Desactivat",
+    val ntripStatus: String = Report.DISABLED.wire,
     val ntripBytesReceived: Long = 0L,
     val bleScanning: Boolean = false,
     val bleDevices: List<BleDiscoveredDevice> = emptyList(),
