@@ -31,6 +31,21 @@ class BrushScheduleTest {
     }
 
     @Test
+    fun exportEveryLeavesSeveralSnapshotsAndEndsOnTheFinalIteration() {
+        for (total in listOf(300, 750, 1500, 3000, 6000)) {
+            val step = BrushSchedule.exportEvery(total)
+            assertTrue("step=$step total=$total", total % step == 0 && step >= 100)
+            val snapshots = total / step
+            assertTrue("snapshots=$snapshots total=$total", snapshots in 3..6)
+        }
+        assertEquals(500, BrushSchedule.exportEvery(1500))
+        assertEquals(250, BrushSchedule.exportEvery(1000))
+        assertEquals(100, BrushSchedule.exportEvery(300))
+        assertEquals(997, BrushSchedule.exportEvery(997))
+        assertEquals(1, BrushSchedule.exportEvery(0))
+    }
+
+    @Test
     fun degenerateBudgetDoesNotProduceZeroGrowthStop() {
         assertEquals(1, BrushSchedule.growthStopIter(0))
         assertEquals(50, BrushSchedule.refineEvery(0))

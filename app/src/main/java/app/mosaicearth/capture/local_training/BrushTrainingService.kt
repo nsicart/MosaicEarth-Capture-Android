@@ -23,6 +23,7 @@ import java.io.RandomAccessFile
 import java.lang.reflect.Proxy
 import java.nio.channels.FileLock
 import java.util.UUID
+import java.util.concurrent.atomic.AtomicBoolean
 import java.util.concurrent.atomic.AtomicInteger
 import java.util.concurrent.atomic.AtomicLong
 
@@ -39,6 +40,7 @@ class BrushTrainingService : Service() {
     private val progress = AtomicInteger(0)
     private val heartbeat = AtomicLong(0)
     private val finished = CompletableDeferred<Unit>()
+    private val saving = AtomicBoolean(false)
     private var terminal = false
 
     override fun onCreate() {
@@ -53,7 +55,16 @@ class BrushTrainingService : Service() {
         val runId = intent?.getStringExtra("run")
         if (intent?.action == "cancel") {
             if (projectId == project && runId == run && !terminal && projectId != null && runId != null) {
-                finish(projectId, runId, Report.CANCELLED.wire)
+                // Training was interrupted: keep the newest snapshot (if any) before the
+                // process is killed, so the user does not lose everything.
+                scope.launch {
+                    withContext(Dispatchers.IO) {
+                        runCatching {
+                            saveResult(projectId, runId, runs.readConfig(projectId, runId), runs.directory(projectId, runId))
+                        }
+                    }
+                    finish(projectId, runId, Report.CANCELLED.wire)
+                }
             } else if (run == null) stopSelf()
             return START_NOT_STICKY
         }
@@ -74,10 +85,10 @@ class BrushTrainingService : Service() {
     }
 
     private suspend fun train(projectId: String, runId: String) {
+        val folder = runs.directory(projectId, runId)
+        val dataset = File(folder, "dataset.zip")
+        val cfg = runs.readConfig(projectId, runId)
         try {
-            val folder = runs.directory(projectId, runId)
-            val dataset = File(folder, "dataset.zip")
-            val cfg = runs.readConfig(projectId, runId)
             lockFile = RandomAccessFile(runs.lockFile(), "rw")
             lock = lockFile?.channel?.tryLock()
             check(lock != null) { Report.TRAINING_ACTIVE.wire }
@@ -104,56 +115,81 @@ class BrushTrainingService : Service() {
                     getSystemService(NotificationManager::class.java).notify(611, notification(projectId, runId, step))
                 }
             }
-            withContext(Dispatchers.IO) {
-                val app = application as CaptureApp
-                val ply = File(folder, "brush-result.ply")
-                val splats = ModelFiles.verify(ply, "ply")
-                val lat = cfg?.takeIf { it.has("latitude") }?.optDouble("latitude")?.takeIf { it.isFinite() }
-                val lon = cfg?.takeIf { it.has("longitude") }?.optDouble("longitude")?.takeIf { it.isFinite() }
-                val alt = cfg?.takeIf { it.has("altitude") }?.optDouble("altitude")?.takeIf { it.isFinite() }
-                val projTitle = app.database.projects().projectById(projectId)?.title ?: Report.GAUSSIAN_TITLE.wire
-                val splatFile = File(folder, "brush-result.splat")
-                val converted = SplatConverter.convert(ply, splatFile)
-                val model = Model(
-                    id = runId,
+            val saved = saveResult(projectId, runId, cfg, folder)
+            check(saved) { Report.TRAINING_INTERRUPTED.wire }
+            finish(projectId, runId, Report.TRAINING_DONE.encode(totalIterations))
+        } catch (cancelled: CancellationException) {
+            throw cancelled
+        } catch (error: Exception) {
+            runCatching { saveResult(projectId, runId, cfg, folder) }
+            finish(projectId, runId, error.message?.take(150) ?: Report.TRAINING_INTERRUPTED.wire)
+        } catch (_: LinkageError) {
+            finish(projectId, runId, Report.BRUSH_MISSING.wire)
+        }
+    }
+
+    /** Newest period export written by Brush (brush-<iter>.ply) in the run folder. */
+    private fun latestSnapshot(folder: File): File? {
+        val files = folder.listFiles { f -> f.isFile && f.name.startsWith("brush-") && f.name.endsWith(".ply") } ?: return null
+        val numbered = files.mapNotNull { f ->
+            val m = Regex("""brush-(\d+)\.ply""").matchEntire(f.name) ?: return@mapNotNull null
+            m.groupValues[1].toIntOrNull()?.let { it to f }
+        }
+        if (numbered.isNotEmpty()) return numbered.maxByOrNull { it.first }?.second
+        return files.filter { it.name != "brush-result.ply" }.maxByOrNull { it.lastModified() }
+    }
+
+    /**
+     * Moves the finished (or latest mid-run) PLY into app storage, converts it to .splat
+     * and inserts the model rows. Safe to call from completion, timeout and cancel paths.
+     */
+    private suspend fun saveResult(projectId: String, runId: String, cfg: JSONObject?, folder: File): Boolean {
+        if (!saving.compareAndSet(false, true)) return false
+        return withContext(Dispatchers.IO) {
+            val app = application as CaptureApp
+            val finalPly = File(folder, "brush-result.ply")
+            val ply = (if (finalPly.isFile) finalPly else latestSnapshot(folder)) ?: return@withContext false
+            val splats = ModelFiles.verify(ply, "ply")
+            val lat = cfg?.takeIf { it.has("latitude") }?.optDouble("latitude")?.takeIf { it.isFinite() }
+            val lon = cfg?.takeIf { it.has("longitude") }?.optDouble("longitude")?.takeIf { it.isFinite() }
+            val alt = cfg?.takeIf { it.has("altitude") }?.optDouble("altitude")?.takeIf { it.isFinite() }
+            val projTitle = app.database.projects().projectById(projectId)?.title ?: Report.GAUSSIAN_TITLE.wire
+            val splatFile = File(folder, "brush-result.splat")
+            val converted = SplatConverter.convert(ply, splatFile)
+            val model = Model(
+                id = runId,
+                projectId = projectId,
+                name = Report.BRUSH_MODEL.encode(projTitle, splats),
+                extension = "ply",
+                bytes = ply.length(),
+                createdAt = System.currentTimeMillis(),
+                role = "gaussian",
+                latitude = lat,
+                longitude = lon,
+                altitude = alt,
+            )
+            check(ply.renameTo(app.storage.file(model))) { Report.SAVE_PLY_FAILED.wire }
+            app.database.projects().insert(model)
+            if (converted != null && converted > 0 && splatFile.isFile) {
+                val splatModel = Model(
+                    id = UUID.randomUUID().toString(),
                     projectId = projectId,
-                    name = Report.BRUSH_MODEL.encode(projTitle, splats),
-                    extension = "ply",
-                    bytes = ply.length(),
-                    createdAt = System.currentTimeMillis(),
+                    name = Report.GS_MODEL_SPLAT.encode(projTitle, converted),
+                    extension = "splat",
+                    bytes = splatFile.length(),
+                    createdAt = System.currentTimeMillis() + 1,
                     role = "gaussian",
                     latitude = lat,
                     longitude = lon,
                     altitude = alt,
                 )
-                check(ply.renameTo(app.storage.file(model))) { Report.SAVE_PLY_FAILED.wire }
-                app.database.projects().insert(model)
-                if (converted != null && converted > 0 && splatFile.isFile) {
-                    val splatModel = Model(
-                        id = UUID.randomUUID().toString(),
-                        projectId = projectId,
-                        name = Report.GS_MODEL_SPLAT.encode(projTitle, converted),
-                        extension = "splat",
-                        bytes = splatFile.length(),
-                        createdAt = System.currentTimeMillis() + 1,
-                        role = "gaussian",
-                        latitude = lat,
-                        longitude = lon,
-                        altitude = alt,
-                    )
-                    if (splatFile.renameTo(app.storage.file(splatModel))) {
-                        app.database.projects().insert(splatModel)
-                    }
+                if (splatFile.renameTo(app.storage.file(splatModel))) {
+                    app.database.projects().insert(splatModel)
                 }
-                dataset.delete()
             }
-            finish(projectId, runId, Report.TRAINING_DONE.encode(totalIterations))
-        } catch (cancelled: CancellationException) {
-            throw cancelled
-        } catch (error: Exception) {
-            finish(projectId, runId, error.message?.take(150) ?: Report.TRAINING_INTERRUPTED.wire)
-        } catch (_: LinkageError) {
-            finish(projectId, runId, Report.BRUSH_MISSING.wire)
+            folder.listFiles { f -> f.isFile && f.name.startsWith("brush-") && f.name.endsWith(".ply") && f != ply }?.forEach { it.delete() }
+            File(folder, "dataset.zip").delete()
+            true
         }
     }
 
@@ -182,9 +218,11 @@ class BrushTrainingService : Service() {
         }.onFailure {
             android.util.Log.w("BrushTraining", "schedule setters unavailable, keeping Brush defaults", it)
         }
-        configType.getMethod("setExportEvery", Integer.TYPE).invoke(config, iterations)
+        // Several checkpoints per run (brush-<iter>.ply) instead of one export at the very end:
+        // a cancelled or timed-out run still has a usable snapshot to fall back to.
+        configType.getMethod("setExportEvery", Integer.TYPE).invoke(config, BrushSchedule.exportEvery(iterations))
         configType.getMethod("setExportPath", String::class.java).invoke(config, folder.absolutePath)
-        configType.getMethod("setExportName", String::class.java).invoke(config, "brush-result.ply")
+        configType.getMethod("setExportName", String::class.java).invoke(config, "brush-{iter}.ply")
         runCatching {
             configType.getMethod("setEvalEvery", Integer.TYPE).invoke(config, maxOf(100, iterations / 10))
             configType.getMethod("setEvalSplitEvery", Integer::class.java).invoke(config, Integer.valueOf(10))

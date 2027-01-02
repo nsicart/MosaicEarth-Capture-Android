@@ -322,6 +322,12 @@ std::vector<DensePoint> denseReconstruct(const State& s, const ProgressFn& progr
                 nrm /= nn;
                 if (nrm.dot(P) > 0) nrm = -nrm;
                 if (-nrm.dot(P) / cv::norm(P) < 0.15) continue;  // grazing angle: unreliable
+                // Clipped highlights (glare, mirrors, wet surfaces) do not stay on the same
+                // surface point across views; drop those pixels before they pollute a voxel.
+                {
+                    const cv::Vec3b cc = refColor.at<cv::Vec3b>(y, x);
+                    if (std::min({cc[0], cc[1], cc[2]}) >= 250) continue;
+                }
                 const cv::Vec3d Xw = Rt * (P - A.t);
                 if (cv::norm(Xw) > maxRadius) continue;
                 const cv::Vec3d nw = Rt * nrm;

@@ -1,5 +1,12 @@
 # Release Notes
 
+## v0.5.0 — 3 January 2027
+
+- **Mid-run Brush checkpoints**: training now exports `brush-<iter>.ply` every ~1/3–1/6 of the budget (`BrushSchedule.exportEvery`), so a cancelled or timed-out run keeps the newest snapshot; `BrushTrainingService` saves it (PLY + `.splat`) through a shared `saveResult()` path used by completion, timeout and cancel. A complete run still produces `brush-result.ply`.
+- **Density-adaptive object meshing voxels**: the 360° object mesher now picks the voxel size from the bounding-box surface area and the point count (clamped to 48–160 cells across the longest span) instead of a fixed 88 cells, giving small objects finer cells while large scenes stay bounded.
+- **Highlight / overexposure mask**: SIFT keypoints on clipped highlights (sun glare, mirrors, wet surfaces) are dropped unless the mask would keep less than a third of the frame's keypoints, and dense fusion skips clipped reference pixels — fewer drifting matches and less floating colour in reflective scenes.
+- **Tests**: `BrushScheduleTest` now covers the checkpoint interval for every iteration budget.
+
 ## v0.4.9 — 3 January 2027
 
 - **Depth sensor probe (ToF / LiDAR)**: a new card at the top of the capture tab automatically scans Camera2 characteristics for `DEPTH_OUTPUT` cameras (time-of-flight / LiDAR-class sensors), lists each camera's id, orientation and supported DEPTH16 sizes, and reports when the device has none (RGB photogrammetry still works). The device reports "Vulkan supported" style capability info, and now depth too.

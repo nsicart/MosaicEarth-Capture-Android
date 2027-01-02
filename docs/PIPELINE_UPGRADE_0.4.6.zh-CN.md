@@ -101,3 +101,26 @@
 
 仍未做（下一批候选）：物体网格体素自适应、动态/反光掩膜、Brush 训练中途快照导出、
 无 Vulkan 设备的 CPU 兜底训练。
+
+## 七、v0.5.0 已落地（本批三项）
+
+1. **Brush 训练中途快照**
+   - `BrushSchedule.exportEvery(total)`：在 3–6 的整除子里挑一个使 `total / div >= 100` 的间隔
+     （否则退回整段一次导出）；`setExportEvery(exportEvery(iterations))` +
+     `setExportName("brush-{iter}.ply")`（Brush 原生导出名支持 `{iter}` 占位）。
+   - `BrushTrainingService` 把原先只在完成时执行的保存逻辑抽成 `saveResult(projectId, runId, cfg, folder)`：
+     优先 `brush-result.ply`，否则取 `latestSnapshot()`（`brush-<iter>.ply` 里 iter 最大者），
+     校验 PLY → 转 `.splat` → 入库 → 清理其余快照与 dataset.zip；`saving` 原子标志保证完成/取消/超时
+     三条路径只保存一次。完成、异常、取消（`cancel` 分支先 saveResult 再 finish）三处都走它。
+   - 正常完成仍是 `brush-result.ply` 一个主结果（外加 .splat）。
+2. **物体网格体素自适应**
+   - `buildObject3dMeshGlb()` 的 `vox` 从固定 `maxSpan / 88` 改为：按包围盒表面积与点数估算点距
+     `sqrt(area / n)`，再 clamp 到 `maxSpan/160 … maxSpan/48`（最低 0.1 mm），避免小物体过粗、
+     大场景无界。
+3. **高光/过曝掩膜**
+   - `features.cpp`：`detectAndCompute` 后丢弃落在近白像素（三通道 min ≥ 250）上的 SIFT 关键点
+     （掩膜后至少保留 1/3 且 ≥8 个才生效，避免雪景/逆光全灭）；`dense.cpp` 融合循环跳过同样过曝的
+     参考像素。只覆盖「被裁剪的高光」，动态物体/镜面反射的语义级掩膜仍未做。
+
+仍未做：动态物体掩膜（语义/多视一致性）、无 Vulkan 设备的 CPU 兜底训练、纯旋转/小视差失败提示、
+特征预算 4000→6000-8000、变焦相机模型、图集自适应多图集。

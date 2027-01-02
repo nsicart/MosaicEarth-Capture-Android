@@ -76,6 +76,31 @@ bool extractFeatures(State& s, int imageIndex) {
     cv::Mat desc;
     sift->detectAndCompute(work, cv::noArray(), kps, desc);
 
+    // Clipped highlights (sun glare, mirrors, wet surfaces) also fire SIFT, but their
+    // matches drift with the viewpoint. Drop keypoints on near-white pixels; skip the mask
+    // when it would keep less than a third of the frame's keypoints (snow, glare).
+    {
+        const float invS = float(1.0 / scale);
+        std::vector<cv::KeyPoint> keptKps;
+        keptKps.reserve(kps.size());
+        cv::Mat keptDesc(desc.rows, desc.cols, desc.type());
+        int keptRows = 0;
+        for (int i = 0; i < desc.rows; ++i) {
+            const float px = (kps[i].pt.x + 0.5f) * invS - 0.5f;
+            const float py = (kps[i].pt.y + 0.5f) * invS - 0.5f;
+            const int x = std::clamp(int(px + 0.5f), 0, bgr.cols - 1);
+            const int y = std::clamp(int(py + 0.5f), 0, bgr.rows - 1);
+            const cv::Vec3b c = bgr.at<cv::Vec3b>(y, x);
+            if (std::min({c[0], c[1], c[2]}) >= 250) continue;  // clipped highlight
+            keptKps.push_back(kps[i]);
+            desc.row(i).copyTo(keptDesc.row(keptRows++));
+        }
+        if (keptRows >= 8 && keptRows * 3 >= desc.rows) {
+            kps.swap(keptKps);
+            desc = keptDesc.rowRange(0, keptRows).clone();
+        }
+    }
+
     // RootSIFT (Arandjelovic & Zisserman 2012): L1-normalise, then square root.
     for (int r = 0; r < desc.rows; ++r) {
         float* d = desc.ptr<float>(r);

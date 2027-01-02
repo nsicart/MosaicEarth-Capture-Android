@@ -534,7 +534,21 @@ int buildObject3dMeshGlb(
     const double y0 = quantile(ys, 0.01), y1 = quantile(ys, 0.99);
     const double z0 = quantile(zs, 0.01), z1 = quantile(zs, 0.99);
     const double maxSpan = std::max({0.05, x1 - x0, y1 - y0, z1 - z0});
-    const double vox = maxSpan / 88.0;
+    // Voxel size follows point density instead of a fixed 88 cells across the span: estimate
+    // the spacing from the bounding-box surface area and the point count (~one dense point
+    // per cell), then clamp to 48-160 cells across the longest span so small objects get
+    // finer cells while large scenes stay bounded.
+    double vox = maxSpan / 88.0;
+    {
+        const double sx = std::max(1e-4, x1 - x0);
+        const double sy = std::max(1e-4, y1 - y0);
+        const double sz = std::max(1e-4, z1 - z0);
+        const double area = 2.0 * (sx * sy + sy * sz + sz * sx);
+        const double spacing = std::sqrt(area / double(std::max<size_t>(1, xs.size())));
+        if (std::isfinite(spacing) && spacing > 0) vox = spacing;
+        vox = std::clamp(vox, maxSpan / 160.0, maxSpan / 48.0);
+        vox = std::max(vox, 1e-4);
+    }
 
     struct CellAcc {
         cv::Vec3f sumX{0, 0, 0}, sumN{0, 0, 0}, sumC{0, 0, 0};
