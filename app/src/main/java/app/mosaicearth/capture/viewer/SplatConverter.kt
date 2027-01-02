@@ -96,21 +96,31 @@ object SplatConverter {
             fun quat(v: Double): Byte =
                 (v * 128.0 + 128.0).coerceIn(0.0, 255.0).roundToInt().toByte()
 
+            // exp() of a large log-scale would overflow to Infinity and poison the .splat
+            // record; keep the linear scale finite and non-negative instead.
+            fun scale(name: String): Float {
+                val v = exp(num(name).toDouble()).toFloat()
+                return if (v.isFinite()) v.coerceIn(0f, 1e6f) else 0f
+            }
+
+            fun finite(value: Float): Float = if (value.isFinite()) value else 0f
+
             val bos = BufferedOutputStream(FileOutputStream(out), 1 shl 20)
             var written = 0
             try {
                 for (i in 0 until count) {
                     raf.readFully(row)
-                    rb.putFloat(0, num("x"))
-                    rb.putFloat(4, num("y"))
-                    rb.putFloat(8, num("z"))
-                    rb.putFloat(12, exp(num("scale_0").toDouble()).toFloat())
-                    rb.putFloat(16, exp(num("scale_1").toDouble()).toFloat())
-                    rb.putFloat(20, exp(num("scale_2").toDouble()).toFloat())
+                    rb.putFloat(0, finite(num("x")))
+                    rb.putFloat(4, finite(num("y")))
+                    rb.putFloat(8, finite(num("z")))
+                    rb.putFloat(12, scale("scale_0"))
+                    rb.putFloat(16, scale("scale_1"))
+                    rb.putFloat(20, scale("scale_2"))
                     rb.put(24, channel(num("f_dc_0")))
                     rb.put(25, channel(num("f_dc_1")))
                     rb.put(26, channel(num("f_dc_2")))
-                    val alpha = 1.0f / (1.0f + exp(-num("opacity")))
+                    val rawOpacity = num("opacity")
+                    val alpha = if (rawOpacity.isFinite()) 1.0f / (1.0f + exp(-rawOpacity)) else 0f
                     rb.put(27, (alpha.coerceIn(0f, 1f) * 255f).roundToInt().coerceIn(0, 255).toByte())
                     var qw = num("rot_0").toDouble()
                     var qx = num("rot_1").toDouble()

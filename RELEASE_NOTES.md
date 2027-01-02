@@ -1,5 +1,15 @@
 # Release Notes
 
+## v0.5.1 — 4 January 2027
+
+- **Dense sampling fix**: the first registered frame is no longer skipped when more frames than `maxDenseImages` are registered (was `(k-1)*maxRefs` truncating toward zero at `k=0`).
+- **Brush fallback**: when the COLMAP dataset cannot be written, the pipeline now falls back to the surfel Gaussian splat built from the dense cloud instead of failing the run.
+- **.splat robustness**: non-finite scale/opacity/position values are clamped before writing the 32-byte record (large log-scales no longer overflow to Infinity).
+- **Viewer language**: the full locale tag is passed to the WebView viewer, so all 18 languages are honoured instead of only `zh-CN`/`en`.
+- **Depth probe deadline**: one overall deadline replaces three sequential timeouts.
+- **Brush save guard**: a failed snapshot save no longer permanently blocks later attempts; optional config setters degrade gracefully when the engine lacks them.
+- **Zip budget**: the COLMAP dataset zip is bounded at 256 MiB while streaming.
+
 ## v0.5.0 — 3 January 2027
 
 - **Mid-run Brush checkpoints**: training now exports `brush-<iter>.ply` every ~1/3–1/6 of the budget (`BrushSchedule.exportEvery`), so a cancelled or timed-out run keeps the newest snapshot; `BrushTrainingService` saves it (PLY + `.splat`) through a shared `saveResult()` path used by completion, timeout and cancel. A complete run still produces `brush-result.ply`.

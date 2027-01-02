@@ -127,6 +127,8 @@ object DepthProbe {
                 ?.minByOrNull { it.width.toLong() * it.height }
                 ?: throw IllegalStateException("Camera $cameraId has no DEPTH16 output")
 
+            val deadline = System.currentTimeMillis() + timeoutMs
+            fun remaining(): Long = (deadline - System.currentTimeMillis()).coerceAtLeast(1L)
             val thread = HandlerThread("depth-probe").also { it.start() }
             val handler = Handler(thread.looper)
             val reader = ImageReader.newInstance(size.width, size.height, ImageFormat.DEPTH16, 2)
@@ -176,7 +178,7 @@ object DepthProbe {
                     }
                 }, handler)
 
-                if (!opened.await(timeoutMs, TimeUnit.MILLISECONDS)) {
+                if (!opened.await(remaining(), TimeUnit.MILLISECONDS)) {
                     throw IllegalStateException("Timed out opening depth camera")
                 }
                 failure?.let { throw it }
@@ -208,11 +210,11 @@ object DepthProbe {
                     handler,
                 )
 
-                if (!configured.await(timeoutMs, TimeUnit.MILLISECONDS)) {
+                if (!configured.await(remaining(), TimeUnit.MILLISECONDS)) {
                     throw IllegalStateException("Timed out configuring depth capture")
                 }
                 failure?.let { throw it }
-                if (!firstImage.await(timeoutMs, TimeUnit.MILLISECONDS)) {
+                if (!firstImage.await(remaining(), TimeUnit.MILLISECONDS)) {
                     throw IllegalStateException("Timed out waiting for a depth frame")
                 }
                 failure?.let { throw it }

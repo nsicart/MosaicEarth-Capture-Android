@@ -3,6 +3,7 @@ package app.mosaicearth.capture
 import app.mosaicearth.capture.viewer.SplatConverter
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull
+import org.junit.Assert.assertTrue
 import org.junit.Test
 import java.io.File
 import java.nio.ByteBuffer
@@ -47,6 +48,25 @@ class SplatConverterTest {
         assertEquals(225, bytes[27].toInt() and 0xFF)
         // quaternion (1,0,0,0) → (128,128,128,128)
         assertEquals(255, bytes[28].toInt() and 0xFF)
+        ply.delete(); splat.delete()
+    }
+
+    @Test
+    fun clampsNonFiniteScaleAndOpacity() {
+        // exp(1000) overflows to Infinity; exp(-1000) underflows to 0. Neither may
+        // leak a NaN/Inf float into the .splat record.
+        val ply = plyOf(
+            floatArrayOf(0f, 0f, 0f, -1000f, 1000f, 1000f, -1000f, 1f, 0f, 0f, 0f, 0f, 0f, 0f),
+        )
+        val splat = File.createTempFile("splatclamp", ".splat")
+        assertEquals(1, SplatConverter.convert(ply, splat))
+        val bytes = splat.readBytes()
+        val bb = ByteBuffer.wrap(bytes).order(ByteOrder.LITTLE_ENDIAN)
+        assertTrue(java.lang.Float.isFinite(bb.getFloat(12)))
+        assertTrue(java.lang.Float.isFinite(bb.getFloat(16)))
+        assertTrue(java.lang.Float.isFinite(bb.getFloat(20)))
+        assertTrue(bb.getFloat(12) in 0f..1e6f)
+        assertEquals(0, bytes[27].toInt() and 0xFF)
         ply.delete(); splat.delete()
     }
 

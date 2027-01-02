@@ -191,7 +191,8 @@ std::vector<DensePoint> denseReconstruct(const State& s, const ProgressFn& progr
     std::vector<int> refs;
     const int maxRefs = std::max(2, s.opt.maxDenseImages);
     for (int k = 0; k < int(reg.size()); ++k)
-        if (int(reg.size()) <= maxRefs || (k * maxRefs) / int(reg.size()) != ((k - 1) * maxRefs) / int(reg.size()))
+        if (int(reg.size()) <= maxRefs || k == 0 ||
+            (k * maxRefs) / int(reg.size()) != ((k - 1) * maxRefs) / int(reg.size()))
             refs.push_back(reg[k]);
 
     // Bounding radius of the scene from the sparse points (the model is centred on them).

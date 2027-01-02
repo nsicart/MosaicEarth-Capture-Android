@@ -145,52 +145,62 @@ class BrushTrainingService : Service() {
      */
     private suspend fun saveResult(projectId: String, runId: String, cfg: JSONObject?, folder: File): Boolean {
         if (!saving.compareAndSet(false, true)) return false
-        return withContext(Dispatchers.IO) {
-            val app = application as CaptureApp
-            val finalPly = File(folder, "brush-result.ply")
-            val ply = (if (finalPly.isFile) finalPly else latestSnapshot(folder)) ?: return@withContext false
-            val splats = ModelFiles.verify(ply, "ply")
-            val lat = cfg?.takeIf { it.has("latitude") }?.optDouble("latitude")?.takeIf { it.isFinite() }
-            val lon = cfg?.takeIf { it.has("longitude") }?.optDouble("longitude")?.takeIf { it.isFinite() }
-            val alt = cfg?.takeIf { it.has("altitude") }?.optDouble("altitude")?.takeIf { it.isFinite() }
-            val projTitle = app.database.projects().projectById(projectId)?.title ?: Report.GAUSSIAN_TITLE.wire
-            val splatFile = File(folder, "brush-result.splat")
-            val converted = SplatConverter.convert(ply, splatFile)
-            val model = Model(
-                id = runId,
+        val ok = withContext(Dispatchers.IO) {
+            runCatching { saveSnapshot(projectId, runId, cfg, folder) }.getOrDefault(false)
+        }
+        // A failed attempt must not permanently disable saving: the cancel/timeout
+        // path calls saveResult again and should still be able to take a snapshot.
+        if (!ok) saving.set(false)
+        return ok
+    }
+
+    /** Moves the newest PLY into app storage, converts it to .splat and inserts the rows. */
+    private suspend fun saveSnapshot(projectId: String, runId: String, cfg: JSONObject?, folder: File): Boolean {
+        val app = application as CaptureApp
+        val finalPly = File(folder, "brush-result.ply")
+        val ply = (if (finalPly.isFile) finalPly else latestSnapshot(folder)) ?: return false
+        val splats = ModelFiles.verify(ply, "ply")
+        val lat = cfg?.takeIf { it.has("latitude") }?.optDouble("latitude")?.takeIf { it.isFinite() }
+        val lon = cfg?.takeIf { it.has("longitude") }?.optDouble("longitude")?.takeIf { it.isFinite() }
+        val alt = cfg?.takeIf { it.has("altitude") }?.optDouble("altitude")?.takeIf { it.isFinite() }
+        val projTitle = app.database.projects().projectById(projectId)?.title ?: Report.GAUSSIAN_TITLE.wire
+        val splatFile = File(folder, "brush-result.splat")
+        val converted = SplatConverter.convert(ply, splatFile)
+        val model = Model(
+            id = runId,
+            projectId = projectId,
+            name = Report.BRUSH_MODEL.encode(projTitle, splats),
+            extension = "ply",
+            bytes = ply.length(),
+            createdAt = System.currentTimeMillis(),
+            role = "gaussian",
+            latitude = lat,
+            longitude = lon,
+            altitude = alt,
+        )
+        check(ply.renameTo(app.storage.file(model))) { Report.SAVE_PLY_FAILED.wire }
+        app.database.projects().insert(model)
+        if (converted != null && converted > 0 && splatFile.isFile) {
+            val splatModel = Model(
+                id = UUID.randomUUID().toString(),
                 projectId = projectId,
-                name = Report.BRUSH_MODEL.encode(projTitle, splats),
-                extension = "ply",
-                bytes = ply.length(),
-                createdAt = System.currentTimeMillis(),
+                name = Report.GS_MODEL_SPLAT.encode(projTitle, converted),
+                extension = "splat",
+                bytes = splatFile.length(),
+                createdAt = System.currentTimeMillis() + 1,
                 role = "gaussian",
                 latitude = lat,
                 longitude = lon,
                 altitude = alt,
             )
-            check(ply.renameTo(app.storage.file(model))) { Report.SAVE_PLY_FAILED.wire }
-            app.database.projects().insert(model)
-            if (converted != null && converted > 0 && splatFile.isFile) {
-                val splatModel = Model(
-                    id = UUID.randomUUID().toString(),
-                    projectId = projectId,
-                    name = Report.GS_MODEL_SPLAT.encode(projTitle, converted),
-                    extension = "splat",
-                    bytes = splatFile.length(),
-                    createdAt = System.currentTimeMillis() + 1,
-                    role = "gaussian",
-                    latitude = lat,
-                    longitude = lon,
-                    altitude = alt,
-                )
-                if (splatFile.renameTo(app.storage.file(splatModel))) {
-                    app.database.projects().insert(splatModel)
-                }
+            if (splatFile.renameTo(app.storage.file(splatModel))) {
+                app.database.projects().insert(splatModel)
             }
-            folder.listFiles { f -> f.isFile && f.name.startsWith("brush-") && f.name.endsWith(".ply") && f != ply }?.forEach { it.delete() }
-            File(folder, "dataset.zip").delete()
-            true
         }
+        folder.listFiles { f -> f.isFile && f.name.startsWith("brush-") && f.name.endsWith(".ply") && f != ply }
+            ?.forEach { it.delete() }
+        File(folder, "dataset.zip").delete()
+        return true
     }
 
     private fun startBrush(dataset: File, folder: File, cfg: JSONObject?, projectId: String, runId: String) {
@@ -208,8 +218,11 @@ class BrushTrainingService : Service() {
         configType.getMethod("setTotalTrainIters", Integer.TYPE).invoke(config, iterations)
         configType.getMethod("setMaxSplats", Integer.TYPE).invoke(config, maxSplats)
         configType.getMethod("setMaxResolution", Integer.TYPE).invoke(config, maxRes)
-        configType.getMethod("setShDegree", Integer.TYPE).invoke(config, shDegree)
-        configType.getMethod("setMaxSceneBatchCacheSize", String::class.java).invoke(config, "256MiB")
+        runCatching { configType.getMethod("setShDegree", Integer.TYPE).invoke(config, shDegree) }
+            .onFailure { android.util.Log.w("BrushTraining", "setShDegree unavailable, using default", it) }
+        runCatching {
+            configType.getMethod("setMaxSceneBatchCacheSize", String::class.java).invoke(config, "256MiB")
+        }.onFailure { android.util.Log.w("BrushTraining", "setMaxSceneBatchCacheSize unavailable", it) }
         runCatching {
             configType.getMethod("setGrowthStopIter", Integer.TYPE)
                 .invoke(config, BrushSchedule.growthStopIter(iterations))
@@ -220,9 +233,11 @@ class BrushTrainingService : Service() {
         }
         // Several checkpoints per run (brush-<iter>.ply) instead of one export at the very end:
         // a cancelled or timed-out run still has a usable snapshot to fall back to.
-        configType.getMethod("setExportEvery", Integer.TYPE).invoke(config, BrushSchedule.exportEvery(iterations))
-        configType.getMethod("setExportPath", String::class.java).invoke(config, folder.absolutePath)
-        configType.getMethod("setExportName", String::class.java).invoke(config, "brush-{iter}.ply")
+        runCatching {
+            configType.getMethod("setExportEvery", Integer.TYPE).invoke(config, BrushSchedule.exportEvery(iterations))
+            configType.getMethod("setExportPath", String::class.java).invoke(config, folder.absolutePath)
+            configType.getMethod("setExportName", String::class.java).invoke(config, "brush-{iter}.ply")
+        }.onFailure { android.util.Log.w("BrushTraining", "export setters unavailable, final export only", it) }
         runCatching {
             configType.getMethod("setEvalEvery", Integer.TYPE).invoke(config, maxOf(100, iterations / 10))
             configType.getMethod("setEvalSplitEvery", Integer::class.java).invoke(config, Integer.valueOf(10))
@@ -240,7 +255,7 @@ class BrushTrainingService : Service() {
                     val psnr = (args?.getOrNull(1) as? Number)?.toFloat() ?: 0f
                     val ssim = (args?.getOrNull(2) as? Number)?.toFloat() ?: Float.NaN
                     heartbeat.set(SystemClock.elapsedRealtime())
-                    if (step > 0) runs.saveEval(projectId, runId, step, psnr, ssim)
+                    if (step > 0) runCatching { runs.saveEval(projectId, runId, step, psnr, ssim) }
                 }
                 "onTrainingComplete" -> finished.complete(Unit)
             }

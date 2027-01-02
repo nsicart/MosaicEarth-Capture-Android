@@ -47,6 +47,7 @@ Requires JDK 17, Android SDK 35, Android NDK `27.2.12479018` and CMake `3.22.1` 
 - [User Guide](docs/USER_GUIDE.md)
 - [Architecture](docs/ARCHITECTURE.md)
 - [Device Compatibility](docs/DEVICE_COMPATIBILITY.md)
+- [Code audit 0.5.1 and known limitations (zh-CN)](docs/CODE_AUDIT_0.5.1.zh-CN.md)
 - [Code audit and known limitations (zh-CN)](docs/CODE_AUDIT_0.4.8.zh-CN.md)
 - [Gaussian splatting backends and depth/LiDAR on Android (zh-CN)](docs/GAUSSIAN_BACKENDS_AND_DEPTH_SENSORS.zh-CN.md)
 - [Cloud Connector OpenAPI Contract](contracts/capture-v1.openapi.yaml)

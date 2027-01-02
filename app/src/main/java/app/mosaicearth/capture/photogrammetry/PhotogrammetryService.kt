@@ -507,11 +507,22 @@ class PhotogrammetryService : Service() {
     }
 
     private fun zipDirectory(root: File, outZip: File) {
+        val limit = 256L * 1024L * 1024L
+        var total = 0L
         ZipOutputStream(outZip.outputStream().buffered()).use { zos ->
             root.walkTopDown().filter { it.isFile }.forEach { file ->
                 val rel = file.relativeTo(root).invariantSeparatorsPath
                 zos.putNextEntry(ZipEntry(rel))
-                file.inputStream().buffered().use { it.copyTo(zos) }
+                file.inputStream().buffered().use { input ->
+                    val buf = ByteArray(64 * 1024)
+                    while (true) {
+                        val n = input.read(buf)
+                        if (n <= 0) break
+                        total += n
+                        check(total <= limit) { Report.ZIP_SIZE.wire }
+                        zos.write(buf, 0, n)
+                    }
+                }
                 zos.closeEntry()
             }
         }

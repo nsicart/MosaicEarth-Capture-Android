@@ -821,10 +821,14 @@ Result Reconstructor::run(const std::string& outputDir, const std::string& image
                 s, colmapDir, std::max(512, opt_.featureMaxSide), progress, 0.54f, 0.64f);
         }
 
-        // 4. Dense Multi-View Stereo (Rectified SGM) when dense outputs are requested
+        // 4. Dense Multi-View Stereo (Rectified SGM) when dense outputs are requested.
+        // If the COLMAP dataset for Brush could not be written, fall back to the
+        // surfel Gaussian splat built from the dense cloud instead of failing the run.
+        const bool gaussianFallback = opt_.exportGaussianSplatFallback ||
+            (opt_.exportUndistortedColmap && !res.hasColmapDataset);
         const bool needDense = opt_.dense && (
             opt_.exportPointCloud || opt_.exportMesh || opt_.exportOrthophoto ||
-            opt_.exportDsm || opt_.exportGaussianSplatFallback);
+            opt_.exportDsm || gaussianFallback);
         std::vector<DensePoint> workingPoints;
         if (needDense) {
             pipe.report("Reconstrucció densa MVS (SGM)", 0.64f);
@@ -880,7 +884,7 @@ Result Reconstructor::run(const std::string& outputDir, const std::string& image
         }
 
         // 8. Surfel 3D Gaussian Splat (.ply) fallback / direct export
-        if (opt_.exportGaussianSplatFallback && !workingPoints.empty()) {
+        if (gaussianFallback && !workingPoints.empty()) {
             pipe.report("Generant 3D Gaussian Splat (.ply)", 0.98f);
             res.hasGaussianSplat = writeGaussianSplatSet(
                 outputDir + "/gaussian_splat.ply",

@@ -332,8 +332,9 @@ private fun WebView.configureViewer() {
 }
 
 
-// Only pass a fixed language tag to the local viewer. Keep its WebGL state intact.
+// Pass the full locale tag; the viewer's viewerLanguage() normalizes all 18 locales
+// (zh-Hant/zh-TW/zh-HK/zh-MO -> zh-TW, pt-PT -> pt-BR, unknown -> en). Keep WebGL intact.
 private fun WebView.applyLanguage(language: String) {
-    val tag = if (language == "zh-CN") "zh-CN" else "en"
+    val tag = language.replace("'", "").replace("\\", "")
     evaluateJavascript("window.setViewerLanguage && window.setViewerLanguage('$tag')", null)
 }

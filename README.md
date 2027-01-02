@@ -165,6 +165,7 @@
 - [设备兼容性](docs/DEVICE_COMPATIBILITY.md)
 - [高斯泼溅评审与升级方向](docs/GAUSSIAN_SPLATTING_REVIEW.zh-CN.md)
 - [0.4.6 管线升级说明](docs/PIPELINE_UPGRADE_0.4.6.zh-CN.md)
+- [0.5.1 代码深检与已知限制](docs/CODE_AUDIT_0.5.1.zh-CN.md)
 - [0.4.8 代码深检与已知限制](docs/CODE_AUDIT_0.4.8.zh-CN.md)
 - [高斯泼溅后端与手机深度/激光雷达适配评估](docs/GAUSSIAN_BACKENDS_AND_DEPTH_SENSORS.zh-CN.md)
 - [Cloud Connector OpenAPI 契约](contracts/capture-v1.openapi.yaml)
